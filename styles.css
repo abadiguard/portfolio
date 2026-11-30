@@ -846,8 +846,8 @@ body.notes-filter-open {overflow:hidden}
 .proof-eye-open {opacity:1}
 .proof-eye-closed {opacity:0}
 @media(min-width:769px) and (prefers-reduced-motion:no-preference) {
- .proof-vector.is-working .proof-eye-open {animation:proof-blink-open 6.2s linear infinite}
- .proof-vector.is-working .proof-eye-closed {animation:proof-blink-closed 6.2s linear infinite}
+ .proof-vector.is-working .proof-eye-open {animation:proof-blink-open 5s linear infinite}
+ .proof-vector.is-working .proof-eye-closed {animation:proof-blink-closed 5s linear infinite}
  @keyframes proof-blink-open {0%,46%,50%,100%{opacity:1}47.3%,48.5%{opacity:0}}
  @keyframes proof-blink-closed {0%,46%,50%,100%{opacity:0}47.3%,48.5%{opacity:1}}
 }
@@ -877,3 +877,7 @@ body.notes-filter-open {overflow:hidden}
  .proof .proof-vector [data-proof-shirt] {display:none!important}
  .proof .proof-vector .proof-mobile-shirt {display:block;opacity:1}
 }
+
+/* Facial gestures share a single clock so blinking follows the eye scan. */
+.proof .proof-vector.is-working .proof-eye-open,
+.proof .proof-vector.is-working .proof-eye-closed {animation:none}

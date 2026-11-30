@@ -41,6 +41,86 @@
  // The arm, silhouette, face and laptop remain anchored to their original geometry.
  const outline = svg.querySelector('#proof-body-outline');
  const originalOutline = outline ? outline.getAttribute('d') : '';
+ const mouth = svg.querySelector('#proof-smile');
+ const originalMouth = mouth ? mouth.getAttribute('d') : '';
+ const pupils = [...svg.querySelectorAll('.proof-eye-open')].map(eye => eye.lastElementChild);
+ const brow = [...svg.querySelectorAll('path')].find(path =>
+  (path.getAttribute('d') || '').startsWith('M131.055 77.5819'));
+ function browFrame(time) {
+  const phase = (time % 18000) / 18000;
+  const amount = phase > .58 && phase < .70
+   ? Math.pow(Math.sin(Math.PI * (phase-.58)/.12), 2) : 0;
+  if (brow) brow.setAttribute('transform', 'translate(0 ' + (-1.8*amount).toFixed(3) + ')');
+ }
+
+ // Separate windows on one clock: scanning first, then a smile.
+ function scanFrame(time) {
+  const phase = (time % 9000) / 6000;
+  // Two tiny reading glances, each returning fully to the resting center.
+  const ease=t=>t*t*t*(t*(t*6-15)+10);
+  const glance=(start,end)=>{
+   if(phase<=start || phase>=end) return 0;
+   const t=(phase-start)/(end-start);
+   return t<.5 ? ease(t*2) : 1-ease((t-.5)*2);
+  };
+  const x=.55*glance(.08,.22)-.55*glance(.24,.40);
+  const y=0;
+  pupils.forEach(pupil => { if(pupil) pupil.setAttribute('transform',
+   'translate(' + x.toFixed(3) + ' ' + y.toFixed(3) + ')'); });
+ }
+
+ // A clear asymmetric smile: one corner rises, the opposite stays anchored.
+ function smileFrame(time) {
+  if (!mouth) return;
+  const phase = (time % 9000) / 6000;
+  const smooth = x => x*x*(3-2*x);
+  const playful = Math.floor(time / 9000) % 2 === 0;
+  const returnDuration = playful ? .10 : .14;
+  const returnStart = playful ? .94 : .86;
+  let amount = 0;
+  if (phase > .49 && phase < .60) amount = smooth((phase-.49)/.11);
+  else if (phase >= .60 && phase < returnStart) amount = 1;
+  else if (phase >= returnStart && phase < returnStart+returnDuration) {
+   const t=(phase-returnStart)/returnDuration;
+   // Smooth relaxation with no extra pose, lift or change of direction.
+   amount=1-(t*t*t*(t*(t*6-15)+10));
+  }
+  // Alternate sides; the second smile has a smaller stretch and lift.
+  const points = playful ? [
+   [122.632,121.697],
+   [114.387,125.756],
+   [104.079-amount*2.8,121.646-amount],
+   [98.3219-amount*4.5,114.391-amount*5.0]
+  ] : [
+   [122.632+amount*2.5,121.697-amount*2.8],
+   [114.387+amount*1.4,125.756-amount*.6],
+   [104.079,121.646],
+   [98.3219,114.391]
+  ];
+  // After the smile fully relaxes, a separate thinking pose softens the curve.
+  // Both corners stay at their original positions throughout this gesture.
+  const elapsed=time % 9000;
+  let thinking=0;
+  if (elapsed>6300 && elapsed<6900) thinking=smooth((elapsed-6300)/600);
+  else if (elapsed>=6900 && elapsed<8100) thinking=1;
+  else if (elapsed>=8100 && elapsed<8900) thinking=1-smooth((elapsed-8100)/800);
+  for(let i=1;i<=2;i++) {
+   const t=i/3;
+   const baseline=points[0][1]*(1-t)+points[3][1]*t;
+   points[i][1]+=(baseline-points[i][1])*.38*thinking;
+  }
+  const formatted=points.map(point => point.map(value => value.toFixed(3)).join(' '));
+  mouth.setAttribute('d','M'+formatted[0]+'C'+formatted.slice(1).join(' '));
+
+ }
+ function blinkFrame(time) {
+  // Blink only after the reading pass has returned fully to rest.
+  const elapsed = time % 9000;
+  const closed = elapsed >= 2600 && elapsed < 2740;
+  svg.querySelectorAll('.proof-eye-open').forEach(eye => { eye.style.opacity = closed ? '0' : '1'; });
+  svg.querySelectorAll('.proof-eye-closed').forEach(eye => { eye.style.opacity = closed ? '1' : '0'; });
+ }
+
  const tokens = originalOutline.match(/[A-Za-z]|[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?/g) || [];
  const fingers = [];
  const left = Number(svg.dataset.fingerLeft || 100), right = Number(svg.dataset.fingerRight || 148);
@@ -60,10 +140,17 @@
  let visible = false, frame = null;
  function workingFrame(time) {
   if (!outline || !visible || !desktop.matches || reduced.matches || document.hidden) { stopWorking(); return; }
+  smileFrame(time);
+  scanFrame(time);
+  blinkFrame(time);
+  browFrame(time);
   const next = tokens.slice();
-  const burst = Math.max(0, Math.sin(time / 1900));
+  // Brief typing bursts, separated by still pauses.
+  const typingPhase = (time % 9000) / 9000;
+  const burst = typingPhase > .12 && typingPhase < .40
+   ? Math.pow(Math.sin(Math.PI * (typingPhase-.12)/.28), 2) : 0;
   fingers.forEach(point => {
-   next[point.index] = (point.y + Math.sin(time / 100 + point.phase) * .55 * point.strength * burst).toFixed(3);
+   next[point.index] = (point.y + Math.sin(time / 85 + point.phase) * .9 * point.strength * burst).toFixed(3);
   });
   outline.setAttribute('d', next.join(' '));
   frame = requestAnimationFrame(workingFrame);
@@ -72,6 +159,10 @@
   if (frame !== null) cancelAnimationFrame(frame);
   frame = null; svg.classList.remove('is-working');
   if(outline) outline.setAttribute('d', originalOutline);
+  if(mouth) mouth.setAttribute('d', originalMouth);
+  if(brow) brow.removeAttribute('transform');
+  svg.querySelectorAll('.proof-eye-open,.proof-eye-closed').forEach(eye => { eye.style.opacity = ''; });
+  pupils.forEach(pupil => { if(pupil) pupil.removeAttribute('transform'); });
  }
  function syncWorking() {
   if (!visible || !desktop.matches || reduced.matches || document.hidden) { stopWorking(); return; }
