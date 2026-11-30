@@ -16,7 +16,7 @@ h1,:is(h1,h2),h3{word-break:normal;overflow-wrap:normal;text-wrap:balance}
 .mid p{margin:clamp(2rem,5.6vw,4.4rem) 0 0;font-family:var(--f);font-weight:400;font-size:var(--type-body);line-height:var(--line-body);max-width:27em;color:var(--ink)}
 .arrow{margin:clamp(2rem,5vw,3.5rem) 0 2rem;padding:15px;display:inline-flex;justify-content:center;align-items:center;overflow:visible;color:var(--ink)}
 .arrow svg{overflow:visible;width:70px;height:128px;opacity:1}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5rem;background:linear-gradient(to bottom,transparent,var(--shade));pointer-events:none}
+.hero::after{display:none}
 .hero-title-line{display:block;min-height:1.12em}
 .hero-title-line:first-child{white-space:nowrap}
 .hero-caret{display:inline-block;height:.82em;margin-left:.08em;border-right:2px solid currentColor;vertical-align:-.06em;animation:hero-caret-blink 1.05s steps(2,start) infinite}
