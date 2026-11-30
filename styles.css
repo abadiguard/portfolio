@@ -784,7 +784,7 @@ body.notes-filter-open {overflow:hidden}
 @media(min-width:769px) {
  .proof {background:#f7f7f7;color:#24272d}
  .proof .details,.proof .role,.proof .years,.proof .desc,.proof .ach a {color:#24272d}
- .proof .portrait {width:min(80%,340px);transform:translateY(28px);line-height:0}
+ .proof .portrait {width:min(72%,288px);transform:translateY(28px);line-height:0}
  .proof .portrait > :is(.portrait-base,.portrait-extension,.shirt-mark) {display:none}
  .proof .proof-illustration {display:block;width:100%}
  .proof .proof-vector {display:block;width:100%;height:auto;overflow:visible}
@@ -867,4 +867,13 @@ body.notes-filter-open {overflow:hidden}
 /* Mobile portrait spacing and the same section-boundary overlap as desktop. */
 @media(max-width:768px) {
  .proof .portrait {margin-top:32px;transform:translateY(28px)}
+}
+
+/* Shared contour weight; desktop sizing remains independent. */
+.proof .proof-vector [stroke-width="2.19"] {stroke-width:2.59}
+.proof .proof-vector [data-proof-shirt="unomy"] [stroke-width="4.38"] {stroke-width:5.18}
+/* Resizing to mobile always hides company shirts, including an active crossfade. */
+@media(max-width:768px) {
+ .proof .proof-vector [data-proof-shirt] {display:none!important}
+ .proof .proof-vector .proof-mobile-shirt {display:block;opacity:1}
 }
