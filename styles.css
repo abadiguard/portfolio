@@ -778,3 +778,93 @@ body.notes-filter-open {overflow:hidden}
 
 /* Slightly more breathing room between topic rows. */
 .notes-page .ptags,.notes-filter-tags {row-gap:9px}
+
+/* New illustration and palette apply to desktop only; mobile retains its portrait. */
+.proof-illustration {display:none}
+@media(min-width:769px) {
+ .proof {background:#f7f7f7;color:#24272d}
+ .proof .details,.proof .role,.proof .years,.proof .desc,.proof .ach a {color:#24272d}
+ .proof .portrait {width:min(80%,340px);transform:translateY(28px);line-height:0}
+ .proof .portrait > :is(.portrait-base,.portrait-extension,.shirt-mark) {display:none}
+ .proof .proof-illustration {display:block;width:100%}
+ .proof .proof-vector {display:block;width:100%;height:auto;overflow:visible}
+ .proof .proof-shirt-layer {transform-box:fill-box;transform-origin:center;will-change:clip-path,opacity,transform}
+ .proof .logo-box {position:relative;opacity:1;color:#c4c4c4}
+ .proof .logo-box .brand-mark {opacity:0}
+ .proof .logo-box::after {content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:var(--proof-brand-image) center / contain no-repeat;mask:var(--proof-brand-image) center / contain no-repeat;transition:background-color .3s ease,transform .3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+ .proof .logo-box[aria-pressed="true"] {color:#24272d}
+ .proof .logo-box:is(:hover,[aria-pressed="true"])::after {transform:scale(1.05)}
+ .proof .logo-unomy::after {translate:0 -2px}
+ .proof.compact-layout .portrait {transform:translate(24px,28px)}
+ .proof.compact-layout .track svg {filter:brightness(0) saturate(100%) invert(77%);opacity:1}
+}
+
+/* Inline brand artwork also renders reliably in local-file previews. */
+.proof-brand-vector {display:none}
+@media(min-width:769px) {
+ .proof .logo-box::after {content:none}
+ .proof .proof-brand-vector {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:inherit;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+ .proof .proof-brand-vector svg {display:block;width:100%;height:100%;max-width:100%;fill:currentColor}
+ .proof .logo-box:is(:hover,[aria-pressed="true"]) .proof-brand-vector {transform:scale(1.05)}
+ .proof .logo-unomy .proof-brand-vector {translate:0 -2px}
+}
+
+/* Desktop proof: stable illustration and role-title anchors for every company. */
+@media(min-width:769px) {
+ .hero::after {display:none}
+ .proof .grp {grid-template-rows:90px 430px}
+ .proof .logos {margin-bottom:0}
+ .proof .portrait {align-self:end}
+ .proof:not(.compact-layout) .details {align-self:start;top:96px;padding-bottom:100px;height:auto!important}
+ .proof .proof-shirt-layer {will-change:opacity}
+}
+
+@media(min-width:769px) and (prefers-reduced-motion:no-preference) {
+ /* Match the shared site's link-arrow timing without affecting the link text. */
+ .proof .ach a .parr {transform:translateX(0);transition:transform .2s ease .2s}
+ .proof .ach a:is(:hover,:focus-visible) .parr {transform:translateX(2px);animation:more-arrow-wiggle .9s ease-in-out .4s infinite}
+ .proof .proof-eye {transform-box:fill-box;transform-origin:center;transform:translate(2px,2.4px)}
+ .proof .proof-vector.is-working .proof-eye {animation:proof-working-eyes 7.5s ease-in-out infinite}
+ @keyframes proof-working-eyes {
+  0%,54%,58%,100% {transform:translate(2px,2.4px) scaleY(1)}
+  56% {transform:translate(2px,2.4px) scaleY(.12)}
+ }
+}
+
+/* Keep the new, shorter SVG aligned with the existing desktop head position. */
+@media(min-width:769px) {
+ .proof .grp {grid-template-rows:90px 401px}
+ .proof-vector[data-art-version="20261130"] .proof-eye {transform:scaleY(1)}
+}
+@media(min-width:769px) and (prefers-reduced-motion:no-preference) {
+ .proof-vector[data-art-version="20261130"].is-working .proof-eye {animation:proof-new-eyelids 6.2s ease-in-out infinite}
+ @keyframes proof-new-eyelids {0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+}
+
+/* Blink with two drawn eyelid poses; never scale or distort the line artwork. */
+.proof-vector[data-art-version="20261130"] .proof-eye {transform:none!important;animation:none!important}
+.proof-eye-open {opacity:1}
+.proof-eye-closed {opacity:0}
+@media(min-width:769px) and (prefers-reduced-motion:no-preference) {
+ .proof-vector.is-working .proof-eye-open {animation:proof-blink-open 6.2s linear infinite}
+ .proof-vector.is-working .proof-eye-closed {animation:proof-blink-closed 6.2s linear infinite}
+ @keyframes proof-blink-open {0%,46%,50%,100%{opacity:1}47.3%,48.5%{opacity:0}}
+ @keyframes proof-blink-closed {0%,46%,50%,100%{opacity:0}47.3%,48.5%{opacity:1}}
+}
+
+/* Mobile uses the new artwork and palette; the existing logo rail is unchanged. */
+.proof-mobile-shirt {display:none}
+@media(max-width:768px) {
+ .proof {background:#f7f7f7;color:#24272d}
+ .proof .proof-illustration {display:block;width:100%}
+ .proof .proof-vector {display:block;width:100%;height:auto;overflow:visible}
+ .proof .portrait > :is(.portrait-base,.portrait-extension,.shirt-mark) {display:none}
+ .proof .proof-shirt-layer {display:none}
+ .proof .proof-mobile-shirt {display:block}
+ .proof .track svg {filter:none;color:#24272d;opacity:1}
+}
+
+/* Mobile portrait spacing and the same section-boundary overlap as desktop. */
+@media(max-width:768px) {
+ .proof .portrait {margin-top:32px;transform:translateY(28px)}
+}
