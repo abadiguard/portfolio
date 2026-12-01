@@ -1,0 +1,202 @@
+/* Card-led match flow. The site's shared typography and icon motions are retained. */
+body.fit-page:has(.fit-card-flow) {background:#f7f7f7;overflow-x:hidden;}
+.fit-page .fit-card-flow.fit-question {
+ position:relative;display:flex;flex-direction:column;align-items:center;
+ min-height:calc(100svh - var(--fit-site-header-height));height:auto;
+ padding:36px 42px 100px;box-sizing:border-box;overflow:visible;
+}
+.fit-card-flow .fit-question-heading {position:static;max-height:none;overflow:visible;flex:none;}
+.fit-card-flow .fit-character {display:block;width:120px;height:120px;object-fit:contain;flex:none;margin:32px auto 0;}
+.fit-card-flow.fit-question .fit-question-title {font:500 18px/1.5 var(--f);max-width:600px;margin:24px auto 0;text-wrap:balance;}
+.fit-card-flow .fit-question-heading > p {width:100%;max-width:540px;margin:20px auto 0;font:400 16px/1.6 var(--f);text-wrap:balance;}
+.fit-card-flow .fit-top-back {position:absolute;top:76px;left:42px;width:44px;height:44px;padding:0;margin:0;z-index:4;}
+.fit-card-flow .fit-top-back > [hidden] {display:none;}
+.fit-card-flow .fit-top-back:focus-visible {outline:2px solid #f5c83d;outline-offset:4px;}
+.fit-card-flow.fit-question .fit-progress.fit-progress-continuous {
+ position:relative;display:block;width:150px;height:10px;box-sizing:border-box;
+ margin:0;padding:0;border:1px solid #e8ebf0;border-radius:999px;background:#fff;isolation:isolate;
+}
+.fit-card-flow .fit-progress-continuous::before,.fit-card-flow .fit-progress-continuous::after {content:none;}
+.fit-card-flow .fit-progress-continuous > li {position:absolute;width:1px;height:1px;border:0;opacity:0;overflow:hidden;}
+.fit-card-flow .fit-progress-fill {position:absolute;left:-1px;top:-1px;height:10px;border-radius:999px;background:var(--yellow);z-index:2;}
+.fit-card-flow .fit-progress-unavailable {position:absolute;left:40%;right:0;top:0;bottom:0;background:#eceef2;border-radius:0 999px 999px 0;pointer-events:none;}
+.fit-card-flow.fit-question .fit-progress-continuous > .fit-match-rays {left:auto;right:-6px;top:-21px;}
+.fit-page .fit-card-flow.fit-question .fit-question-form {width:100%;max-width:1280px;margin:48px auto 0;}
+.fit-card-flow.fit-question .fit-options {
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;
+ grid-template-rows:none;gap:20px;width:100%;max-width:none;height:auto;margin:0 auto;padding:0 0 12px;
+ overflow:visible;scroll-snap-type:none;
+}
+.fit-card-flow.fit-question .fit-options-three {max-width:none;}
+.fit-card-flow.fit-question .fit-option {
+ display:flex;position:relative;flex:0 0 264px;min-width:0;width:264px;max-width:100%;min-height:264px;box-sizing:border-box;
+ padding:32px 20px 28px;border:1px solid transparent;border-radius:10px;background:#fff;color:#24272d;
+ box-shadow:0 12px 28px rgb(36 39 45 / 6%);text-align:center;cursor:pointer;overflow:visible;
+ transition:transform 650ms cubic-bezier(.22,.61,.36,1),box-shadow 650ms ease,border-color 250ms ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.fit-card-flow.fit-question .fit-option-body {display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:none;min-height:0;overflow:visible;}
+.fit-card-flow.fit-question .fit-option-input,.fit-card-flow.fit-question .fit-option-radio {display:none;}
+.fit-card-flow.fit-question .fit-option .fit-option-art {height:84px;width:160px;flex:none;overflow:visible;color:#24272d;}
+.fit-card-flow.fit-question .fit-option .fit-option-icon {width:160px;height:150px;margin-top:-60px;overflow:visible;}
+.fit-card-flow.fit-question .fit-option .fit-option-title {display:block;flex:none;min-height:0;margin:20px 0 0;padding:0;color:#24272d;font:500 14px/1.4 var(--f);text-wrap:balance;}
+.fit-card-flow.fit-question .fit-option .fit-option-copy {flex:none;min-height:0;width:100%;max-width:30ch;margin:10px 0 0;color:#24272d;font:500 12px/1.6 var(--f);text-wrap:balance;}
+.fit-card-flow .fit-option:focus {outline:none;}
+.fit-card-flow .fit-option:focus-visible {outline:2px solid #f5c83d;outline-offset:4px;}
+.fit-card-flow .fit-option.is-card-chosen {border-color:transparent;box-shadow:0 2px 8px rgb(36 39 45 / 5%);transform:translateY(2px);}
+.fit-card-flow.fit-has-cards .fit-question-form > .fit-navigation {display:none;}
+.fit-card-flow .fit-domain-rail {width:100%;max-width:none;position:static;overflow:visible;padding-inline:0;}
+.fit-card-flow .fit-domain-page {display:none!important;}
+.fit-card-flow .fit-response-content {
+ display:flex;flex-direction:column;align-items:center;width:100%;max-width:540px;
+ min-height:0;padding:0;margin:32px auto 0;
+}
+.fit-card-flow.fit-stage-response .fit-response-art {width:120px;height:120px;overflow:visible;}
+.fit-card-flow .fit-response-art .fit-character {margin:0;}
+.fit-card-flow.fit-stage-response .fit-response-content .fit-question-title {margin:24px 0 0;max-width:420px;}
+.fit-card-flow.fit-stage-response .fit-response-content :is(.fit-approach-description,.fit-final-description,.fit-look-reassurance) {width:100%;max-width:540px;margin:20px 0 0;font:400 16px/1.6 var(--f);text-wrap:balance;}
+.fit-page .fit-card-flow.fit-stage-response .fit-question-form {margin:60px auto 0;}
+.fit-card-flow .fit-question-form > .fit-navigation,.fit-card-flow > .fit-navigation {
+ position:static;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ width:100%;max-width:540px;min-height:0;height:auto;gap:16px;margin:60px auto 0;padding:0;
+}
+.fit-card-flow .fit-question-form > .fit-navigation {margin:0 auto;}
+.fit-card-flow .fit-navigation .fit-next {width:312px;max-width:100%;height:60px;min-height:60px;border:0;border-radius:8px;background:var(--yellow);font:500 16px/1.4 var(--f);}
+.fit-card-flow.fit-sector-result .fit-terminal-prompt {max-width:540px;width:100%;margin:36px auto 0;}
+.fit-card-flow.fit-sector-result .fit-terminal-action {margin-top:60px;}
+@media(hover:hover) and (pointer:fine) {
+ .fit-card-flow .fit-option:hover {transform:translateY(2px);box-shadow:0 3px 12px rgb(36 39 45 / 4%);}
+}
+@media(max-width:720px) {
+ .fit-page .fit-card-flow.fit-question {padding:36px 32px 48px;min-height:calc(100svh - var(--fit-site-header-height));}
+ .fit-card-flow .fit-top-back {top:76px;left:16px;}
+ .fit-card-flow .fit-character {margin-top:32px;}
+ .fit-card-flow.fit-question .fit-question-title {max-width:330px;margin-top:24px;font-size:18px;}
+ .fit-page .fit-card-flow.fit-question .fit-question-form {margin-top:48px;}
+ .fit-card-flow.fit-question .fit-options,.fit-card-flow.fit-question .fit-options-three {gap:12px;max-width:420px;}
+ .fit-card-flow.fit-question .fit-option {flex-basis:100%;width:100%;min-height:196px;padding:28px 20px;}
+ .fit-card-flow.fit-question .fit-option-body {width:100%;max-width:100%;}
+ .fit-card-flow.fit-question .fit-option .fit-option-art {height:64px;}
+ .fit-card-flow.fit-question .fit-option .fit-option-icon {width:140px;height:131.25px;margin:-60px auto 0;}
+ .fit-card-flow.fit-question .fit-option .fit-option-title {margin-top:16px;}
+ .fit-card-flow.fit-question .fit-option .fit-option-copy {max-width:28ch;}
+ .fit-card-flow.fit-stage-response {padding-bottom:132px;}
+ .fit-card-flow.fit-stage-response .fit-response-content {min-height:0;max-width:540px;margin-top:32px;padding:0;}
+ .fit-card-flow.fit-stage-response .fit-response-art {width:120px;height:120px;}
+ .fit-card-flow.fit-stage-response .fit-response-content .fit-question-title {margin-top:24px;}
+ .fit-card-flow.fit-stage-response .fit-question-form > .fit-navigation,.fit-card-flow.fit-look > .fit-navigation {
+  position:fixed;left:0;right:0;bottom:0;width:100%;max-width:none;box-sizing:border-box;
+  margin:0;padding:16px 32px calc(32px + env(safe-area-inset-bottom,0px));z-index:10;
+  background:transparent;
+ }
+ .fit-card-flow .fit-navigation .fit-next {width:100%;max-width:540px;}
+ .fit-card-flow.fit-sector-result .fit-terminal-action {position:static;margin-top:48px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .fit-card-flow .fit-option {transition:none;}
+ .fit-card-flow .fit-option:hover {transform:none;}
+}
+
+/* Keep each option group centered beneath its question at every width. */
+.fit-card-flow.fit-question .fit-options {justify-content:center;margin-inline:auto;}
+
+/* Remove the previous white footer strip and its white shadow on all screens. */
+.fit-card-flow .fit-question-form > .fit-navigation,
+.fit-card-flow > .fit-navigation,
+.fit-card-flow .fit-look-action {background:transparent;box-shadow:none;}
+
+/* Desktop keeps a single scrollable row; phones keep a single column. */
+@media(min-width:721px) {
+ .fit-page .fit-card-flow.fit-question .fit-question-form {max-width:1280px;min-width:0;}
+ .fit-card-flow.fit-question .fit-options {
+  flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;overflow-y:hidden;
+  padding:12px 0 28px;scroll-padding-inline:0;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+ }
+ .fit-card-flow.fit-question .fit-options::-webkit-scrollbar {display:none;}
+ .fit-card-flow.fit-question .fit-option {flex:0 0 264px;}
+}
+@media(max-width:720px) {
+ .fit-card-flow.fit-question .fit-options {flex-direction:column;flex-wrap:nowrap;overflow:visible;}
+ .fit-card-flow.fit-question .fit-option {flex:0 0 auto;width:100%;}
+}
+
+/* Scale only card artwork; preserve card geometry and the existing hover motion. */
+.fit-card-flow.fit-question .fit-option .fit-option-art {
+ transform:scale(.8);transform-origin:center center;
+}
+
+/* Keep the character, Back, progress and site header separate from page content. */
+.fit-sequence-pending .fit-card-flow :is(.fit-character,.fit-response-art,.fit-top-back) {
+ opacity:1;visibility:visible;
+}
+@media(prefers-reduced-motion:no-preference) {
+ @view-transition {navigation:auto;}
+ .fit-card-flow .fit-character {view-transition-name:fit-character;}
+ .fit-card-flow .fit-top-back {view-transition-name:fit-back;}
+ .fit-card-flow .fit-progress {view-transition-name:fit-progress;}
+ body:has(.fit-card-flow) .fit-site-header {view-transition-name:fit-site-header;}
+ ::view-transition-old(root),::view-transition-new(root) {animation:none!important;}
+ ::view-transition-group(fit-character) {animation-duration:480ms;animation-timing-function:ease-in-out;}
+ ::view-transition-old(fit-character) {animation:fit-pose-out 480ms ease-in-out both;mix-blend-mode:normal;}
+ ::view-transition-new(fit-character) {animation:fit-pose-in 480ms ease-in-out both;mix-blend-mode:normal;}
+ html[data-fit-same-pose]::view-transition-old(fit-character) {animation:none;opacity:0;}
+ html[data-fit-same-pose]::view-transition-new(fit-character) {animation:none;opacity:1;}
+ ::view-transition-group(fit-back),::view-transition-group(fit-progress),::view-transition-group(fit-site-header) {animation-duration:0s;}
+ ::view-transition-old(fit-back),::view-transition-old(fit-progress),::view-transition-old(fit-site-header) {animation:none;opacity:0;}
+ ::view-transition-new(fit-back),::view-transition-new(fit-progress),::view-transition-new(fit-site-header) {animation:none;opacity:1;}
+ @keyframes fit-pose-out {0%{opacity:1}49%,100%{opacity:0}}
+ @keyframes fit-pose-in {0%,51%{opacity:0}100%{opacity:1}}
+}
+
+/* Align visible arrow and scrolling cards with the hamburger's ink edge.
+   Hamburger: 54px hit area, 80% artwork, 13px internal artwork inset. */
+body.fit-page:has(.fit-card-flow) {
+ --fit-shared-left:calc(clamp(1rem,2.5vw,2.5rem) + 15.8px + env(safe-area-inset-left,0px));
+}
+.fit-page .fit-card-flow.fit-question {padding-inline:var(--fit-shared-left);}
+.fit-card-flow .fit-top-back {left:calc(var(--fit-shared-left) - 13px);}
+@media(min-width:721px) {
+ .fit-page .fit-card-flow.fit-question .fit-question-form {max-width:none;}
+}
+
+/* Visual-only response: outlined muted track and a text continuation. */
+.fit-card-flow.fit-look .fit-progress.fit-progress-continuous {
+ background:#f7f7f7;box-shadow:none;border:1px solid #e8ebf0;
+}
+.fit-card-flow.fit-look .fit-progress-unavailable {background:#f7f7f7;}
+.fit-card-flow.fit-look .fit-progress-fill {border:0;outline:0;box-shadow:none;}
+.fit-card-flow.fit-look .fit-look-continuation .fit-look-reassurance {
+ width:100%;max-width:540px;margin:0;font:400 16px/1.6 var(--f);text-wrap:balance;
+}
+.fit-card-flow.fit-look .fit-look-continuation a {color:inherit;text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:720px) {
+ .fit-page .fit-card-flow.fit-look {padding-bottom:160px;}
+ .fit-card-flow.fit-look > .fit-look-continuation {
+  padding:16px 32px calc(32px + env(safe-area-inset-bottom,0px));
+ }
+}
+
+/* Match the no-fit result's 60px action gap plus its 24px text inset. */
+@media(min-width:721px) {
+ .fit-card-flow.fit-look > .fit-look-continuation {margin-top:84px;}
+}
+
+/* Let the prompt use its full available width and wrap only when necessary. */
+.fit-card-flow.fit-sector-result .fit-terminal-prompt {text-wrap:wrap;white-space:normal;}
+
+/* Local-file/non-view-transition arrivals are hidden before first paint. */
+html[data-fit-character-enter] .fit-card-flow .fit-character {opacity:0;}
+@media(prefers-reduced-motion:reduce) {
+ html[data-fit-character-enter] .fit-card-flow .fit-character {opacity:1;}
+}
+
+@media(prefers-reduced-motion:no-preference) {
+ html[data-fit-character-prefaded]::view-transition-group(fit-character) {animation-duration:220ms;}
+ html[data-fit-character-prefaded]::view-transition-old(fit-character) {animation:none;opacity:0;}
+ html[data-fit-character-prefaded]::view-transition-new(fit-character) {animation:fit-arrival-only 220ms ease-in-out both;}
+ @keyframes fit-arrival-only {from{opacity:0}to{opacity:1}}
+}
+
+/* Match the compact site-strip signature throughout the fit flow. */
+.fit-site-logo > .logo-svg {width:109.28571px;height:30.6px;}

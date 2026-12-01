@@ -473,7 +473,7 @@ main#home #work:focus,main#home ~ #contact:focus{outline:none}
 }
 
 /* Shared type and spacing system — 19 November 2026. */
-:root { --type-heading: 42px; --type-body: 16px; --weight-body: 400; --heading-stack-gap: 36px; --section-copy-top-space: 100px; --section-media-gap: 100px; }
+:root { --type-heading: 42px; --type-body: 16px; --weight-body: 400; --heading-stack-gap: 36px; --section-copy-top-space: 90px; --section-media-gap: 90px; }
 :is(.page-title,.section-title) { font-size: 42px !important; font-weight: 500; line-height: 1.12; letter-spacing: 0; max-width: 100%; text-transform: uppercase; }
 .hero .hero-title { font-size: 72px; font-weight: 500; }
 p { font-size: 16px !important; font-weight: 400 !important; }
@@ -481,24 +481,24 @@ p { font-size: 16px !important; font-weight: 400 !important; }
 .pill + :is(.page-title,.section-title) { margin-top: 36px; }
 .proof > .section-title, .own .section-title, .case > .section-title, .dec > .section-title { margin-top: 0; }
 .ownership-intro .pill + :is(.page-title,.section-title) { margin-top: 36px; }
-.proof,.own,.case,.dec,.contact,.qa-hero,.site-foot { padding-top: 100px; padding-bottom: 100px; }
-.hero { min-height: 0; padding-top: 100px; padding-bottom: 100px; }
+.proof,.own,.case,.dec,.contact,.qa-hero,.site-foot { padding-top: 90px; padding-bottom: 90px; }
+.hero { min-height: 0; padding-top: 90px; padding-bottom: 90px; }
 .hero .mid { flex: none; padding-bottom: 0; }
 .hero .mid p { margin-top: 36px; }
 .hero .arrow { margin: 36px 0 0; padding: 0; }
 .proof .grp { margin-top: 48px; }
 .role { font: 500 18px/1.2 var(--f); }
 .ownership-sequence .ownership-steps button { font: 400 16px/1.2 var(--f); }
-.form-header { margin-bottom: 100px; }
+.form-header { margin-bottom: 90px; }
 .qa-page { padding-bottom: 0; }
-.qa-content { padding-bottom: 100px; }
+.qa-content { padding-bottom: 90px; }
 @media (max-width: 768px) {
   :is(.page-title,.section-title) { font-size: 40px !important; }
-  .proof,.own,.case,.dec,.contact,.qa-hero,.site-foot { padding-top: 100px; padding-bottom: 100px; }
+  .proof,.own,.case,.dec,.contact,.qa-hero,.site-foot { padding-top: 90px; padding-bottom: 90px; }
   .proof .marq { margin-top: 48px; }
 }
 
-.proof.compact-layout { padding-top: 100px; padding-bottom: 100px; }
+.proof.compact-layout { padding-top: 90px; padding-bottom: 90px; }
 
 /* The portrait straddles the section boundary; spacing belongs to the copy. */
 .proof > .pill + :is(.page-title,.section-title) { margin-top: 36px; }
@@ -508,7 +508,7 @@ p { font-size: 16px !important; font-weight: 400 !important; }
   .proof:not(.compact-layout) .details {
     align-self: end;
     top: 0;
-    padding-bottom: 100px;
+    padding-bottom: 90px;
   }
 }
 
@@ -530,7 +530,7 @@ p { font-size: 16px !important; font-weight: 400 !important; }
 .error-message, .confidential-note { font-size: 14px; font-weight: 400; }
 .site-foot .built-label, .site-foot .fine { font-size: 14px !important; font-weight: 400 !important; }
 .qa-hero { padding-bottom: 0; }
-.qa-content { padding-top: 100px; }
+.qa-content { padding-top: 90px; }
 .qa-item h2 { font: 500 18px/1.35 var(--f); }
 .qa-item p { margin-top: 16px; font: 400 16px/1.75 var(--f); }
 .qa-item + .qa-item { margin-top: 48px; }
@@ -574,7 +574,7 @@ p { font-size: 16px !important; font-weight: 400 !important; }
     align-self: start;
     top: calc(88px + clamp(.256rem,.512vw,.448rem));
     padding-top: 0;
-    padding-bottom: calc(100px + 88px + clamp(.256rem,.512vw,.448rem));
+    padding-bottom: calc(90px + 88px + clamp(.256rem,.512vw,.448rem));
   }
   .proof .role { min-height: 21.6px; }
 }
@@ -583,7 +583,7 @@ p { font-size: 16px !important; font-weight: 400 !important; }
 @media (min-width: 769px) {
   .proof:not(.compact-layout) .details {
     top: calc(138px + clamp(.256rem,.512vw,.448rem));
-    padding-bottom: calc(100px + 138px + clamp(.256rem,.512vw,.448rem));
+    padding-bottom: calc(90px + 138px + clamp(.256rem,.512vw,.448rem));
   }
 }
 
