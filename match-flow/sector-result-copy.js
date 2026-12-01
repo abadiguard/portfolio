@@ -26,6 +26,7 @@
       description:'Commerce and marketplace platforms require balancing very different user needs at once. I focus on designing smooth discovery, decision-making, and operational flows that keep users engaged from first click to conversion',
       matched:true
     },
+    'legaltech':{title:'Looks like a match',description:'I help simplify complex legal workflows, connecting intake, documents, and decisions into clear product experiences',matched:true},
     'other':{
       title:'Let’s explore the fit',
       description:'Complex products succeed when the UX makes the right action obvious. I bring a strategic, product-first approach to untangling messy workflows and turning them into clear, intuitive experiences that users adopt fast',

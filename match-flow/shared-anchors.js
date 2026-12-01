@@ -11,7 +11,7 @@
  if(page==='sector-result.html') {
   var sector=params.get('sector');
   if(!sector){try{sector=sessionStorage.getItem('liat-match-sector:'+(params.get('stage')||'starting')+':'+(params.get('audience')||'b2c'));}catch(e){}}
-  var matched=['ai-automation-productivity','fintech-insurtech','cybersecurity-data','ecommerce-marketplaces'];
+  var matched=['ai-automation-productivity','fintech-insurtech','cybersecurity-data','ecommerce-marketplaces','legaltech'];
   root.dataset.fitPose='character-'+(matched.includes(sector)?6:(['gaming-entertainment','healthtech-medtech'].includes(sector)?7:5));
  }
  // Preload the actual pose, rather than a placeholder that will be replaced.
@@ -26,7 +26,7 @@
   if(page==='look.html')return 'character-7';
   if(page==='sector-result.html'){
    var sector=query.get('sector');
-   return 'character-'+(['ai-automation-productivity','fintech-insurtech','cybersecurity-data','ecommerce-marketplaces'].includes(sector)?6:(['gaming-entertainment','healthtech-medtech'].includes(sector)?7:5));
+   return 'character-'+(['ai-automation-productivity','fintech-insurtech','cybersecurity-data','ecommerce-marketplaces','legaltech'].includes(sector)?6:(['gaming-entertainment','healthtech-medtech'].includes(sector)?7:5));
   }
   return null;
  }
@@ -66,13 +66,22 @@
  }};
  document.addEventListener('DOMContentLoaded',settleCharacter);
  window.addEventListener('pagereveal',function(event){
-  sharedTransition=Boolean(event.viewTransition);prepare();
+  sharedTransition=Boolean(event.viewTransition);
+  // A regular pagereveal must not restart an arrival already running after DOMContentLoaded.
   if(sharedTransition){arrivalEpoch++;if(arrival)arrival.cancel();root.removeAttribute('data-fit-character-enter');}
  });
- window.addEventListener('pageshow',function(event){if(event.persisted){prepare();settleCharacter();}});
+ window.addEventListener('pageshow',function(event){if(event.persisted){
+  sharedTransition=false;prepare();
+  var character=document.querySelector('.fit-character');if(character)character.style.removeProperty('opacity');
+  departure=null;settleCharacter();
+ }});
  reduced.addEventListener('change',function(){if(reduced.matches){arrivalEpoch++;if(arrival)arrival.cancel();if(departure)departure.cancel();root.removeAttribute('data-fit-character-enter');}});
  window.addEventListener('pagehide',function(){
-  arrivalEpoch++;if(arrival)arrival.cancel();if(departure)departure.cancel();
+  arrivalEpoch++;
+  // Commit invisibility before cancelling: cancellation otherwise restores the old pose.
+  var character=document.querySelector('.fit-character');
+  if(departure&&character)character.style.opacity='0';
+  if(arrival)arrival.cancel();if(departure)departure.cancel();
   try{sessionStorage.setItem(key,root.dataset.fitPose);}catch(e){}
  });
 })();

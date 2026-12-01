@@ -11,7 +11,8 @@
   var copy=Object.prototype.hasOwnProperty.call(window.FIT_SECTOR_RESULTS,sector)?window.FIT_SECTOR_RESULTS[sector]:null;
   if(!copy){location.replace('sector.html'+query);return;}
   document.getElementById('sector-result-title').textContent=copy.title;
-  document.getElementById('sector-result-description').textContent=copy.description;
+  var audienceCopy=window.FIT_SECTOR_AUDIENCE_RESULTS&&window.FIT_SECTOR_AUDIENCE_RESULTS[audience];
+  document.getElementById('sector-result-description').textContent=(audienceCopy&&audienceCopy[sector])||copy.description;
   var character=copy.title==='Looks like a match'?6:(!copy.matched?7:5);
   document.querySelector('.fit-character').src='assets/character-'+character+'.svg'+(character===7?'?v=20261201-revision-2':'');
   document.documentElement.dataset.fitPose='character-'+character;

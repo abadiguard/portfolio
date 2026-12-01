@@ -244,3 +244,7 @@ html[data-fit-character-enter] .fit-card-flow .fit-character {opacity:0;}
  .fit-card-flow.fit-question .fit-options {justify-content:safe center;margin-inline:0;padding-inline:0;scroll-padding-inline:0;scroll-snap-type:none;}
  .fit-card-flow.fit-question .fit-options.is-scrollable-row {justify-content:flex-start;}
 }
+
+/* Legacy Next controls are routing hooks only on card-selection screens.
+   Hide before JavaScript runs, including back-navigation snapshots. */
+.fit-card-flow.fit-has-cards .fit-question-form > .fit-navigation {display:none!important;visibility:hidden!important;}
