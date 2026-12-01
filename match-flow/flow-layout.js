@@ -1,6 +1,7 @@
 (function(){
   'use strict';
   var main=document.querySelector('.fit-question');
+  if(main&&main.classList.contains('fit-card-flow'))return;
   var track=main&&main.querySelector('.fit-options');
   var footer=main&&main.querySelector('.fit-question-form > .fit-navigation');
   if(!track||!footer)return;

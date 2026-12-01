@@ -7,12 +7,18 @@
   function navigate(url){
     if(reduced.matches||!main||typeof main.animate!=='function'){window.location.assign(url);return;}
     if(leaving)return;
-    var progress=main.querySelector('.fit-progress');
-    var targets=progress?Array.from(main.children).reduce(function(list,node){
-      if(node.classList.contains('fit-question-heading'))return list.concat(Array.from(node.children).filter(function(child){return child!==progress;}));
-      return list.concat([node]);
-    },[]):[main];
-    leavingAnimations=targets.map(function(node){return node.animate([{opacity:getComputedStyle(node).opacity},{opacity:0}],{duration:380,easing:'ease-in-out',fill:'forwards'});});
+    // Shared visual anchors must remain opaque until the next document takes over.
+    function changingContent(node){
+      if(node.matches('.fit-progress,.fit-character,.fit-response-art,.fit-top-back,script'))return [];
+      if(node.querySelector('.fit-progress,.fit-character,.fit-response-art,.fit-top-back')){
+        return Array.from(node.children).flatMap(changingContent);
+      }
+      return [node];
+    }
+    var targets=Array.from(main.children).flatMap(changingContent);
+    leavingAnimations=targets.map(function(node){return node.animate([{opacity:getComputedStyle(node).opacity},{opacity:0}],{duration:240,easing:'ease-in-out',fill:'forwards'});});
+    var characterDeparture=window.FitCharacterMotion&&window.FitCharacterMotion.depart(url);
+    if(characterDeparture)leavingAnimations.push(characterDeparture);
     leaving=Promise.all(leavingAnimations.map(function(animation){return animation.finished;}));
     leaving.then(function(){window.location.assign(url);}).catch(function(){leaving=null;});
   }

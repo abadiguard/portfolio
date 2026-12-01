@@ -5,14 +5,14 @@
   if(!main)return;
   var header=main.querySelector('.fit-question-heading');
   var options=Array.from(main.querySelectorAll('.fit-option'));
-  if(main.classList.contains('fit-stage-response'))options=Array.from(main.querySelectorAll('.fit-response-content > *'));
+  if(main.classList.contains('fit-stage-response'))options=Array.from(main.querySelectorAll('.fit-response-content > *')).filter(function(node){return !node.classList.contains('fit-response-art');});
   var leadForm=main.querySelector('.fit-lead-form');
   if(!options.length&&leadForm)options=[leadForm];
   var answerPanel=main.querySelector('.fit-answer-panel, .fit-sector-panel');
   if(!options.length&&answerPanel)options=[answerPanel];
   var navigation=main.querySelector('.fit-navigation');
   var progress=main.querySelector('.fit-progress');
-  var headingNodes=header?Array.from(header.children).filter(function(node){return !node.classList.contains('fit-progress');}):[];
+  var headingNodes=header?Array.from(header.children).filter(function(node){return !node.matches('.fit-progress,.fit-character,script');}):[];
   var nodes=headingNodes.concat(options,[navigation]).filter(Boolean);
   var reduced=matchMedia('(prefers-reduced-motion: reduce)');
   var animations=[];

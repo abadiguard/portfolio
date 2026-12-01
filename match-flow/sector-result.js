@@ -12,15 +12,19 @@
   if(!copy){location.replace('sector.html'+query);return;}
   document.getElementById('sector-result-title').textContent=copy.title;
   document.getElementById('sector-result-description').textContent=copy.description;
+  var character=copy.title==='Looks like a match'?6:(!copy.matched?7:5);
+  document.querySelector('.fit-character').src='assets/character-'+character+'.svg'+(character===7?'?v=20261201-revision-2':'');
+  document.documentElement.dataset.fitPose='character-'+character;
+
   var rays=document.getElementById('sector-match-rays');
   // SVG elements do not reflect the HTML `hidden` property consistently.
   if(copy.title==='Looks like a match')rays.removeAttribute('hidden');
   else rays.setAttribute('hidden','');
-  document.getElementById('sector-result-prompt').hidden=!copy.matched;
   document.getElementById('sector-result-call').hidden=!copy.matched;
   document.getElementById('sector-result-retry').hidden=copy.matched;
   document.getElementById('sector-result-calendar').href=window.MATCH_FLOW_CONFIG.calendarUrl;
   document.getElementById('sector-result-back').href='sector.html'+query;
+  document.querySelector('.fit-back').href='sector.html'+query;
   document.title=copy.title+' — Liat Abadi';
   var canonical=document.querySelector('link[rel="canonical"]');
   if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical);}
