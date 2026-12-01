@@ -4,7 +4,7 @@ var stage=new URLSearchParams(location.search).get('stage')||'starting';
 var copy=window.FIT_APPROACH_COPY[stage];
 if(!copy){location.replace('stage.html');return;}
 var form=document.getElementById('approach-form');
-form.querySelector('.fit-back').href='stage-response.html?stage='+encodeURIComponent(stage);
+document.querySelector('.fit-back').href='stage-response.html?stage='+encodeURIComponent(stage);
 var choices=Array.from(form.querySelectorAll('input[name="approach"]'));
 var key='liat-match-approach:'+stage;
 try{var saved=sessionStorage.getItem(key);choices.forEach(function(input){if(input.value===saved)input.checked=true;});}catch(error){}

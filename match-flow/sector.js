@@ -12,7 +12,7 @@
   var prevPage=form.querySelector('.fit-domain-page-prev'),nextPage=form.querySelector('.fit-domain-page-next');
   var key='liat-match-sector:'+stage+':'+audience;
   var desktop=matchMedia('(min-width:1136px)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  form.querySelector('.fit-back').href='audience.html'+query;
+  document.querySelector('.fit-back').href='audience.html'+query;
   try{var saved=sessionStorage.getItem(key);if(radios.some(function(r){return r.value===saved;}))radios.forEach(function(r){r.checked=r.value===saved;});}catch(e){}
   function save(){var selected=radios.find(function(r){return r.checked;});if(selected){try{sessionStorage.setItem(key,selected.value);}catch(e){}next.disabled=false;next.removeAttribute('aria-disabled');status.hidden=true;}}
   form.addEventListener('change',save);

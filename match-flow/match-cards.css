@@ -1,5 +1,5 @@
 /* Card-led match flow. The site's shared typography and icon motions are retained. */
-body.fit-page:has(.fit-card-flow) {background:#f7f7f7;overflow-x:hidden;}
+body.fit-page:has(.fit-card-flow) {background:#f5f5f5;overflow-x:hidden;}
 .fit-page .fit-card-flow.fit-question {
  position:relative;display:flex;flex-direction:column;align-items:center;
  min-height:calc(100svh - var(--fit-site-header-height));height:auto;
@@ -14,13 +14,13 @@ body.fit-page:has(.fit-card-flow) {background:#f7f7f7;overflow-x:hidden;}
 .fit-card-flow .fit-top-back:focus-visible {outline:2px solid #f5c83d;outline-offset:4px;}
 .fit-card-flow.fit-question .fit-progress.fit-progress-continuous {
  position:relative;display:block;width:150px;height:10px;box-sizing:border-box;
- margin:0;padding:0;border:1px solid #e8ebf0;border-radius:999px;background:#fff;isolation:isolate;
+ margin:0;padding:0;border:0;outline:0;border-radius:999px;background:#ebebeb;isolation:isolate;
 }
 .fit-card-flow .fit-progress-continuous::before,.fit-card-flow .fit-progress-continuous::after {content:none;}
 .fit-card-flow .fit-progress-continuous > li {position:absolute;width:1px;height:1px;border:0;opacity:0;overflow:hidden;}
 /* Legacy markers must never appear while the progress script is loading. */
 .fit-card-flow .fit-progress-continuous > .fit-progress-marker {display:none;}
-.fit-card-flow .fit-progress-fill {position:absolute;left:-1px;top:-1px;height:10px;border-radius:999px;background:var(--yellow);z-index:2;}
+.fit-card-flow .fit-progress-fill {position:absolute;left:0;top:0;height:10px;border-radius:999px;background:var(--yellow);z-index:2;}
 .fit-card-flow .fit-progress-unavailable {position:absolute;left:40%;right:0;top:0;bottom:0;background:#eceef2;border-radius:0 999px 999px 0;pointer-events:none;}
 .fit-card-flow.fit-question .fit-progress-continuous > .fit-match-rays {left:auto;right:-6px;top:-21px;}
 .fit-page .fit-card-flow.fit-question .fit-question-form {width:100%;max-width:1280px;margin:48px auto 0;}
@@ -31,7 +31,7 @@ body.fit-page:has(.fit-card-flow) {background:#f7f7f7;overflow-x:hidden;}
 }
 .fit-card-flow.fit-question .fit-options-three {max-width:none;}
 .fit-card-flow.fit-question .fit-option {
- display:flex;position:relative;flex:0 0 264px;min-width:0;width:264px;max-width:100%;min-height:264px;box-sizing:border-box;
+ display:flex;position:relative;flex:0 0 312px;min-width:0;width:312px;max-width:100%;min-height:264px;box-sizing:border-box;
  padding:32px 20px 28px;border:1px solid transparent;border-radius:10px;background:#fff;color:#24272d;
  box-shadow:0 12px 28px rgb(36 39 45 / 6%);text-align:center;cursor:pointer;overflow:visible;
  transition:transform 650ms cubic-bezier(.22,.61,.36,1),box-shadow 650ms ease,border-color 250ms ease;
@@ -41,8 +41,8 @@ body.fit-page:has(.fit-card-flow) {background:#f7f7f7;overflow-x:hidden;}
 .fit-card-flow.fit-question .fit-option-input,.fit-card-flow.fit-question .fit-option-radio {display:none;}
 .fit-card-flow.fit-question .fit-option .fit-option-art {height:84px;width:160px;flex:none;overflow:visible;color:#24272d;}
 .fit-card-flow.fit-question .fit-option .fit-option-icon {width:160px;height:150px;margin-top:-60px;overflow:visible;}
-.fit-card-flow.fit-question .fit-option .fit-option-title {display:block;flex:none;min-height:0;margin:20px 0 0;padding:0;color:#24272d;font:500 14px/1.4 var(--f);text-wrap:balance;}
-.fit-card-flow.fit-question .fit-option .fit-option-copy {flex:none;min-height:0;width:100%;max-width:30ch;margin:10px 0 0;color:#24272d;font:500 12px/1.6 var(--f);text-wrap:balance;}
+.fit-card-flow.fit-question .fit-option .fit-option-title {display:block;flex:none;min-height:0;margin:20px 0 0;padding:0;color:#24272d;font:500 16px/1.4 var(--f);white-space:nowrap;}
+.fit-card-flow.fit-question .fit-option .fit-option-copy {flex:none;min-height:0;width:100%;max-width:none;margin:10px 0 0;color:#24272d;font:400 14px/1.6 var(--f);text-wrap:balance;}
 .fit-card-flow .fit-option:focus {outline:none;}
 .fit-card-flow .fit-option:focus-visible {outline:2px solid #f5c83d;outline-offset:4px;}
 .fit-card-flow .fit-option.is-card-chosen {border-color:transparent;box-shadow:0 2px 8px rgb(36 39 45 / 5%);transform:translateY(2px);}
@@ -81,7 +81,7 @@ body.fit-page:has(.fit-card-flow) {background:#f7f7f7;overflow-x:hidden;}
  .fit-card-flow.fit-question .fit-option .fit-option-art {height:64px;}
  .fit-card-flow.fit-question .fit-option .fit-option-icon {width:140px;height:131.25px;margin:-60px auto 0;}
  .fit-card-flow.fit-question .fit-option .fit-option-title {margin-top:16px;}
- .fit-card-flow.fit-question .fit-option .fit-option-copy {max-width:28ch;}
+ .fit-card-flow.fit-question .fit-option .fit-option-copy {max-width:none;}
  .fit-card-flow.fit-stage-response {padding-bottom:132px;}
  .fit-card-flow.fit-stage-response .fit-response-content {min-height:0;max-width:540px;margin-top:32px;padding:0;}
  .fit-card-flow.fit-stage-response .fit-response-art {width:120px;height:120px;}
@@ -116,7 +116,7 @@ body.fit-page:has(.fit-card-flow) {background:#f7f7f7;overflow-x:hidden;}
   -webkit-overflow-scrolling:touch;
  }
  .fit-card-flow.fit-question .fit-options::-webkit-scrollbar {display:none;}
- .fit-card-flow.fit-question .fit-option {flex:0 0 264px;}
+ .fit-card-flow.fit-question .fit-option {flex:0 0 312px;}
 }
 @media(max-width:720px) {
  .fit-card-flow.fit-question .fit-options {flex-direction:column;flex-wrap:nowrap;overflow:visible;}
@@ -162,12 +162,12 @@ body.fit-page:has(.fit-card-flow) {
  .fit-page .fit-card-flow.fit-question .fit-question-form {max-width:none;}
 }
 
-/* Visual-only response: outlined muted track and a text continuation. */
+/* Visual-only response: muted track and a text continuation. */
 .fit-card-flow.fit-look .fit-progress.fit-progress-continuous {
- background:#f7f7f7;box-shadow:none;border:1px solid #e8ebf0;
+ background:#ebebeb;box-shadow:none;border:0;outline:0;
 }
-.fit-card-flow.fit-look .fit-progress-unavailable {background:#f7f7f7;}
-.fit-card-flow.fit-look .fit-progress-fill {border:0;outline:0;box-shadow:none;}
+.fit-card-flow.fit-look .fit-progress-unavailable {background:#eceef2;}
+.fit-card-flow.fit-look .fit-progress-fill {left:0;top:0;border:0;outline:0;box-shadow:none;}
 .fit-card-flow.fit-look .fit-look-continuation .fit-look-reassurance {
  width:100%;max-width:540px;margin:0;font:400 16px/1.6 var(--f);text-wrap:balance;
 }
@@ -202,3 +202,9 @@ html[data-fit-character-enter] .fit-card-flow .fit-character {opacity:0;}
 
 /* Match the compact site-strip signature throughout the fit flow. */
 .fit-site-logo > .logo-svg {width:109.28571px;height:30.6px;}
+
+/* Let mobile cards use the available screen width for the larger typography. */
+@media(max-width:720px) {
+ .fit-page .fit-card-flow.fit-question .fit-question-form {width:calc(100vw - 32px);max-width:420px;flex-shrink:0;}
+ .fit-card-flow.fit-question .fit-option {padding-inline:16px;}
+}

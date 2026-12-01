@@ -9,7 +9,7 @@
   var key='liat-match-audience:'+stage;
   var status=document.getElementById('audience-status');
   var next=form.querySelector('.fit-next');
-  form.querySelector('.fit-back').href='approach.html'+query;
+  document.querySelector('.fit-back').href='approach.html'+query;
   try{var saved=sessionStorage.getItem(key);if(choices.some(function(input){return input.value===saved;}))choices.forEach(function(input){input.checked=input.value===saved;});}catch(error){}
   function save(){
     var selected=form.querySelector('input[name="audience"]:checked');

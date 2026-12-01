@@ -8,7 +8,7 @@
   back.setAttribute('aria-label','Back');
   // Keep a single visual arrow, while retaining its accessible name.
   Array.from(back.children).forEach(function(child){if(!child.classList.contains('fit-back-arrow'))child.hidden=true;});
-  main.prepend(back);
+  if(back.parentElement!==main)main.prepend(back);
  }
  var form=main.querySelector('.fit-question-form');
  var cards=Array.from(main.querySelectorAll('.fit-option'));

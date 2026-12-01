@@ -178,7 +178,7 @@ a.fit-start { text-decoration: none; color: var(--gray); }
 .fit-submit-reassurance { width: 100%; max-width: 520px; margin: 0; text-align: center; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
 .fit-reassurance-back { display: block; }
 .fit-lead-back { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.fit-lead-status { width: 100%; margin: 0; padding: 16px; color: var(--gray); background: #f7f7f7; border-radius: 8px; text-align: center; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
+.fit-lead-status { width: 100%; margin: 0; padding: 16px; color: var(--gray); background: #f5f5f5; border-radius: 8px; text-align: center; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
 .fit-lead-status[hidden] { display: none; }
 .fit-lead-status.is-error { color: #C62828; }
 .fit-look .fit-final-description { max-width: 540px; }
@@ -201,7 +201,7 @@ a.fit-start { text-decoration: none; color: var(--gray); }
 .fit-match .fit-final-description { max-width: 540px; }
 .fit-choice-status { margin: 16px auto 0; max-width: 540px; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
 .fit-preview-note { padding: 10px 24px; text-align: center; background: #fff7db; color: var(--gray); font: 400 12px/1.5 var(--f); }
-.fit-search-track { width: 128px; height: 8px; border-radius: 999px; background: #f7f7f7; overflow: hidden; margin-top: 72px; }
+.fit-search-track { width: 128px; height: 8px; border-radius: 999px; background: #f5f5f5; overflow: hidden; margin-top: 72px; }
 .fit-search-track span { display: block; width: 32%; height: 100%; background: var(--yellow); border-radius: inherit; animation: fit-search-sweep 1.8s ease-in-out infinite alternate; }
 @keyframes fit-search-sweep { to { transform: translateX(210%); } }
 @media (prefers-reduced-motion: reduce) { .fit-search-track span { animation: none; } }
@@ -644,7 +644,7 @@ html:has(.fit-site-menu[open]) { overflow:hidden; }
     justify-content:space-between;
     gap:16px;
     padding:10px max(32px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(32px,env(safe-area-inset-left,0px));
-    background:#f7f7f7;
+    background:#f5f5f5;
     box-shadow:none;
   }
   .fit-question-form > .fit-navigation > :is(.fit-back,.fit-next) {
