@@ -135,7 +135,7 @@ body.fit-page:has(.fit-card-flow) {background:#f5f5f5;overflow-x:hidden;}
 @media(prefers-reduced-motion:no-preference) {
  @view-transition {navigation:auto;}
  .fit-card-flow .fit-character {view-transition-name:fit-character;}
- .fit-card-flow .fit-top-back {view-transition-name:fit-back;}
+ .fit-card-flow .fit-top-back {view-transition-name:none;}
  .fit-card-flow .fit-progress {view-transition-name:fit-progress;}
  body:has(.fit-card-flow) .fit-site-header {view-transition-name:fit-site-header;}
  ::view-transition-old(root),::view-transition-new(root) {animation:none!important;}
@@ -147,9 +147,9 @@ body.fit-page:has(.fit-card-flow) {background:#f5f5f5;overflow-x:hidden;}
  ::view-transition-new(fit-character) {animation:fit-pose-in 480ms ease-in-out both;mix-blend-mode:normal;}
  html[data-fit-same-pose]::view-transition-old(fit-character) {animation:none;opacity:0;}
  html[data-fit-same-pose]::view-transition-new(fit-character) {animation:none;opacity:1;}
- ::view-transition-group(fit-back),::view-transition-group(fit-progress),::view-transition-group(fit-site-header) {animation-duration:0s;}
- ::view-transition-old(fit-back),::view-transition-old(fit-progress),::view-transition-old(fit-site-header) {animation:none;opacity:0;}
- ::view-transition-new(fit-back),::view-transition-new(fit-progress),::view-transition-new(fit-site-header) {animation:none;opacity:1;}
+ ::view-transition-group(fit-progress),::view-transition-group(fit-site-header) {animation-duration:0s;}
+ ::view-transition-old(fit-progress),::view-transition-old(fit-site-header) {animation:none;opacity:0;}
+ ::view-transition-new(fit-progress),::view-transition-new(fit-site-header) {animation:none;opacity:1;}
  @keyframes fit-pose-out {0%{opacity:1}49%,100%{opacity:0}}
  @keyframes fit-pose-in {0%,51%{opacity:0}100%{opacity:1}}
 }
