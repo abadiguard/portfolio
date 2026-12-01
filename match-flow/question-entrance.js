@@ -21,7 +21,7 @@
   function revealEverything(){
     stopped=true;
     animations.forEach(function(animation){animation.cancel();});
-    nodes.forEach(function(node){node.style.removeProperty('opacity');node.inert=false;});
+    nodes.forEach(function(node){node.style.removeProperty('opacity');node.style.removeProperty('visibility');node.inert=false;});
     root.classList.remove('fit-sequence-pending');
     if(progress)progress.classList.add('is-progress-advanced');
     if(window.FitProgressMotion)window.FitProgressMotion.play();
@@ -30,10 +30,11 @@
   nodes.forEach(function(node){node.style.opacity='0';node.inert=true;});
   root.classList.remove('fit-sequence-pending');
   function fade(node,duration,delay){
+    node.style.removeProperty('visibility');
     var frames=main.classList.contains('fit-stage-response')&&node!==header&&node!==navigation?[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}]:[{opacity:0},{opacity:1}];
     var animation=node.animate(frames,{duration:duration,delay:delay||0,easing:'ease-in-out',fill:'both'});
     animations.push(animation);
-    return animation.finished.then(function(){node.style.removeProperty('opacity');node.inert=false;animation.cancel();});
+    return animation.finished.then(function(){node.style.removeProperty('opacity');node.style.removeProperty('visibility');node.inert=false;animation.cancel();});
   }
   function wait(duration){return new Promise(function(resolve){window.setTimeout(resolve,duration);});}
   async function enter(){
