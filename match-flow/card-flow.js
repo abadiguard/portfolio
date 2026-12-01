@@ -14,6 +14,21 @@
  var cards=Array.from(main.querySelectorAll('.fit-option'));
  if(!form||!cards.length)return;
  main.classList.add('fit-has-cards');
+ // Fade only the right edge while further cards remain offscreen.
+ var track=main.querySelector('.fit-options');
+ function updateScrollHint(){
+  if(!track)return;
+  var more=matchMedia('(min-width:721px)').matches&&track.scrollWidth-track.clientWidth-track.scrollLeft>3;
+  track.classList.toggle('has-more-right',more);
+ }
+ if(track){
+  track.addEventListener('scroll',updateScrollHint,{passive:true});
+  window.addEventListener('resize',updateScrollHint);
+  window.addEventListener('pageshow',updateScrollHint);
+  if(typeof ResizeObserver==='function')new ResizeObserver(updateScrollHint).observe(track);
+  if(document.fonts)document.fonts.ready.then(updateScrollHint);
+  updateScrollHint();
+ }
  var next=form.querySelector('.fit-next');
  if(!next)return;
  var departing=false,timer=null;

@@ -205,6 +205,18 @@ html[data-fit-character-enter] .fit-card-flow .fit-character {opacity:0;}
 
 /* Let mobile cards use the available screen width for the larger typography. */
 @media(max-width:720px) {
- .fit-page .fit-card-flow.fit-question .fit-question-form {width:calc(100vw - 32px);max-width:420px;flex-shrink:0;}
+ .fit-page .fit-card-flow.fit-question {padding-inline:16px;}
+ .fit-page .fit-card-flow.fit-question .fit-question-form {width:100%;max-width:420px;min-width:0;margin-inline:auto;align-self:center;flex-shrink:0;}
+ .fit-card-flow.fit-question .fit-options {width:100%;padding-inline:0;box-sizing:border-box;align-items:center;}
  .fit-card-flow.fit-question .fit-option {padding-inline:16px;}
 }
+
+/* Scroll affordance fades into the page without blocking card clicks. */
+@media(min-width:721px) {
+ .fit-card-flow.fit-question .fit-options.has-more-right {
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 72px),transparent 100%);
+  mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 72px),transparent 100%);
+ }
+}
+/* Hidden result actions must stay hidden even during page transitions. */
+.fit-card-flow #sector-result-call[hidden],.fit-card-flow #sector-result-retry[hidden] {display:none!important;}
