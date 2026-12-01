@@ -133,11 +133,11 @@ body.fit-page:has(.fit-card-flow) {background:#f5f5f5;overflow-x:hidden;}
  opacity:1;visibility:visible;
 }
 @media(prefers-reduced-motion:no-preference) {
- @view-transition {navigation:auto;}
- .fit-card-flow .fit-character {view-transition-name:fit-character;}
+ @view-transition {navigation:none;}
+ .fit-card-flow .fit-character {view-transition-name:none;}
  .fit-card-flow .fit-top-back {view-transition-name:none;}
- .fit-card-flow .fit-progress {view-transition-name:fit-progress;}
- body:has(.fit-card-flow) .fit-site-header {view-transition-name:fit-site-header;}
+ .fit-card-flow .fit-progress {view-transition-name:none;}
+ body:has(.fit-card-flow) .fit-site-header {view-transition-name:none;}
  ::view-transition-old(root),::view-transition-new(root) {animation:none!important;}
  /* Only the new document may paint ordinary content; keep shared anchors separate. */
  ::view-transition-old(root) {opacity:0!important;}
@@ -251,3 +251,6 @@ html[data-fit-character-enter] .fit-card-flow .fit-character {opacity:0;}
 /* Legacy Next controls are routing hooks only on card-selection screens.
    Hide before JavaScript runs, including back-navigation snapshots. */
 .fit-card-flow.fit-has-cards .fit-question-form > .fit-navigation {display:none!important;visibility:hidden!important;}
+
+/* Use the single JS fade lifecycle; no cross-document screenshot overlays. */
+@view-transition {navigation:none;}
