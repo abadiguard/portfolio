@@ -35,6 +35,10 @@
       add('.fit-domain-flow-start',[{transform:'translate(0,0)'},{transform:'translate(-2px,0)'}],750);
       add('.fit-domain-flow-upper',[{transform:'translate(0,0)'},{transform:'translate(1px,-2px)'}],750);
       add('.fit-domain-flow-lower',[{transform:'translate(0,0)'},{transform:'translate(1px,2px)'}],750);
+    }else if(kind==='legaltech'){
+      // Hinge on the left/front spine; lift the free right-hand edge.
+      add('.fit-domain-book-cover',[{transform:'matrix(1,0,0,1,0,0)'},{transform:'matrix(1,-.046831,0,1.13,0,-11.27945)'}],800);
+      add('.fit-book-join-right',[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],800);
     }else if(kind==='fintech-insurtech'){
       add('.fit-domain-wave-new',[{opacity:0,transform:'translateX(-3px) scaleY(.35)'},{opacity:1,transform:'translateX(0) scaleY(1)'}],800);
       [0,1,2].forEach(function(i){add('.fit-domain-wave-'+i,[{transform:'translateX(0) scaleY(1)'},{transform:'translateX(3.6px) scaleY(1.3)'}],800);});

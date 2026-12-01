@@ -18,13 +18,18 @@
  var track=main.querySelector('.fit-options');
  function updateScrollHint(){
   if(!track)return;
-  var more=matchMedia('(min-width:721px)').matches&&track.scrollWidth-track.clientWidth-track.scrollLeft>3;
+  var horizontal=matchMedia('(min-width:721px)').matches;
+  track.classList.toggle('is-scrollable-row',horizontal&&track.scrollWidth>track.clientWidth+3);
+  var more=horizontal&&track.scrollWidth-track.clientWidth-track.scrollLeft>3;
   track.classList.toggle('has-more-right',more);
+  track.classList.toggle('has-more-left',matchMedia('(min-width:721px)').matches&&track.scrollLeft>3);
  }
  if(track){
   track.addEventListener('scroll',updateScrollHint,{passive:true});
   window.addEventListener('resize',updateScrollHint);
-  window.addEventListener('pageshow',updateScrollHint);
+  function startAtFirst(){track.scrollLeft=0;updateScrollHint();}
+  window.addEventListener('pageshow',startAtFirst);
+  document.addEventListener('fit:before-enter',startAtFirst);
   if(typeof ResizeObserver==='function')new ResizeObserver(updateScrollHint).observe(track);
   if(document.fonts)document.fonts.ready.then(updateScrollHint);
   updateScrollHint();

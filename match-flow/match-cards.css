@@ -220,3 +220,27 @@ html[data-fit-character-enter] .fit-card-flow .fit-character {opacity:0;}
 }
 /* Hidden result actions must stay hidden even during page transitions. */
 .fit-card-flow #sector-result-call[hidden],.fit-card-flow #sector-result-retry[hidden] {display:none!important;}
+
+/* Every card description has two deliberate, balanced lines. */
+.fit-card-flow .fit-option-copy .fit-copy-line {display:block;white-space:nowrap;}
+
+.fit-domain-book-cover {transform-box:view-box;transform-origin:0 0;}
+
+.fit-book-join-right {transform-box:view-box;transform-origin:102.472px 100.737px;transform:scaleY(0);}
+
+@media(min-width:721px) {
+ .fit-card-flow.fit-question .fit-options.has-more-left {
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 72px,#000 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 72px,#000 100%);
+ }
+ .fit-card-flow.fit-question .fit-options.has-more-left.has-more-right {
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 72px,#000 calc(100% - 72px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 72px,#000 calc(100% - 72px),transparent 100%);
+ }
+}
+
+/* Start overflow rows at the hamburger edge; center complete rows. */
+@media(min-width:721px) {
+ .fit-card-flow.fit-question .fit-options {justify-content:safe center;margin-inline:0;padding-inline:0;scroll-padding-inline:0;scroll-snap-type:none;}
+ .fit-card-flow.fit-question .fit-options.is-scrollable-row {justify-content:flex-start;}
+}
