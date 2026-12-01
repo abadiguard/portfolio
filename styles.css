@@ -1,5 +1,5 @@
 
-:root{--bg:#fff;--gray:#24272d;--ink:var(--gray);--p:12pt;--yellow:#FFDB6B;--line:#9a9ea8;--shade:rgba(0,0,0,.07);--bg2:#f7f7f7;--sh:0 8px 10px -6px rgba(36,39,45,.2),0 18px 26px -14px rgba(36,39,45,.22);--ph:#dfe1e5;--tgbg:#efefef;--tgbd:#e0e0e0;--tgc:#4D515A;
+:root{--bg:#fff;--gray:#24272d;--ink:var(--gray);--p:12pt;--yellow:#FFDB6B;--line:#9a9ea8;--shade:rgba(0,0,0,.07);--bg2:#f5f5f5;--sh:0 8px 10px -6px rgba(36,39,45,.2),0 18px 26px -14px rgba(36,39,45,.22);--ph:#dfe1e5;--tgbg:#efefef;--tgbd:#e0e0e0;--tgc:#4D515A;
 --type-display:72px;--type-heading:48px;--type-subheading:40px;--type-body:var(--p);--weight-heading:500;--weight-body:500;--line-heading:1.12;--line-body:1.6;--line-compact:1.5;--heading-stack-gap:2.5rem;--paragraph-stack-gap:1.75rem;--radius-card:14px;--section-media-gap:clamp(4rem,9vw,7rem);--results-content-gap:var(--section-media-gap);--section-copy-top-space:clamp(6.75rem,12vw,10.5rem);
 --f:"Lexend","Helvetica Neue",Arial,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -262,7 +262,7 @@ h1,:is(h1,h2),h3{word-break:normal;overflow-wrap:normal;text-wrap:balance}
 @media (max-width:768px){.posts{row-gap:var(--section-media-gap)}}
 
 /* ===== Contact form ===== */
-.contact{background:#f7f7f7;color:#24272D;padding:var(--section-copy-top-space) 0 clamp(4rem,9vw,7rem)}
+.contact{background:#f5f5f5;color:#24272D;padding:var(--section-copy-top-space) 0 clamp(4rem,9vw,7rem)}
 .lead-form-wrapper{font-family:'Lexend',sans-serif;direction:ltr;text-align:left;color:#24272D;padding:0 24px 16px;width:100%;max-width:600px;margin:0 auto;box-sizing:border-box}
 #leadForm{width:100%;opacity:1;margin:0;padding:0;transition:opacity .4s ease}
 .form-group{margin-bottom:28px}
@@ -653,7 +653,7 @@ section[tabindex="-1"]:focus { outline:none; }
 .posts .ptags .ptag {padding-inline:11px;flex-shrink:0}
 
 /* Notes on UX post tag background. */
-.posts .ptag {background:#f7f7f7}
+.posts .ptag {background:#f5f5f5}
 
 /* Outline stays outside the tag without affecting wrapping. */
 .posts .ptag {outline:1px solid #e8ebf0;outline-offset:0}
@@ -696,7 +696,7 @@ section[tabindex="-1"]:focus { outline:none; }
  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;
  margin:0;padding:var(--notes-topic-py) var(--notes-topic-px);min-height:28px;
  font:var(--notes-topic-weight) var(--notes-topic-size)/18px var(--f);letter-spacing:0;
- color:var(--gray,#24272d);background:#f7f7f7;border:0;border-radius:999px;
+ color:var(--gray,#24272d);background:#f5f5f5;border:0;border-radius:999px;
  outline:1px solid #e8ebf0;outline-offset:0;white-space:nowrap;flex-shrink:0;
  transition:background-color .22s ease,outline-color .22s ease,color .22s ease;
 }
@@ -736,7 +736,7 @@ body.notes-filter-open {overflow:hidden}
 .notes-filter-apply {display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--yellow,#ffdf6b);color:#24272d;border:0;border-radius:8px;padding:18px 24px;min-height:58px;cursor:pointer;font:500 14px/22px var(--f)}
 .notes-filter-arrow {display:inline-flex;transition:transform .2s ease .2s}
 .notes-filter-apply:focus-visible,.notes-filter-clear:focus-visible,.notes-filter-close:focus-visible,.notes-filter-trigger:focus-visible {outline:2px solid #24272d;outline-offset:4px}
-@media(hover:hover) {.notes-filter-trigger:hover,.notes-filter-close:hover {background:#f7f7f7}button.notes-topic:not(.is-selected):hover {background:#eceef2}}
+@media(hover:hover) {.notes-filter-trigger:hover,.notes-filter-close:hover {background:#f5f5f5}button.notes-topic:not(.is-selected):hover {background:#eceef2}}
 @media(prefers-reduced-motion:no-preference) {
  .notes-filter-dialog[open] {animation:notes-dialog-enter .28s cubic-bezier(.22,.61,.36,1) both}
  .notes-filter-dialog[open]::backdrop {animation:notes-backdrop-enter .24s ease both}
@@ -764,7 +764,7 @@ body.notes-filter-open {overflow:hidden}
 .notes-filter-actions {box-shadow:none}
 .notes-filter-actions::before {
  content:"";position:absolute;left:0;right:0;bottom:100%;height:48px;
- background:linear-gradient(to bottom,rgba(247,247,247,0),rgba(247,247,247,.88) 72%,#f7f7f7);
+ background:linear-gradient(to bottom,rgba(247,247,247,0),rgba(247,247,247,.88) 72%,#f5f5f5);
  pointer-events:none;opacity:0;transition:opacity .22s ease;
 }
 .notes-filter-dialog.has-more-topics .notes-filter-actions::before {opacity:1}
@@ -782,14 +782,14 @@ body.notes-filter-open {overflow:hidden}
 /* New illustration and palette apply to desktop only; mobile retains its portrait. */
 .proof-illustration {display:none}
 @media(min-width:769px) {
- .proof {background:#f7f7f7;color:#24272d}
+ .proof {background:#f5f5f5;color:#24272d}
  .proof .details,.proof .role,.proof .years,.proof .desc,.proof .ach a {color:#24272d}
  .proof .portrait {width:min(72%,288px);transform:translateY(28px);line-height:0}
  .proof .portrait > :is(.portrait-base,.portrait-extension,.shirt-mark) {display:none}
  .proof .proof-illustration {display:block;width:100%}
  .proof .proof-vector {display:block;width:100%;height:auto;overflow:visible}
  .proof .proof-shirt-layer {transform-box:fill-box;transform-origin:center;will-change:clip-path,opacity,transform}
- .proof .logo-box {position:relative;opacity:1;color:#c4c4c4}
+ .proof .logo-box {position:relative;opacity:1;color:#b8b8b8}
  .proof .logo-box .brand-mark {opacity:0}
  .proof .logo-box::after {content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:var(--proof-brand-image) center / contain no-repeat;mask:var(--proof-brand-image) center / contain no-repeat;transition:background-color .3s ease,transform .3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
  .proof .logo-box[aria-pressed="true"] {color:#24272d}
@@ -855,7 +855,7 @@ body.notes-filter-open {overflow:hidden}
 /* Mobile uses the new artwork and palette; the existing logo rail is unchanged. */
 .proof-mobile-shirt {display:none}
 @media(max-width:768px) {
- .proof {background:#f7f7f7;color:#24272d}
+ .proof {background:#f5f5f5;color:#24272d}
  .proof .proof-illustration {display:block;width:100%}
  .proof .proof-vector {display:block;width:100%;height:auto;overflow:visible}
  .proof .portrait > :is(.portrait-base,.portrait-extension,.shirt-mark) {display:none}
@@ -931,7 +931,7 @@ body.notes-filter-open {overflow:hidden}
  scroll-padding-inline:var(--proof-rail-edge);-webkit-overflow-scrolling:touch;
 }
 .proof .logos::-webkit-scrollbar {display:none;}
-.proof .logo-box {position:relative;flex-shrink:0;color:#c4c4c4;opacity:1;}
+.proof .logo-box {position:relative;flex-shrink:0;color:#b8b8b8;opacity:1;}
 .proof .logo-box[aria-pressed="true"] {color:#24272d;}
 .proof .logo-box .brand-mark {display:none;}
 .proof .proof-brand-vector {
@@ -1006,3 +1006,11 @@ body.notes-filter-open {overflow:hidden}
 
 /* Keep the ampersand attached to DESIGN when the section heading wraps. */
 #proof-h .proof-design-phrase {white-space:nowrap;}
+
+/* Company logos grow only while hovering an unselected option. */
+.proof .logos .logo-box {transform:scale(1);transition:color .3s ease,transform .65s cubic-bezier(.2,.7,.2,1);transform-origin:center;}
+@media(hover:hover) and (pointer:fine) {
+ .proof .logos .logo-box:not([aria-pressed="true"]):hover {transform:scale(1.1);}
+}
+.proof .logos .logo-box[aria-pressed="true"] {color:#24272d;transform:scale(1);}
+@media(prefers-reduced-motion:reduce) {.proof .logos .logo-box {transition:none;}}
