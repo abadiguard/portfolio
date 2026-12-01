@@ -18,6 +18,8 @@ body.fit-page:has(.fit-card-flow) {background:#f7f7f7;overflow-x:hidden;}
 }
 .fit-card-flow .fit-progress-continuous::before,.fit-card-flow .fit-progress-continuous::after {content:none;}
 .fit-card-flow .fit-progress-continuous > li {position:absolute;width:1px;height:1px;border:0;opacity:0;overflow:hidden;}
+/* Legacy markers must never appear while the progress script is loading. */
+.fit-card-flow .fit-progress-continuous > .fit-progress-marker {display:none;}
 .fit-card-flow .fit-progress-fill {position:absolute;left:-1px;top:-1px;height:10px;border-radius:999px;background:var(--yellow);z-index:2;}
 .fit-card-flow .fit-progress-unavailable {position:absolute;left:40%;right:0;top:0;bottom:0;background:#eceef2;border-radius:0 999px 999px 0;pointer-events:none;}
 .fit-card-flow.fit-question .fit-progress-continuous > .fit-match-rays {left:auto;right:-6px;top:-21px;}
