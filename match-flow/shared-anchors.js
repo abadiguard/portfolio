@@ -64,6 +64,23 @@
   departure=character.animate([{opacity:Number(getComputedStyle(character).opacity)},{opacity:0}],{duration:240,easing:'ease-in-out',fill:'forwards'});
   return departure;
  }};
+ // Do not paint Back while the new document is still being laid out.
+ function revealPositionedBack(){
+  var back=document.querySelector('.fit-top-back');if(!back)return;
+  back.style.visibility='hidden';
+  var ready=document.fonts?document.fonts.ready:Promise.resolve();
+  ready.then(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){
+   if(!back.isConnected)return;
+   var bounds=back.getBoundingClientRect();
+   // A centered/unstyled arrow must never be exposed over the character.
+   if(getComputedStyle(back).position==='absolute'&&bounds.width>0&&bounds.left<document.documentElement.clientWidth/3){
+    back.style.visibility='visible';
+   }
+  });});});
+ }
+ document.addEventListener('DOMContentLoaded',revealPositionedBack);
+ window.addEventListener('pageshow',revealPositionedBack);
+ window.addEventListener('resize',revealPositionedBack);
  document.addEventListener('DOMContentLoaded',settleCharacter);
  window.addEventListener('pagereveal',function(event){
   sharedTransition=Boolean(event.viewTransition);
