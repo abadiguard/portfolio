@@ -139,6 +139,9 @@ body.fit-page:has(.fit-card-flow) {background:#f5f5f5;overflow-x:hidden;}
  .fit-card-flow .fit-progress {view-transition-name:fit-progress;}
  body:has(.fit-card-flow) .fit-site-header {view-transition-name:fit-site-header;}
  ::view-transition-old(root),::view-transition-new(root) {animation:none!important;}
+ /* Only the new document may paint ordinary content; keep shared anchors separate. */
+ ::view-transition-old(root) {opacity:0!important;}
+ ::view-transition-new(root) {opacity:1!important;}
  ::view-transition-group(fit-character) {animation-duration:480ms;animation-timing-function:ease-in-out;}
  ::view-transition-old(fit-character) {animation:fit-pose-out 480ms ease-in-out both;mix-blend-mode:normal;}
  ::view-transition-new(fit-character) {animation:fit-pose-in 480ms ease-in-out both;mix-blend-mode:normal;}
