@@ -254,3 +254,9 @@ html[data-fit-character-enter] .fit-card-flow .fit-character {opacity:0;}
 
 /* Use the single JS fade lifecycle; no cross-document screenshot overlays. */
 @view-transition {navigation:none;}
+
+/* Reserve the progress slot while the rest of the document is still parsing. */
+.fit-card-flow.fit-question .fit-question-heading {padding-top:10px;}
+.fit-card-flow.fit-question .fit-progress.fit-progress-continuous {
+ position:absolute;left:50%;top:36px;transform:translateX(-50%);
+}
