@@ -27,7 +27,15 @@
     lines[0].textContent="DESIGN IS";lines[1].textContent="ABOUT SOLVING";lines[2].textContent="PROBLEMS";
     hero.classList.add("copy-reveal","copy-visible","arrow-reveal","intro-ready");
     completed=true;
+    pendingScroll=0;
+    window.removeEventListener("wheel",onWheel);
+    window.removeEventListener("touchstart",onTouchStart);
+    window.removeEventListener("touchmove",onTouchMove);
+    window.removeEventListener("keydown",onKey);
   }
+  window.addEventListener("pageshow",function(event){
+    if(event.persisted){saveFinalState();showFinalState();}
+  });
   if(window.location.hash&&window.location.hash!=="#home"){showFinalState();return}
   try{if(sessionStorage.getItem(introStateKey)==="1"){showFinalState();return}}catch(e){}
   function liftHeroToArrow(){
@@ -171,12 +179,15 @@
   var framePending=false;
   var startHeight=0;
   var startLogoY=0;
+  var startLogoWidth=160.71429;
+  var finalLogoWidth=109.28571;
   var finalHeight=64;
   var finalLogoY=32;
 
   function measure(){
     var scrollY=window.scrollY||0;
     var logoRect=sourceLogo.getBoundingClientRect();
+    startLogoWidth=logoRect.width||160.71429;
     startLogoY=logoRect.top+scrollY+logoRect.height/2;
 
     var safeTop=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;
@@ -200,7 +211,7 @@
 
     strip.style.height=(startHeight-(startHeight-finalHeight)*progress)+"px";
     stickyLogo.style.top=(startLogoY+(finalLogoY-startLogoY)*progress)+"px";
-    stickySvg.style.width=(132+(95.04-132)*progress)+"px";
+    stickySvg.style.width=(startLogoWidth+(finalLogoWidth-startLogoWidth)*progress)+"px";
     strip.style.boxShadow="0 1px 5px rgba(36,39,45,"+(0.06*progress)+")";
   }
 

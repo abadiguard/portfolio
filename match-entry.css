@@ -1,5 +1,5 @@
 /* Homepage entry to the separate product-fit questionnaire. */
-#contact.match-entry { background:#f7f7f7; color:#24272d; padding:100px 24px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+#contact.match-entry { background:#f7f7f7; color:#24272d; padding:90px 24px; display:flex; flex-direction:column; align-items:center; text-align:center; }
 .match-entry .fit-heading { display:flex; flex-direction:column; align-items:center; width:100%; }
 .match-entry .pill { display:inline-flex; align-items:center; justify-content:center; }
 .match-entry .section-title { margin:36px 0 0; }

@@ -17,7 +17,7 @@
   selected = name;
   const next = layers.find(layer => layer.dataset.proofShirt === name);
   if (!next || next === active) return;
-  if (!desktop.matches || reduced.matches || typeof next.animate !== 'function') { settle(next); return; }
+  if (reduced.matches || typeof next.animate !== 'function') { settle(next); return; }
   const previous = active;
   settle(previous);
   next.style.opacity = '1';
@@ -139,7 +139,7 @@
  });
  let visible = false, frame = null;
  function workingFrame(time) {
-  if (!outline || !visible || !desktop.matches || reduced.matches || document.hidden) { stopWorking(); return; }
+  if (!outline || !visible || reduced.matches || document.hidden) { stopWorking(); return; }
   smileFrame(time);
   scanFrame(time);
   blinkFrame(time);
@@ -165,7 +165,7 @@
   pupils.forEach(pupil => { if(pupil) pupil.removeAttribute('transform'); });
  }
  function syncWorking() {
-  if (!visible || !desktop.matches || reduced.matches || document.hidden) { stopWorking(); return; }
+  if (!visible || reduced.matches || document.hidden) { stopWorking(); return; }
   svg.classList.add('is-working');
   if(frame === null) frame = requestAnimationFrame(workingFrame);
  }
