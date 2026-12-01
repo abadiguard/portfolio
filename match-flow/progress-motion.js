@@ -10,8 +10,8 @@
  var rays=bar.querySelector('.fit-match-rays');
  if(rays)bar.appendChild(rays);
  var marker=bar.querySelector('.fit-progress-marker');if(marker)marker.remove();
- var fill=document.createElement('span');fill.className='fit-progress-fill';fill.setAttribute('aria-hidden','true');bar.appendChild(fill);
- var unavailable=document.createElement('span');unavailable.className='fit-progress-unavailable';unavailable.setAttribute('aria-hidden','true');bar.appendChild(unavailable);
+ var fill=bar.querySelector('.fit-progress-fill')||document.createElement('span');fill.className='fit-progress-fill';fill.setAttribute('aria-hidden','true');bar.appendChild(fill);
+ var unavailable=bar.querySelector('.fit-progress-unavailable')||document.createElement('span');unavailable.className='fit-progress-unavailable';unavailable.setAttribute('aria-hidden','true');bar.appendChild(unavailable);
  bar.classList.add('fit-progress-continuous');
  var from=target,dimFrom=dimTarget,motion=null,dimMotion=null;
  function previous(){try{var n=Number(sessionStorage.getItem(key));return n>=1&&n<=dots.length?n:target;}catch(e){return target;}}

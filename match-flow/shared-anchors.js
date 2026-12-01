@@ -2,6 +2,8 @@
  'use strict';
  var root=document.documentElement,key='liat-fit-departing-pose';
  try{root.toggleAttribute('data-fit-character-prefaded',sessionStorage.getItem('liat-fit-character-prefaded')==='1');sessionStorage.removeItem('liat-fit-character-prefaded');}catch(e){}
+ // Paint the outgoing progress state before the new document's body is parsed.
+ try{var initialStep=Number(sessionStorage.getItem('liat-fit-departing-step'));if(initialStep>=1&&initialStep<=5){root.style.setProperty('--fit-progress-initial',(initialStep*20)+'%');root.style.setProperty('--fit-progress-dim',sessionStorage.getItem('liat-fit-departing-dim')==='1'?'1':'0');}}catch(e){}
  var params=new URLSearchParams(location.search),page=location.pathname.split('/').pop();
  if(page==='stage-response.html') {
   root.dataset.fitPose=(params.get('stage')||'starting')==='starting'?'character-4':'character-3';
