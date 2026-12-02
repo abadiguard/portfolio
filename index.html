@@ -201,6 +201,20 @@
 @media (prefers-reduced-motion: reduce) {
   .ownership-steps .step-marker { transition: none; }
 }
+/* Hide complete scene layers: child visibility and animation fills cannot revive them. */
+.ownership-sequence.is-manual-clearing .art > svg:not(.garden-ground) {
+  opacity: 0 !important;
+  transition: opacity 350ms ease-in-out;
+}
+.ownership-sequence.is-manual-sowing :is(.garden-strip, .uproot-marks) {
+  opacity: 0 !important;
+}
+.ownership-sequence:is(.is-clearing-for-third, .is-manual-clearing) :is(.garden-plant, .garden-thorn, .sowing .packet, .sowing .sprout, .sowing .flower-growth, .sowing .seed) {
+  opacity: 0 !important;
+  transition: opacity 350ms ease-in-out;
+}
+.ownership-sequence.has-cleared-seeds .seed { visibility: hidden !important; }
+.ownership-sequence .seed-surface:not(.seed-late) { translate: 0 var(--remaining-seed-drop, 0px); }
 .ownership-sequence .seed-late { translate: 0 var(--late-seed-drop, 0px); }
 @keyframes ownership-line-in {
   from { transform: scaleX(0); }
@@ -1291,6 +1305,9 @@ function show(i){
       : returnPan;
     const lateSeedDrop = completedSegment >= 1 ? 1 : smooth(clamp((lateSeedTime - 1000) / 360));
     sowing.style.setProperty('--late-seed-drop', String(lateSeedDrop * 16) + 'px');
+    // Stage three buries the three remaining surface seeds before any growth.
+    const remainingSeedDrop = smooth(clamp((sowProgress - seedBurialKeyframe) / 0.14));
+    sowing.style.setProperty('--remaining-seed-drop', String(remainingSeedDrop * 16) + 'px');
     const leafProgress = reducedMotion.matches ? 0 : clamp((sowProgress - 0.87) / 0.13);
     const sway = Math.sin(leafProgress * Math.PI * 2) * Math.sin(leafProgress * Math.PI);
     const flowerIsGrown = flowerProgress >= 0.76 || (reducedMotion.matches && flowerProgress > 0);
@@ -1303,12 +1320,15 @@ function show(i){
     const sowingTime = 3600 * sowProgress;
     const animations = sowing.getAnimations?.({ subtree: true }) ?? [];
     if (animations.length) {
-      for (const animation of animations) { animation.pause(); animation.currentTime = sowingTime; }
+      for (const animation of animations) {
+        if (animation.id === 'garden-seed-transition') continue;
+        animation.pause(); animation.currentTime = sowingTime;
+      }
     } else {
       sowing.style.setProperty('--seek', String(-sowingTime / 1000) + 's');
     }
     // Move the SVG clip directly so growth does not depend on CSS transforms on clip paths.
-    const growth = clamp((sowProgress - 0.61) / 0.26);
+    const growth = clamp((sowProgress - 0.76) / 0.22);
     const revealOffset = 42 * (1 - growth) ** 2;
     sproutReveal?.setAttribute('y', String(-40 + revealOffset));
     drawFlower(reducedMotion.matches && flowerProgress > 0 ? 1 : flowerProgress);
@@ -1486,6 +1506,19 @@ function show(i){
   let restartRequest = 0;
   let restartFades = [];
 
+  function fadeRestoredGuide(guide) {
+    const fade = guide.animate([{opacity:0},{opacity:1}],{duration:800,easing:'ease-in-out',fill:'both'});
+    restartFades.push(fade);
+    // Release the filled opacity after arrival so the closing CSS can fade it out again.
+    fade.finished.then(() => {
+      fade.cancel();
+      restartFades = restartFades.filter(animation => animation !== fade);
+    }).catch(() => {
+      restartFades = restartFades.filter(animation => animation !== fade);
+    });
+    return fade;
+  }
+
   function cancelRestart() {
     restartRequest++;
     restartFades.forEach(animation => animation.cancel());
@@ -1493,15 +1526,26 @@ function show(i){
   }
 
   function chooseStep(index) {
-    stepNav.classList.toggle('is-selecting-step',index===0);
-    stepButtons.forEach((button,i) => button.classList.toggle('is-pending-step', index===0 && i === index));
+    stepNav.classList.remove('is-selecting-step');
+    stepButtons.forEach(button => button.classList.remove('is-pending-step'));
     if (completionFrameMotion) {
       const transform = getComputedStyle(frame).transform;
       frame.style.transform = transform;
       completionFrameMotion.cancel();completionFrameMotion = null;
     }
     cancelRestart();
-    transitionCaptionStep = null;holdingCaptionScene = false;
+    // A manual selection owns the scene immediately, even mid-motion or entrance.
+    cancelAnimationFrame(segmentFrame);
+    segmentFrame = 0;
+    clearStepHints();
+    resumeSegment = null;
+    animateFinalLeaves = false;
+    advanceQueued = false;
+    settlingScene = false;
+    segmentRunning = true;
+    transitionCaptionStep = null;
+    holdingCaptionScene = true;
+    sequence.classList.add('is-manual-clearing');
     sequence.classList.remove('is-caption-exiting','is-caption-prepared','is-caption-entering');
     const request = restartRequest;
     // Measure the destination layout without painting the expanded sticky range.
@@ -1536,8 +1580,20 @@ function show(i){
     }, { duration: 1300, pinnedWeight: 1, frameTargetTop: desiredTop });
   }
 
-  function activateStep(index, request, alreadyAligned = false) {
-    const preserveCopy = stepButtons[index].hasAttribute('aria-current');
+  async function activateStep(index, request, alreadyAligned = false) {
+    if (request !== restartRequest) return;
+    cancelAnimationFrame(segmentFrame);
+    clearStepHints();
+    segmentRunning = true;
+    holdingCaptionScene = true;
+    sequence.classList.add('is-manual-clearing');
+    const wait = ms => new Promise(resolve => setTimeout(resolve,reducedMotion.matches ? 0 : ms));
+    await wait(400);
+    if (request !== restartRequest) return;
+    sequence.classList.add('is-caption-exiting');
+    await wait(400);
+    if (request !== restartRequest) return;
+    const preserveCopy = false;
     stepNav.classList.remove('is-selecting-step');
     stepButtons.forEach(button => button.classList.remove('is-pending-step'));
     directSecondStart = index === 1 && !preserveCopy;
@@ -1564,25 +1620,60 @@ function show(i){
     sequence.classList.toggle('is-skipping', false);
 
     const { start, end } = measureScrollRange();
+    // Stage two includes the thorn's flight, revealed only after the clean entrance.
     const previous = segments[segmentIndex - 1]?.end ?? 0;
     const target = Math.ceil(start + previous * (end - start));
     if (alreadyAligned) frame.style.setProperty('--frame-top', measureScrollRange().frameTop + 'px');
-    function startStep() {
-      if (request !== restartRequest) return;
-      restartFades.forEach(animation => animation.cancel());
-      restartFades = [];
-      openingReadyAt = 0;
-      playSegment(acceptedScrollY, segments[segmentIndex], previous, preserveCopy);
-      draw();
-    }
     scrollInstantly(target);
-    startStep();
+    restartFades.forEach(animation => animation.cancel());
+    restartFades = [];
+    openingReadyAt = 0;
+    // Every manual selection enters through the same empty-ground sequence.
+    transitionCaptionStep = -1;
+    holdingCaptionScene = true;
+    playingStep = step;
+    segmentRunning = true;
+    sequence.classList.add('is-caption-prepared','has-first-caption');
+    sequence.classList.remove('is-caption-exiting','is-clearing-for-third');
+    sequence.classList.toggle('has-cleared-seeds',step === 3);
+    sequence.classList.remove('is-manual-sowing');
+    draw();
+    await wait(550);
+    if (request !== restartRequest) return;
+    if (step !== 2) {
+      transitionCaptionStep = step;
+      draw();
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (request !== restartRequest) return;
+      sequence.classList.add('is-caption-entering');
+      sequence.classList.remove('is-caption-prepared');
+      await wait(900);
+      if (request !== restartRequest) return;
+    }
+    transitionCaptionStep = null;
+    holdingCaptionScene = false;
+    // Match scroll entry: stage two's copy is revealed only after the thorn exits.
+    directSecondStart = step === 2;
+    preservedReplayCopy = null;
+    initialEntryPlayed = true;
+    sequence.classList.remove('is-caption-entering','is-caption-prepared');
+    playSegment(acceptedScrollY,segments[segmentIndex],previous,true);
+    draw();
+    sequence.classList.remove('is-manual-clearing');
+    if (step === 2 && !reducedMotion.matches) {
+      const thornEntrance = gardenStrip.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-in-out'});
+      restartFades.push(thornEntrance);
+      thornEntrance.finished.then(() => {
+        thornEntrance.cancel();
+        restartFades = restartFades.filter(animation => animation !== thornEntrance);
+      }).catch(() => {});
+    }
+    // Skipping stage one's ending must not leave its instruction permanently hidden.
+    if (step > 1) sequence.classList.add('has-first-guide');
     if (sequence.classList.contains('is-restoring-guide')) {
       sequence.classList.remove('is-restoring-guide');
       const guide = frame.querySelector('.ownership-guide');
-      if (!reducedMotion.matches) restartFades.push(guide.animate([
-        {opacity:0},{opacity:1}
-      ],{duration:800,easing:'ease-in-out',fill:'both'}));
+      if (!reducedMotion.matches) fadeRestoredGuide(guide);
     }
   }
 
@@ -1678,6 +1769,9 @@ function show(i){
   }
   function playSegment(from, segment, replayStart, entryReady = false) {
     clearStepHints();
+    if (segment.step === 1) sequence.classList.remove('is-manual-sowing');
+    if (segment.step !== 3) sequence.classList.remove('has-cleared-seeds','is-clearing-for-third');
+    if (entryReady && segment.step === 3) sequence.classList.remove('is-clearing-for-third');
     const segmentIndex = segments.indexOf(segment);
     if (preservedReplayCopy?.step !== segment.step) preservedReplayCopy = null;
     if (segment.step !== 2) directSecondStart = false;
@@ -1722,11 +1816,39 @@ function show(i){
       // Keep the current number while its caption fades out first.
       playingStep = previousStep;segmentRunning = true;
       transitionCaptionStep = previousStep;holdingCaptionScene = true;
-      sequence.classList.add('is-caption-exiting');
       draw();
       const valid = () => captionRequest === restartRequest && segmentRunning && !pausedScene;
       const wait = ms => new Promise(resolve => setTimeout(resolve,reducedMotion.matches ? 0 : ms));
       (async () => {
+        if (segment.step === 3 && previousStep === 1) {
+          sequence.classList.add('is-clearing-for-third','has-cleared-seeds');
+          await wait(400);
+          if (!valid()) return;
+          // Keep the ground visible while preparing the empty stage-three scene.
+          sowing.style.opacity = '1';
+          gardenStrip.style.visibility = 'hidden';
+          sproutReveal?.setAttribute('y','2');
+          drawFlower(0);
+        }
+        if (segment.step === 3 && previousStep === 2) {
+          // Finish the visible seeds while stage two's caption and number remain.
+          const seeds = [...sowing.querySelectorAll('.seed-surface:not(.seed-late)')];
+          const sinking = reducedMotion.matches ? [] : seeds.map(seed => seed.animate(
+            [{translate:'0 0px'},{translate:'0 16px'}],
+            {id:'garden-seed-transition',duration:600,easing:'ease-in-out',fill:'both'}
+          ));
+          restartFades.push(...sinking);
+          try { await Promise.all(sinking.map(animation => animation.finished)); }
+          catch { return; }
+          if (!valid()) { sinking.forEach(animation => animation.cancel()); return; }
+          sequence.classList.add('has-cleared-seeds');
+          sinking.forEach(animation => animation.cancel());
+          restartFades = restartFades.filter(animation => !sinking.includes(animation));
+        } else if (segment.step === 3) {
+          sequence.classList.add('has-cleared-seeds');
+        }
+        if (!valid()) return;
+        sequence.classList.add('is-caption-exiting');
         await wait(400);
         if (!valid()) return;
         transitionCaptionStep = -1;
@@ -1767,6 +1889,7 @@ function show(i){
       }, reducedMotion.matches ? 0 : 550);
       return;
     }
+    if (segment.step === 3) sequence.classList.add('has-cleared-seeds');
     playingStep = segment.step;
     segmentRunning = true;
     settlingScene = false;
@@ -1882,6 +2005,8 @@ function show(i){
     if (reducedMotion.matches) { releaseCompletedScene(); return; }
     // The explanation fades in as the instruction fades out. Start reading time
     // only after both transitions finish, rather than when they begin.
+    const closingGuide = frame.querySelector('.ownership-guide');
+    restartFades.filter(animation => animation.effect?.target === closingGuide).forEach(animation => animation.cancel());
     sequence.classList.add('is-ending-guide');
     segmentRunning = true;
     const explanation = finalCopy.querySelector('.stage-caption');
