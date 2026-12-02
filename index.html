@@ -325,7 +325,7 @@
 .ownership-sequence .copy .col { width: 100%; }
 .ownership-sequence .copy :is(.stage-caption,.stage-description) { font: 400 16px/1.6 var(--f); }
 .ownership-sequence .ownership-steps { margin-top: 36px; }
-.ownership-sequence .ownership-guide { position: static; transform: none; order: 3; margin: 48px 0 0; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
+.ownership-sequence .ownership-guide { position: static; transform: none; order: 3; margin: 88px 0 0; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
 .own:has(.ownership-sequence.is-complete) { padding-bottom: 90px; }
 @media (max-width: 768px) { .own:has(.ownership-sequence.is-complete) { padding-bottom: 90px; } }
 
@@ -346,6 +346,47 @@
 
 /* Keep the final explanation at the same fixed measure through completion. */
 .ownership-sequence .copy .final-copy .stage-description { width: min(100%, 400px); max-width: 400px; justify-self: center; }
+
+/* Scroll-checkpoint prototype: supplied illustrated numbers replace the old marker. */
+.ownership-sequence .ownership-steps {--step-size:44px;}
+.ownership-sequence .ownership-steps .step-marker {display:none!important;}
+.ownership-sequence .ownership-steps button {width:44px;height:44px;padding:0;color:#D3D8E4;}
+.ownership-sequence .ownership-steps button[aria-current] {color:#24272D;}
+.ownership-sequence .ownership-steps .illustrated-step {display:block;width:44px;height:44px;overflow:visible;}
+.ownership-sequence .ownership-steps .step-ring {transform-box:view-box;transform-origin:22px 22px;}
+
+/* Zero state retains the heading and flower; hide only content below the illustration. */
+.ownership-sequence.is-zero-frame :is(.copy,.ownership-steps,.ownership-guide,.ownership-next) {
+ opacity:0!important;visibility:hidden!important;pointer-events:none;
+}
+
+/* First gesture: illustrated numbers, caption, motion, then Skip. */
+.ownership-sequence.is-first-entering .copy {opacity:0;transition:opacity 900ms ease-in-out;}
+.ownership-sequence.is-first-entering.has-first-caption .copy {opacity:1;}
+.ownership-sequence.is-first-entering:not(.is-ending-guide):not(.is-complete) .ownership-guide {opacity:0;visibility:hidden;pointer-events:none;transition:opacity 900ms ease-in-out;}
+.ownership-sequence.is-first-entering.has-first-guide:not(.is-ending-guide):not(.is-complete) .ownership-guide {opacity:1;visibility:visible;pointer-events:auto;}
+
+/* Keep the first caption's intentional two-line phrasing on mobile too. */
+.ownership-sequence :is(.first-copy,.second-copy,.final-copy) .stage-caption br {display:initial;}
+
+
+
+/* Section content starts 90px below the preceding section boundary. */
+.own {padding-top:90px;}
+
+/* A new number settles into its selected color before its scene starts. */
+.ownership-sequence .ownership-steps button {transition:color 300ms ease-in-out;}
+.ownership-sequence .ownership-steps.is-selecting-step button {color:#D3D8E4;}
+.ownership-sequence .ownership-steps.is-selecting-step button.is-pending-step {color:#24272D;}
+@media(prefers-reduced-motion:reduce) {.ownership-sequence .ownership-steps button {transition:none;}}
+
+/* Third-stage entrance: number, one caption transition, then the illustration. */
+.ownership-sequence.is-caption-exiting .copy {opacity:0!important;transition:opacity 400ms ease-in-out;}
+.ownership-sequence.is-caption-prepared .copy {opacity:0!important;transition:none!important;}
+.ownership-sequence.is-caption-entering .copy {opacity:1!important;transition:opacity 900ms ease-in-out;}
+
+/* Fade the completed arrow out during the elevator; reserve the guide slot. */
+.ownership-sequence.is-restoring-guide .ownership-guide {opacity:0!important;pointer-events:none;}
 </style>
   <script src="site.js?v=20261201-strip-logo-90-4" defer></script>
   <!-- Google tag (gtag.js) -->
@@ -505,7 +546,7 @@
 </section>
 
 <section class="own" aria-labelledby="own-h">
-  <div class="ownership-sequence">
+  <div class="ownership-sequence is-zero-frame">
   <div class="frame">
     <div class="ownership-intro">
       <span class="pill">The process</span>
@@ -516,25 +557,35 @@
         <p class="d stage-caption">Scroll down to play</p>
       </div>
       <div class="col first-copy">
-        <p class="d stage-caption" data-copy-hidden>First, we find the real pain</p>
+        <p class="d stage-caption" data-copy-hidden>First, we look for the real<br>pain worth solving</p>
         <p class="d stage-description" data-copy-hidden>Uncovering the core problem worth solving, <br>before jumping to solutions</p>
       </div>
       <div class="col second-copy">
-        <p class="d stage-caption" data-copy-hidden>Then, we define the right solution</p>
-        <p class="d stage-description" data-copy-hidden>Bridging user needs, business goals, and <br>tech feasibility into a clear direction</p>
+        <p class="d stage-caption" data-copy-hidden>Then we connect user, business,<br>and tech into a clear solution</p>
       </div>
       <div class="col final-copy">
-        <p class="d stage-caption" data-copy-hidden>Built to scale, ready to bloom</p>
-        <p class="d stage-description" data-copy-hidden>Shipping a solid UX foundation <br>that supports your next stage of growth</p>
+        <p class="d stage-caption" data-copy-hidden>I support it through the build<br>and help it bloom at scale</p>
       </div>
     </div>
     <nav class="ownership-steps" aria-label="Animation steps">
       <span class="step-marker" aria-hidden="true"></span>
-      <button type="button" aria-label="Step 1: Find the real pain">1</button>
-      <button type="button" aria-label="Step 2: Define the right solution">2</button>
-      <button type="button" aria-label="Step 3: Build to scale">3</button>
+      <button type="button" aria-label="Step 1: Find the real pain"><svg class="illustrated-step" aria-hidden="true" focusable="false" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path class="step-ring" d="M7.89836 13.6124C9.92198 9.74164 16.3976 2.74339 26.1109 5.7161C38.2527 9.43198 44.3235 35.4433 26.1109 38.6947C7.89836 41.9461 4.19769 18.2571 7.89836 13.6124Z" stroke-width="2" stroke-linecap="round" stroke="currentColor"/>
+<path d="M21.1738 28.9004C22.6738 21.9004 23.8711 15.4004 22.6738 15.4004C21.4766 15.4004 19.3711 19.9004 19.3711 19.9004" stroke-width="2" stroke-linecap="round" stroke="currentColor"/>
+</svg>
+</button>
+      <button type="button" aria-label="Step 2: Define the right solution"><svg class="illustrated-step" aria-hidden="true" focusable="false" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.0486 15.9706C22.9367 12.9364 25.3951 13.4414 26.0079 16.7994C26.8887 21.6258 24.9709 28.5206 20.1375 28C17.0796 27.6707 18.8023 23.742 21.7503 25.0723C23.4139 25.823 26.2922 28.8104 26.2922 28.8104" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path class="step-ring" d="M37.2583 28.7313C35.7193 32.8023 30.1713 40.4848 20.2922 38.6475C7.94329 36.3507 -5.129 12.4896 16.4798 5.93548C33.9829 0.626666 42.5456 19.8693 37.2583 28.7313Z" stroke-width="2" stroke-linecap="round" stroke="currentColor"/>
+</svg>
+</button>
+      <button type="button" aria-label="Step 3: Build to scale"><svg class="illustrated-step" aria-hidden="true" focusable="false" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.6094 16.7636C19.4332 14.9129 22.061 14.4692 23.3715 15.9739C25.719 18.6692 21.5277 21.0025 19.668 21.9995C18.8046 22.4624 20.9892 19.9056 23.8286 22.9526C26.668 25.9995 21.3332 28.9622 19.1684 28.9994" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path class="step-ring" d="M35.3214 13.8987C30.542 6.11503 26.8197 3.18485 17.1034 6.11514C4.95807 9.77801 -1.1146 35.4182 17.1034 38.6232C35.3214 41.8282 41.4105 23.8146 35.3214 13.8987Z" stroke-width="2" stroke-linecap="round" stroke="currentColor"/>
+</svg>
+</button>
     </nav>
-    <p class="ownership-guide"><a class="ownership-skip" href="#work">Skip</a></p>
+    <p class="ownership-guide">Keep scrolling to play or <a class="ownership-skip" href="#work">skip</a></p>
     <a class="ownership-next" href="#work" aria-label="Continue to Case Studies">
       <svg class="completion-arrow" viewBox="0 0 30 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path vector-effect="non-scaling-stroke" d="M10 3c10 5 14 14 9 19-3 3-9 3-9-1 0-4 10-5 12 2 2 7-4 14-9 20m-2-10 2 10 10-4"/>
@@ -552,23 +603,23 @@
   <g class="garden-landscape">
     <g class="garden-plant" transform="translate(8 0)"><g transform="translate(24 44.673) scale(.7)">
   <g fill="none" stroke="var(--ink)" stroke-width="2.57293233" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M78 148.91 C80 118 84 91 92 68 M82 148.91 C84 119 88 91 96 68"/>
+    <path pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M78 148.91 C80 118 84 91 92 68 M82 148.91 C84 119 88 91 96 68"/>
     <g class="opening-leaf opening-leaf-left">
-      <path d="M85 115 C78 100 65 91 52 93 C65 97 66 110 85 115 Z M62 97 Q75 102 82 112"/>
+      <path pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M85 115 C78 100 65 91 52 93 C65 97 66 110 85 115 Z M62 97 Q75 102 82 112"/>
     </g>
     <g class="opening-leaf opening-leaf-right">
-      <path d="M83 132 C92 112 105 102 119 102 C108 109 106 125 83 132 Z M89 127 Q101 113 110 109"/>
+      <path pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M83 132 C92 112 105 102 119 102 C108 109 106 125 83 132 Z M89 127 Q101 113 110 109"/>
     </g>
-    <path d="M88 70 C76 68 68 63 60 56 C54 51 55 46 58 42
+    <path pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M88 70 C76 68 68 63 60 56 C54 51 55 46 58 42
       C52 36 55 29 61 28 C61 21 68 18 73 21
       C76 14 84 13 88 18 C93 12 101 14 104 19
       C111 15 117 20 117 26 C125 26 130 32 127 38
       C134 42 133 49 127 53 C132 58 128 65 121 65
       C111 66 105 74 93 73 Z"/>
-    <path d="M58 42 C67 41 72 51 81 57 C88 61 100 58 109 51
+    <path pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M58 42 C67 41 72 51 81 57 C88 61 100 58 109 51
       C115 46 122 46 127 53 M81 57 C77 49 83 43 91 43
       C99 43 106 46 109 51"/>
-    <path d="M63 30 Q66 44 78 53 M73 23 Q74 37 82 46
+    <path pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M63 30 Q66 44 78 53 M73 23 Q74 37 82 46
       M87 21 Q84 32 87 42 M101 22 Q99 34 95 42 M114 28 Q108 38 102 45
       M123 38 Q115 41 109 47 M69 57 Q78 66 88 68 M114 56 Q108 64 98 68
       M84 51 L87 49 M91 50 L94 48 M98 51 L101 50"/>
@@ -631,7 +682,8 @@
   </g>
 </svg>
     <svg class="garden-ground" viewBox="8 0 160 160" aria-hidden="true">
-      <path d="M-8 149 Q16 153 42 150 T88 150 T136 149 T184 149"
+      <defs><clipPath id="garden-entry-line-clip" clipPathUnits="userSpaceOnUse"><rect class="entry-line-reveal" x="88" y="-160" width="0" height="480"/></clipPath></defs>
+      <path clip-path="url(#garden-entry-line-clip)" d="M-8 149 Q16 153 42 150 T88 150 T136 149 T184 149"
         fill="none" stroke="#171717" stroke-width="1.80105263" stroke-linecap="round"/>
     </svg>
     <svg class="uproot-marks" viewBox="8 0 160 160" aria-hidden="true">
@@ -1050,6 +1102,8 @@ function show(i){
   const ground = frame.querySelector('.garden-ground path');
   const landscape = gardenStrip.querySelector('.garden-landscape');
   const thorn = landscape.querySelector('.garden-thorn');
+  const openingFlowerPaths = Array.from(landscape.querySelector('.garden-plant').querySelectorAll('path'));
+  const entryLineReveal = frame.querySelector('.entry-line-reveal');
   const uprootMarks = frame.querySelector('.uproot-marks');
   const sowing = frame.querySelector('.sowing');
   const openingCopy = frame.querySelector('.opening-copy');
@@ -1087,10 +1141,10 @@ function show(i){
   const seedBurialKeyframe = 0.59;
   const packetFinished = sowingStarts + (sproutFinished - sowingStarts) * seedBurialKeyframe;
   const segments = [
-    { end: thornCentered, duration: 1700 },
-    { end: packetFinished, duration: 3538, thornExit: true },
-    { end: sproutFinished, duration: 1292 },
-    { end: 1, duration: 2100 }
+    { end: thornCentered, step: 1, duration: 2600, stops: [thornCentered] },
+    { end: packetFinished, step: 2, duration: 4280, stops: [packetFinished] },
+    { end: sproutFinished, step: 3, duration: 1500, stops: [sproutFinished] },
+    { end: 1, step: 3, duration: 2600, stops: [1] }
   ];
   let segmentRunning = false;
   let segmentFrame = 0;
@@ -1103,6 +1157,11 @@ function show(i){
   let pausedScene = null;
   let resumeSegment = null;
   let playingStep = null;
+  let preservedReplayCopy = null;
+  let directSecondStart = false;
+  let transitionCaptionStep = null;
+  let holdingCaptionScene = false;
+  let initialEntryPlayed = false;
   let lateSeedTime = 0;
   let settlingScene = false;
   let acceptedScrollY = window.scrollY;
@@ -1125,18 +1184,32 @@ function show(i){
     const safeTop = parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0;
     const frameTop = Math.max(64 + safeTop, Math.ceil(viewportHeight - frameHeight - viewportInset));
     const distance = sequence.offsetHeight - frameHeight;
-    const startDelay = Math.min(160, Math.max(0, distance * 0.14));
-    const start = window.scrollY + sequence.getBoundingClientRect().top - frameTop + startDelay;
-    return { frameTop, start, openingVisibleAt: start - startDelay, end: start + distance - startDelay };
+    const entryStart = window.scrollY + sequence.getBoundingClientRect().top - frameTop;
+    // A dedicated native-scroll runway: line first, flower second, before stage 1.
+    const entryDistance = Math.min(Math.max(620,viewportHeight * .95),Math.max(620,distance * .4));
+    const start = entryStart + entryDistance;
+    return { frameTop, start, openingVisibleAt: start, entryStart, entryDistance, end: entryStart + distance };
   }
 
   function draw(resetToOpening = false) {
     if (sceneComplete || pausedScene || (!resetToOpening && (elevatorRunning || returningFromSkip))) return;
-    const { frameTop, start, end, openingVisibleAt } = measureScrollRange();
+    const { frameTop, start, end, openingVisibleAt, entryStart, entryDistance } = measureScrollRange();
     sequence.classList.toggle('owns-touch-scroll', !reducedMotion.matches &&
       acceptedScrollY >= Math.floor(openingVisibleAt) && acceptedScrollY < end - 1);
     frame.style.setProperty('--frame-top', frameTop + 'px');
     const overall = resetToOpening || acceptedScrollY <= Math.ceil(start) ? 0 : clamp((acceptedScrollY - start) / Math.max(1, end - start));
+    const entryProgress = reducedMotion.matches || overall > 0 || playingStep !== null || completedSegment >= 0
+      ? 1 : clamp((acceptedScrollY - entryStart) / Math.max(1,entryDistance));
+    const lineProgress = smooth(clamp(entryProgress / .36));
+    const flowerEntryProgress = clamp((entryProgress - .42) / .58);
+    entryLineReveal.setAttribute('x',String(88 - 96 * lineProgress));
+    entryLineReveal.setAttribute('width',String(192 * lineProgress));
+    openingFlowerPaths.forEach((path,index) => {
+      const pathStart = index * .055;
+      const pathProgress = smooth(clamp((flowerEntryProgress - pathStart) / .7));
+      path.style.strokeDashoffset = String(1 - pathProgress);
+      path.style.visibility = pathProgress > 0 ? 'visible' : 'hidden';
+    });
     const terrainProgress = overall < sowingStarts
       ? Math.min(overall, thornCentered)
       : overall - (sowingStarts - thornCentered) - Math.max(0, Math.min(overall, 0.68) - sproutFinished);
@@ -1159,27 +1232,30 @@ function show(i){
     const flowerStart = Math.ceil(start + sproutFinished * (end - start));
     const flowerProgress = resetToOpening ? 0 : completedSegment === segments.length - 1 ? 1 : clamp((acceptedScrollY - flowerStart) / Math.max(1, end - flowerStart));
     const sowProgress = clamp((overall - sowingStarts) / (sproutFinished - sowingStarts));
-    const step = resetToOpening ? 0 : playingStep ?? Math.min(3, completedSegment + 1);
+    const step = resetToOpening ? 0 : playingStep ?? (segments[completedSegment]?.step ?? 0);
+    sequence.classList.toggle('is-zero-frame', step === 0);
     const atOpening = step === 0 && !returningFromSkip &&
       acceptedScrollY >= Math.floor(start) - 1 && acceptedScrollY < end;
     sequence.classList.toggle('is-opening-frame', atOpening);
     nextArrow.setAttribute('aria-label', 'Continue to Case Studies');
-    const activeCopy = [openingCopy, firstCopy, secondCopy, finalCopy][step];
+    // Keep stage one's caption until the thorn has cleared the frame.
+    const captionStep = transitionCaptionStep ?? (step === 2 && overall < sowingStarts && preservedReplayCopy?.step !== 2 ? (directSecondStart ? -1 : 1) : step);
+    const activeCopy = [openingCopy, firstCopy, secondCopy, finalCopy][captionStep];
     // The caption names the action. Switch to the explanation once the step reaches its end pose.
-    const showExplanation = step === 3
+    const showExplanation = preservedReplayCopy?.step === step ? preservedReplayCopy.explanation : step === 3
       ? completedSegment === segments.length - 1
-      : step > 0 && (completedSegment >= step - 1 || settlingScene);
+      : step > 0 && completedSegment >= (step === 1 ? 0 : 1);
     [openingCopy, firstCopy, secondCopy, finalCopy].forEach(copy => {
       const active = copy === activeCopy;
       copy.hidden = !active;
       copy.setAttribute('aria-hidden', String(!active));
       copy.querySelectorAll('.stage-caption, .stage-description').forEach(text => {
-        const visible = active && text.classList.contains('stage-description') === showExplanation;
+        const visible = active && (step > 0 ? text.classList.contains('stage-caption') : text.classList.contains('stage-description') === showExplanation);
         text.toggleAttribute('data-copy-hidden', !visible);
         text.setAttribute('aria-hidden', String(!visible));
       });
     });
-    sowing.style.opacity = overall >= sowingStarts ? '1' : '0';
+    if (!holdingCaptionScene) sowing.style.opacity = overall >= sowingStarts ? '1' : '0';
     const openingIdle = !segmentRunning && overall === 0;
     sequence.classList.toggle('is-opening-idle', openingIdle);
     sequence.classList.toggle('is-story-visible', openingInView || overall > 0);
@@ -1190,6 +1266,7 @@ function show(i){
       if (step > 0 && index === step - 1) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     });
+    if (holdingCaptionScene) return;
     const scan = clamp(progress / thornPanEnd);
     const impactAt = 0.68;
     const compressionTime = 0.06;
@@ -1201,17 +1278,24 @@ function show(i){
     const rebound = clamp((scan - releaseAt) / (1 - releaseAt));
     const impactPan = contactPan + sweepSpeed * compressionTime
       * (compression - compression ** 2 / 2);
-    const pan = reducedMotion.matches ? (scan === 1 ? 600 : 0)
+    // Return left more quickly, pass the center by a small amount, then settle.
+    const centerPan = 600;
+    const returnTurn = .58;
+    const leftOvershoot = centerPan - 12;
+    const returnPan = rebound < returnTurn
+      ? stopPan + (leftOvershoot - stopPan) * smooth(rebound / returnTurn)
+      : leftOvershoot + (centerPan - leftOvershoot) * smooth((rebound - returnTurn) / (1 - returnTurn));
+    const pan = reducedMotion.matches ? (scan === 1 ? centerPan : 0)
       : scan < impactAt ? sweepSpeed * scan
       : scan < releaseAt ? impactPan
-      : stopPan + (600 - stopPan) * smooth(rebound);
+      : returnPan;
     const lateSeedDrop = completedSegment >= 1 ? 1 : smooth(clamp((lateSeedTime - 1000) / 360));
     sowing.style.setProperty('--late-seed-drop', String(lateSeedDrop * 16) + 'px');
     const leafProgress = reducedMotion.matches ? 0 : clamp((sowProgress - 0.87) / 0.13);
     const sway = Math.sin(leafProgress * Math.PI * 2) * Math.sin(leafProgress * Math.PI);
     const flowerIsGrown = flowerProgress >= 0.76 || (reducedMotion.matches && flowerProgress > 0);
     drawLeaves(sway, -sway, flowerIsGrown);
-    animateFinalLeaves = flowerIsGrown && !reducedMotion.matches;
+    animateFinalLeaves = flowerIsGrown && segmentRunning && !reducedMotion.matches;
     if (animateFinalLeaves && flowerInView && !leafFramePending) {
       leafFramePending = true;
       requestAnimationFrame(swayFinalLeaves);
@@ -1219,7 +1303,7 @@ function show(i){
     const sowingTime = 3600 * sowProgress;
     const animations = sowing.getAnimations?.({ subtree: true }) ?? [];
     if (animations.length) {
-      for (const animation of animations) animation.currentTime = sowingTime;
+      for (const animation of animations) { animation.pause(); animation.currentTime = sowingTime; }
     } else {
       sowing.style.setProperty('--seek', String(-sowingTime / 1000) + 's');
     }
@@ -1335,7 +1419,10 @@ function show(i){
     if (from === to || reducedMotion.matches) return to;
 
     const now = performance.now();
-    const freshGesture = input.fresh ?? (now - lastInputTime >= 180 || (to > from) !== lastInputWasForward);
+    // Ignore input while moving, but the next event after a stop is immediately
+    // eligible, even if it belongs to the same uninterrupted scroll gesture.
+    const continuingReadyScroll = !segmentRunning && to > from && Boolean(input.wheel || input.touch || input.keyboard);
+    const freshGesture = continuingReadyScroll || (input.fresh ?? (now - lastInputTime >= 180 || (to > from) !== lastInputWasForward));
     lastInputWasTouch = Boolean(input.touch);
     lastInputTime = now;
     lastInputWasForward = to > from;
@@ -1363,8 +1450,7 @@ function show(i){
       return pauseScene(from, to, start, end);
     }
     if (segmentRunning) {
-      // Remember a new forward gesture while the current animation finishes.
-      if ((input.touch || input.wheel || input.keyboard) && freshGesture) advanceQueued = true;
+      // Each gesture advances once. Never queue momentum or a second gesture while moving.
       return from;
     }
     const visibleAt = Math.floor(openingVisibleAt);
@@ -1372,15 +1458,14 @@ function show(i){
       if (to < visibleAt) return null;
       waitingForGesture = true;
       openingEnteredAt = performance.now();
+      playSegment(openingStop, segments[0], 0);
       return openingStop;
     }
     if (completedSegment < 0 && playingStep === null) {
-      if (openingEnteredAt === null) {
-        openingEnteredAt = now;
-        waitingForGesture = true;
-        return openingStop;
-      }
-      if (now - openingEnteredAt < 900 || !freshGesture) return from;
+      if (!freshGesture) return from;
+      openingEnteredAt = now;
+      playSegment(openingStop, segments[0], 0);
+      return openingStop;
     }
     const stopFor = progress => Math.ceil(start + progress * (end - start));
     // Release native scrolling at the last frame, allowing for pixel rounding.
@@ -1391,7 +1476,7 @@ function show(i){
       ? segments[completedSegment + 1]
       : segments.find(segment => from < stopFor(segment.end));
     if (next) {
-      const segmentStart = completedSegment >= 0 ? stopFor(segments[completedSegment].end) : Math.max(from, openingStop);
+      const segmentStart = Math.max(from, openingStop);
       playSegment(segmentStart, next);
       return segmentStart;
     }
@@ -1408,11 +1493,28 @@ function show(i){
   }
 
   function chooseStep(index) {
+    stepNav.classList.toggle('is-selecting-step',index===0);
+    stepButtons.forEach((button,i) => button.classList.toggle('is-pending-step', index===0 && i === index));
+    if (completionFrameMotion) {
+      const transform = getComputedStyle(frame).transform;
+      frame.style.transform = transform;
+      completionFrameMotion.cancel();completionFrameMotion = null;
+    }
     cancelRestart();
+    transitionCaptionStep = null;holdingCaptionScene = false;
+    sequence.classList.remove('is-caption-exiting','is-caption-prepared','is-caption-entering');
     const request = restartRequest;
     // Measure the destination layout without painting the expanded sticky range.
     // Keep the current illustration and copy visible throughout the elevator.
     const wasComplete = sequence.classList.contains('is-complete');
+    if (wasComplete) {
+      sequence.classList.add('is-restoring-guide');
+      if (!reducedMotion.matches) {
+        restartFades.push(nextArrow.animate([
+          {opacity:getComputedStyle(nextArrow).opacity},{opacity:0}
+        ],{duration:550,easing:'ease-in-out',fill:'forwards'}));
+      }
+    }
     const wasPaused = sequence.classList.contains('is-paused');
     sequence.classList.remove('is-complete', 'is-paused', 'is-ending-guide');
     const desiredTop = measureScrollRange().frameTop;
@@ -1420,7 +1522,9 @@ function show(i){
     sequence.classList.toggle('is-paused', wasPaused);
     const distance = frame.getBoundingClientRect().top - desiredTop;
     if (Math.abs(distance) <= 3) {
-      activateStep(index, request);
+      if (wasComplete && !reducedMotion.matches) {
+        setTimeout(() => {if(request===restartRequest)activateStep(index,request);},550);
+      } else activateStep(index, request);
       return;
     }
 
@@ -1429,14 +1533,23 @@ function show(i){
     moveElevator(target, () => {
       if (request !== restartRequest) return;
       activateStep(index, request, true);
-    }, { duration: 1300, pinnedWeight: 1 });
+    }, { duration: 1300, pinnedWeight: 1, frameTargetTop: desiredTop });
   }
 
   function activateStep(index, request, alreadyAligned = false) {
+    const preserveCopy = stepButtons[index].hasAttribute('aria-current');
+    stepNav.classList.remove('is-selecting-step');
+    stepButtons.forEach(button => button.classList.remove('is-pending-step'));
+    directSecondStart = index === 1 && !preserveCopy;
+    const copy = [firstCopy, secondCopy, finalCopy][index];
+    preservedReplayCopy = preserveCopy ? {step:index + 1, explanation:Boolean(copy.querySelector('.stage-description') && !copy.querySelector('.stage-description').hasAttribute('data-copy-hidden'))} : null;
+    clearStepHints();
     const step = index + 1;
+    const segmentIndex = [0, 1, 2][index];
     sceneComplete = false;
     pausedScene = null;
     resumeSegment = null;
+    frame.style.removeProperty('transform');
     sequence.classList.remove('is-complete', 'is-paused');
 
     cancelAnimationFrame(segmentFrame);
@@ -1447,11 +1560,11 @@ function show(i){
     lateSeedTime = 0;
     advanceQueued = false;
     playingStep = null;
-    completedSegment = Math.max(-1, step - 2);
+    completedSegment = segmentIndex - 1;
     sequence.classList.toggle('is-skipping', false);
 
     const { start, end } = measureScrollRange();
-    const previous = segments[step - 2]?.end ?? 0;
+    const previous = segments[segmentIndex - 1]?.end ?? 0;
     const target = Math.ceil(start + previous * (end - start));
     if (alreadyAligned) frame.style.setProperty('--frame-top', measureScrollRange().frameTop + 'px');
     function startStep() {
@@ -1459,11 +1572,18 @@ function show(i){
       restartFades.forEach(animation => animation.cancel());
       restartFades = [];
       openingReadyAt = 0;
-      playSegment(acceptedScrollY, segments[index], previous);
+      playSegment(acceptedScrollY, segments[segmentIndex], previous, preserveCopy);
       draw();
     }
     scrollInstantly(target);
     startStep();
+    if (sequence.classList.contains('is-restoring-guide')) {
+      sequence.classList.remove('is-restoring-guide');
+      const guide = frame.querySelector('.ownership-guide');
+      if (!reducedMotion.matches) restartFades.push(guide.animate([
+        {opacity:0},{opacity:1}
+      ],{duration:800,easing:'ease-in-out',fill:'both'}));
+    }
   }
 
   nextArrow.addEventListener('click', event => {
@@ -1535,106 +1655,192 @@ function show(i){
   }
 
   let completionPulseAnimation = null;
-  function pulseCompletedStep() {
-    if (reducedMotion.matches) return;
+  let idleHintTimer = null;
+  let activeRingMotion = null;
+  function clearStepHints() {
+    clearTimeout(idleHintTimer);
     completionPulseAnimation?.cancel();
-    completionPulseAnimation = stepNav.querySelector('.step-marker').animate(
-      [
-        { transform: 'scale(1)' },
-        { transform: 'scale(1.15)', offset: 0.45 },
-        { transform: 'scale(1)' }
-      ],
-      { duration: 850, easing: 'ease-in-out' }
-    );
+    activeRingMotion?.cancel();
+    completionPulseAnimation = activeRingMotion = null;
   }
-
-  function playSegment(from, segment, replayStart) {
-    completionPulseAnimation?.cancel();
+  function pulseCompletedStep() {
+    clearTimeout(idleHintTimer);
+    if (reducedMotion.matches) return;
+    const current = stepButtons.findIndex(button => button.hasAttribute('aria-current'));
+    const ring = stepButtons[current + 1]?.querySelector('.step-ring');
+    if (!ring) return;
+    idleHintTimer = setTimeout(() => {
+      if (segmentRunning || elevatorRunning || pausedScene) return;
+      completionPulseAnimation = ring.animate([
+        {transform:'scale(1)'},{transform:'scale(1.1)',offset:.5},{transform:'scale(1)'}
+      ], {duration:1600,easing:'ease-in-out',iterations:Infinity});
+    }, 1400);
+  }
+  function playSegment(from, segment, replayStart, entryReady = false) {
+    clearStepHints();
     const segmentIndex = segments.indexOf(segment);
-    const target = segment.end;
-    playingStep = Math.min(3, segmentIndex + 1);
-    const isOpeningSegment = segmentIndex === 0;
-    // Let the title fade in before moving away from the opening flower.
-    const openingTitleTime = isOpeningSegment && !reducedMotion.matches
-      ? Math.max(1800, openingReadyAt - performance.now()) : 0;
-    const duration = segment.duration;
-    const { start, end } = measureScrollRange();
-    const initialProgress = replayStart ?? clamp((from - start) / Math.max(1, end - start));
-    let startedAt = performance.now();
-    let lastRenderedAt = startedAt;
-    segmentRunning = true;
-    settlingScene = false;
-    // Hold the scene through the description fade before advancing.
-    const captionHold = isOpeningSegment && !reducedMotion.matches ? 450 : 0;
-    const settleDuration = reducedMotion.matches ? 0 : isOpeningSegment ? 1450 + captionHold : segment.thornExit ? 1360 : 0;
-    const hasTitleTransition = segment.thornExit && initialProgress < sowingStarts;
-    const exitDuration = 1150;
-    const packetEntryTime = 300;
-
-    function advance(now) {
-      lastRenderedAt = now;
-      const elapsed = reducedMotion.matches ? duration : Math.max(0, now - startedAt - openingTitleTime);
-      const time = clamp(elapsed / duration);
-      settlingScene = elapsed >= duration + captionHold;
-      if (segment.thornExit) lateSeedTime = Math.max(0, elapsed - duration);
-      const range = measureScrollRange();
-      let progress = initialProgress + (target - initialProgress) * time;
-      if (hasTitleTransition) {
-        const packetEntry = 0.08;
-        if (elapsed < exitDuration) {
-          progress = initialProgress + (sowingStarts - initialProgress) * clamp(elapsed / exitDuration);
-        } else {
-          const sowTime = elapsed - exitDuration;
-          // Give the packet a beat to enter after the thorn exits.
-          const sowProgress = sowTime < packetEntryTime
-            ? packetEntry * clamp(sowTime / packetEntryTime)
-            : packetEntry + (seedBurialKeyframe - packetEntry) * clamp((sowTime - packetEntryTime) / (segment.duration - exitDuration - packetEntryTime));
-          progress = sowingStarts + (sproutFinished - sowingStarts) * sowProgress;
-        }
-      }
-      const position = range.start + (time === 1 ? target : progress) * (range.end - range.start);
-      scrollInstantly(time === 1 && target === 1 ? Math.floor(position) : time === 1 || (hasTitleTransition && elapsed >= exitDuration && progress === sowingStarts) ? Math.ceil(position) : Math.max(Math.ceil(range.start), Math.floor(position)));
+    if (preservedReplayCopy?.step !== segment.step) preservedReplayCopy = null;
+    if (segment.step !== 2) directSecondStart = false;
+    if (entryReady && segment.step === 1) sequence.classList.add('has-first-caption');
+    const range = measureScrollRange();
+    const initialProgress = replayStart ?? clamp((from - range.start) / Math.max(1, range.end - range.start));
+    const target = segment.stops.find(stop => stop > initialProgress + .001) ?? segment.end;
+    const finishesSegment = Math.abs(target - segment.end) < .001;
+    if (segmentIndex === 0 && initialProgress <= .001 && !entryReady && !initialEntryPlayed) {
+      initialEntryPlayed = true;
+      const entryRequest = restartRequest;
+      segmentRunning = true;playingStep = 1;
+      sequence.classList.remove('has-first-caption','has-first-guide');
+      sequence.classList.add('is-first-entering');
       draw();
-
-      if (elapsed < duration + settleDuration) {
-        segmentFrame = requestAnimationFrame(advance);
-      } else {
-        settlingScene = false;
-        completedSegment = segmentIndex;
-        playingStep = null;
-        const followingSegment = segments[segmentIndex + 1];
-        const advanceRequested = advanceQueued;
-        advanceQueued = false;
-        if (followingSegment && (segmentIndex === 2 || (advanceRequested && !reducedMotion.matches))) {
-          playSegment(acceptedScrollY, followingSegment, target);
-          return;
-        }
-        segmentRunning = false;
-        waitingForGesture = Boolean(followingSegment);
-        draw();
-        if (followingSegment) pulseCompletedStep();
-        resumeSegment = null;
-        if (!followingSegment) finishCompletedScene();
-      }
+      const valid = () => entryRequest === restartRequest && segmentRunning && !pausedScene && playingStep === 1;
+      (async () => {
+        let numbers;
+        try {
+          if (!reducedMotion.matches) {
+            numbers = stepNav.animate([{opacity:0},{opacity:1}],{duration:900,easing:'ease-in-out',fill:'both'});
+            restartFades.push(numbers);
+            await numbers.finished;
+          }
+          if (!valid()) return;
+          numbers?.cancel();
+          sequence.classList.add('has-first-caption');
+          // Caption fades for 900ms, then remains readable for another 750ms.
+          if (!reducedMotion.matches) await new Promise(resolve => setTimeout(resolve,1650));
+          if (!valid()) return;
+          playSegment(acceptedScrollY, segment, 0, true);
+        } catch (error) {
+          // Reset or a new selection can cancel this entrance deliberately.
+        } finally { numbers?.cancel(); }
+      })();
+      return;
     }
 
+    const previousStep = stepButtons.findIndex(button => button.hasAttribute('aria-current')) + 1;
+    if (!entryReady && previousStep > 0 && previousStep !== segment.step && [2,3].includes(segment.step)) {
+      const captionRequest = restartRequest;
+      // Keep the current number while its caption fades out first.
+      playingStep = previousStep;segmentRunning = true;
+      transitionCaptionStep = previousStep;holdingCaptionScene = true;
+      sequence.classList.add('is-caption-exiting');
+      draw();
+      const valid = () => captionRequest === restartRequest && segmentRunning && !pausedScene;
+      const wait = ms => new Promise(resolve => setTimeout(resolve,reducedMotion.matches ? 0 : ms));
+      (async () => {
+        await wait(400);
+        if (!valid()) return;
+        transitionCaptionStep = -1;
+        playingStep = segment.step;
+        sequence.classList.add('is-caption-prepared');
+        sequence.classList.remove('is-caption-exiting');
+        draw(); // Only now does the new number receive its selected color.
+        await wait(550);
+        if (!valid()) return;
+        if (segment.step === 3) {
+          transitionCaptionStep = 3;
+          draw();
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          if (!valid()) return;
+          sequence.classList.add('is-caption-entering');
+          sequence.classList.remove('is-caption-prepared');
+          await wait(900);
+          if (!valid()) return;
+        } else {
+          // Stage two stays captionless until the thorn exits, even on scroll.
+          directSecondStart = true;
+        }
+        transitionCaptionStep = null;holdingCaptionScene = false;
+        sequence.classList.remove('is-caption-exiting','is-caption-prepared','is-caption-entering');
+        playSegment(acceptedScrollY,segment,initialProgress,true);
+      })();
+      return;
+    }
+    if (!entryReady && previousStep > 0 && previousStep !== segment.step) {
+      const captionRequest = restartRequest;
+      playingStep = segment.step;
+      segmentRunning = true;
+      sequence.classList.add('has-first-caption');
+      draw();
+      setTimeout(() => {
+        if (captionRequest !== restartRequest || !segmentRunning || pausedScene || playingStep !== segment.step) return;
+        playSegment(acceptedScrollY, segment, initialProgress, true);
+      }, reducedMotion.matches ? 0 : 550);
+      return;
+    }
+    playingStep = segment.step;
+    segmentRunning = true;
+    settlingScene = false;
+    advanceQueued = false;
+    waitingForGesture = false;
+    draw();
+    const ring = stepButtons[segment.step - 1].querySelector('.step-ring');
+    if (ring && !reducedMotion.matches) {
+      activeRingMotion = ring.animate([
+        {transform:'rotate(0deg) scale(1)'},
+        {transform:'rotate(-2deg) scale(1.025)',offset:.3},
+        {transform:'rotate(2deg) scale(1.01)',offset:.7},
+        {transform:'rotate(0deg) scale(1)'}
+      ], {duration:1200,easing:'ease-in-out',iterations:Infinity});
+    }
+    const duration = reducedMotion.matches ? 0 : segment.duration;
+    let startedAt = performance.now(), lastRenderedAt = startedAt;
+    function advance(now) {
+      lastRenderedAt = now;
+      const elapsedTime = reducedMotion.matches ? duration + 1360 : Math.max(0, now - startedAt);
+      const time = duration ? clamp(elapsedTime / duration) : 1;
+      if (segmentIndex === 1) lateSeedTime = Math.max(0, elapsedTime - duration);
+      let progress = initialProgress + (target - initialProgress) * smooth(time);
+      if (segmentIndex === 1 && initialProgress < sowingStarts && !reducedMotion.matches) {
+        // Keep thorn exit (1120ms) and caption hold (560ms); sowing takes 2600ms.
+        const elapsed = time * duration;
+        if (elapsed < 1120) progress = initialProgress + (sowingStarts - initialProgress) * smooth(elapsed / 1120);
+        else if (elapsed < 1680) progress = sowingStarts;
+        else progress = sowingStarts + (target - sowingStarts) * smooth((elapsed - 1680) / (duration - 1680));
+      }
+      const currentRange = measureScrollRange();
+      const position = currentRange.start + progress * (currentRange.end - currentRange.start);
+      scrollInstantly(Math.ceil(position));
+      draw();
+      // Original late-seed finish: pause, then softly sink the two surface seeds.
+      const seedSettle = segmentIndex === 1 && !reducedMotion.matches ? 1360 : 0;
+      if (time < 1 || elapsedTime < duration + seedSettle) {segmentFrame = requestAnimationFrame(advance);return;}
+      segmentRunning = false;
+      if (segmentIndex === 0) sequence.classList.add('has-first-guide');
+      activeRingMotion?.cancel();activeRingMotion = null;
+      if (finishesSegment) {completedSegment = segmentIndex;playingStep = null;}
+      waitingForGesture = target < 1;
+      resumeSegment = null;
+      draw();
+      // Sprouting and blooming form stage three; stage two stops at buried seeds.
+      const following = segments[segmentIndex + 1];
+      if (finishesSegment && following?.step === segment.step) {
+        playSegment(acceptedScrollY, following, target);
+        return;
+      }
+      if (target >= 1) {preservedReplayCopy = null;draw();finishCompletedScene();}
+      else if (finishesSegment && [0,1].includes(segmentIndex)) pulseCompletedStep();
+    }
     resumeSegment = () => {
-      segmentFrame = requestAnimationFrame(now => {
-        startedAt += now - lastRenderedAt;
-        advance(now);
-      });
+      segmentFrame = requestAnimationFrame(now => {startedAt += now - lastRenderedAt;advance(now);});
     };
     segmentFrame = requestAnimationFrame(advance);
   }
 
   function pauseScene(from, to, start, end) {
+    const restartEntry = segmentRunning && typeof resumeSegment !== 'function';
+    const pausedStep = playingStep;
+    // Invalidate delayed caption/number entrances as well as the drawing loop.
+    cancelRestart();
+    clearStepHints();
     cancelAnimationFrame(segmentFrame);
+    advanceQueued = false;
+    touchOwnsScroll = false;
     sequence.classList.remove('owns-touch-scroll');
     const before = frame.getBoundingClientRect().top;
     const progress = clamp((from - start) / Math.max(1, end - start));
     sequence.classList.add('is-paused');
     const after = frame.getBoundingClientRect().top;
-    pausedScene = { progress, anchor: from + after - before };
+    pausedScene = { progress, anchor: from + after - before, restartEntry, step: pausedStep };
     return to + after - before;
   }
 
@@ -1643,7 +1849,7 @@ function show(i){
     if (!pausedScene.skipped && from > pausedScene.anchor + 1) return null;
     const returningUp = pausedScene.skipped && to < from && to <= pausedScene.anchor;
     if (!returningUp && (to <= from || to < pausedScene.anchor || pausedScene.skipped)) return null;
-    const { progress, restartFirst } = pausedScene;
+    const { progress, restartFirst, restartEntry, step: pausedStep } = pausedScene;
     pausedScene = null;
     returningFromSkip = false;
     sequence.classList.remove('is-paused', 'is-skipping');
@@ -1661,7 +1867,14 @@ function show(i){
       playSegment(acceptedScrollY, segments[0], 0);
       return acceptedScrollY;
     }
-    if (segmentRunning) resumeSegment?.();
+    if (restartEntry && pausedStep) {
+      transitionCaptionStep = null;holdingCaptionScene = false;
+      sequence.classList.remove('is-caption-exiting','is-caption-prepared','is-caption-entering');
+      sequence.classList.add('has-first-caption');
+      const segmentIndex = [0,1,2][pausedStep - 1];
+      scrollInstantly(position);
+      playSegment(position,segments[segmentIndex],progress,true);
+    } else if (segmentRunning) resumeSegment?.();
     return position;
   }
 
@@ -1671,7 +1884,7 @@ function show(i){
     // only after both transitions finish, rather than when they begin.
     sequence.classList.add('is-ending-guide');
     segmentRunning = true;
-    const explanation = finalCopy.querySelector('.stage-description');
+    const explanation = finalCopy.querySelector('.stage-caption');
     const guide = frame.querySelector('.ownership-guide');
     let readableAt = null;
     let lastRenderedAt = performance.now();
@@ -1708,8 +1921,16 @@ function show(i){
     nextArrow.style.setProperty('--completion-arrow-center', center + 'px');
   }
 
+  let completionFrameMotion = null;
   function releaseCompletedScene(shouldRevealArrow = true) {
     const previousTop = frame.getBoundingClientRect().top;
+    const expandedHeight = sequence.offsetHeight;
+    // Keep scroll capacity while the 500vh sticky scene collapses. Otherwise the
+    // browser clamps scrollY before we can compensate for the layout change.
+    const spacer = document.createElement('div');
+    spacer.setAttribute('aria-hidden','true');
+    spacer.style.height = expandedHeight + 'px';
+    sequence.closest('.own').after(spacer);
     sceneComplete = true;
     touchOwnsScroll = false;
     sequence.classList.remove('owns-touch-scroll');
@@ -1718,6 +1939,16 @@ function show(i){
     const shift = frame.getBoundingClientRect().top - previousTop;
     // Keep the frame visually in place while releasing the sticky layout.
     scrollInstantly(window.scrollY + shift);
+    spacer.remove();
+    const residual = previousTop - frame.getBoundingClientRect().top;
+    completionFrameMotion?.cancel();
+    if (Math.abs(residual) > .5 && !reducedMotion.matches) {
+      completionFrameMotion = frame.animate([
+        {transform:'translateY(' + residual + 'px)'},{transform:'translateY(0)'}
+      ],{duration:1300,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+      const motion = completionFrameMotion;
+      motion.finished.then(() => {if(completionFrameMotion===motion){motion.cancel();completionFrameMotion=null;}}).catch(()=>{});
+    }
     if (!shouldRevealArrow) return;
     if (!reducedMotion.matches) nextArrow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-in-out' });
     const viewport = window.visualViewport;
@@ -1747,7 +1978,7 @@ function show(i){
     if (!delta) return;
     const now = performance.now();
     const direction = Math.sign(delta);
-    const fresh = direction !== lastWheelDirection || now - lastWheelTime >= 140;
+    const fresh = direction !== lastWheelDirection || now - lastWheelTime >= 300;
     lastWheelTime = now;
     lastWheelDirection = direction;
 
@@ -1853,7 +2084,7 @@ function show(i){
     openingReadyAt = performance.now() + 2000;
   }
 
-  function moveElevator(target, onComplete, { duration = 700, pinnedWeight = 0.15 } = {}) {
+  function moveElevator(target, onComplete, { duration = 700, pinnedWeight = 0.15, frameTargetTop = null } = {}) {
     elevatorRunning = false;
     touchOwnsScroll = false;
     sequence.classList.remove('owns-touch-scroll');
@@ -1869,6 +2100,13 @@ function show(i){
       lateSeedTime = 0;
     }
     const origin = window.scrollY;
+    const visualStartTop = frame.getBoundingClientRect().top;
+    const transformAtStart = getComputedStyle(frame).transform;
+    const startShift = transformAtStart && transformAtStart !== 'none' ? (new DOMMatrix(transformAtStart)).m42 : 0;
+    if (frameTargetTop !== null) {
+      target = Math.min(target,Math.max(0,document.documentElement.scrollHeight-window.innerHeight));
+    }
+    const residualShift = frameTargetTop === null ? 0 : frameTargetTop - (visualStartTop - (target-origin));
     if (reducedMotion.matches) {
       scrollInstantly(target);
       onComplete?.();
@@ -1897,6 +2135,7 @@ function show(i){
     function advanceElevator(now) {
       const progress = clamp((now - startedAt) / duration);
       scrollInstantly(progress === 1 ? target : fromTravel(start + (finish - start) * smooth(progress)));
+      if (frameTargetTop !== null) frame.style.transform = 'translateY(' + (startShift + residualShift * smooth(progress)) + 'px)';
       if (progress < 1) {
         segmentFrame = requestAnimationFrame(advanceElevator);
       } else {
