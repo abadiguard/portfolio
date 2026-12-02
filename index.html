@@ -21,7 +21,7 @@
 <script>try{if(window.IntersectionObserver&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" js"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Noto+Sans+Hebrew:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261201-company-logo-hover-2">
+<link rel="stylesheet" href="styles.css?v=20261202-independent-today-1">
 <style id="ownership-garden-styles">
 .ownership-sequence {
   width: 100%;
@@ -817,12 +817,33 @@ COMPANIES.forEach(function(c){if(c.shirtPhoto){var photo=new Image();photo.src=c
 var achievement=document.getElementById("d-ach");
 var proof=document.querySelector(".proof"),description=document.getElementById("d-desc"),proofLayoutFrame=null;
 var detailSwapTimer=null,detailHeightTimer=null,shirtFadeFrame=null,shirtFadeToken=0;
+// Keep the annotation outside the scroll rail so its lower edge cannot be clipped.
+var todayNote=document.createElement("img");todayNote.className="proof-today-note";
+todayNote.src="site-assets/today.svg";todayNote.alt="Today";todayNote.width=93;todayNote.height=55;todayNote.hidden=true;
+proof.appendChild(todayNote);
+function companyLayoutBounds(button){
+  // Hover scales the painted bounds, not the layout slot. Anchor to that fixed slot.
+  var painted=button.getBoundingClientRect(),width=button.offsetWidth,height=button.offsetHeight;
+  var left=painted.left+(painted.width-width)/2,top=painted.top+(painted.height-height)/2;
+  return {left:left,top:top,right:left+width,bottom:top+height,width:width,height:height};
+}
+function positionTodayNote(){
+  var button=boxes[0];
+  if(!button||button.getAttribute("aria-pressed")!=="true"){todayNote.hidden=true;return;}
+  var item=companyLayoutBounds(button),rail=logos.getBoundingClientRect(),section=proof.getBoundingClientRect();
+  todayNote.hidden=item.right<=rail.left||item.left>=rail.right;
+  todayNote.style.left=(item.left-section.left+28)+"px";
+  todayNote.style.top=(item.top-section.top+42)+"px";
+}
+logos.addEventListener("scroll",positionTodayNote,{passive:true});
+window.addEventListener("resize",function(){requestAnimationFrame(positionTodayNote)});
+
 function syncCompanyRail(){
   if(!logos||!boxes.length)return;
   logos.style.removeProperty("--proof-scroll-gap");
   var style=getComputedStyle(logos),gap=parseFloat(style.columnGap)||0;
   var edge=parseFloat(style.paddingRight)||0;
-  var widths=boxes.map(function(button){return button.getBoundingClientRect().width});
+  var widths=boxes.map(function(button){return button.offsetWidth});
   var content=widths.reduce(function(sum,width){return sum+width},0)+gap*(boxes.length-1);
   var overflow=content+edge*2>logos.clientWidth+1;
   logos.classList.toggle("has-logo-overflow",overflow);
@@ -843,6 +864,7 @@ function syncCompanyRail(){
     if(stacked&&bestCount)bestGap+=widths[bestCount]*.3/bestCount;
     logos.style.setProperty("--proof-scroll-gap",bestGap+"px");
   }else logos.style.removeProperty("--proof-rail-start");
+  requestAnimationFrame(positionTodayNote);
 }
 function updateResponsiveProof(){
   if(!proof)return;
@@ -888,7 +910,7 @@ window.addEventListener("resize",scheduleProofLayout,{passive:true});
 if(document.fonts)document.fonts.ready.then(scheduleProofLayout);
 function revealCompany(i){
   var button=boxes[i];if(!button||logos.scrollWidth<=logos.clientWidth+1)return;
-  var bounds=logos.getBoundingClientRect(),item=button.getBoundingClientRect();
+  var bounds=logos.getBoundingClientRect(),item=companyLayoutBounds(button);
   var style=getComputedStyle(logos),leftEdge=parseFloat(style.paddingLeft)||0,rightEdge=parseFloat(style.paddingRight)||0;
   var delta=item.left<bounds.left+leftEdge?item.left-bounds.left-leftEdge:
     item.right>bounds.right-rightEdge?item.right-bounds.right+rightEdge:0;
@@ -898,6 +920,7 @@ function show(i){
   if(window.proofIllustration)window.proofIllustration.select(COMPANIES[i].name);
   boxes.forEach(function(b,j){b.setAttribute("aria-pressed",j===i);b.tabIndex=j===i?0:-1});
   revealCompany(i);
+  positionTodayNote();
   var currentShirtToken=++shirtFadeToken;
   if(shirt){if(shirtFadeFrame){cancelAnimationFrame(shirtFadeFrame);shirtFadeFrame=null}shirt.onload=null;shirt.onerror=null;shirt.classList.remove("fade-in");shirt.classList.add("fade-out")}
   if(detailSwapTimer){clearTimeout(detailSwapTimer);detailSwapTimer=null}

@@ -1014,3 +1014,7 @@ body.notes-filter-open {overflow:hidden}
 }
 .proof .logos .logo-box[aria-pressed="true"] {color:#24272d;transform:scale(1);}
 @media(prefers-reduced-motion:reduce) {.proof .logos .logo-box {transition:none;}}
+
+/* Selected Independent: original 93 × 55 handwritten annotation. */
+.proof .proof-today-note {position:absolute;display:block;width:93px;height:55px;max-width:none;object-fit:contain;pointer-events:none;z-index:3;}
+.proof .proof-today-note[hidden] {display:none!important;}
