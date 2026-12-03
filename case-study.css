@@ -117,7 +117,9 @@
     padding-inline:0;
     text-align:center;
     text-wrap:balance;
-    overflow-wrap:anywhere;
+    overflow-wrap:normal;
+    word-break:normal;
+    hyphens:none;
   }
   .case-study__hero h1{font-size:min(var(--type-display),12vw)}
   .case-study__jpegmini-title{font-size:min(var(--type-display),9vw);overflow-wrap:normal;word-break:normal}
@@ -161,7 +163,7 @@
 #case-study-calendar-title { text-wrap: balance; overflow-wrap: normal; word-break: normal; }
 
 /* Shared paragraph measure, independent of heading/container width. */
-.case-study { --case-study-paragraph-width: 37em; }
+.case-study { --case-study-paragraph-width: 560px; }
 .case-study :is(.case-study__intro, .case-study__summary, .case-study__body, .case-study__results-summary),
 .case-study__feature-copy > p,
 .case-study__calendar-copy > p {
@@ -183,4 +185,11 @@
     overflow-wrap:normal;
     text-wrap:balance;
   }
+}
+
+/* Keep prose within the shared reading width and avoid short final lines. */
+.case-study main p:not(.case-study__client):not(.case-study__photo-credit) {
+  max-width:min(100%,var(--case-study-paragraph-width));
+  margin-inline:auto;
+  text-wrap:pretty;
 }
