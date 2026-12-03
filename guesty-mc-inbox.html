@@ -26,6 +26,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Noto+Sans+Hebrew:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="styles.css?v=20261201-company-logo-hover-2">
   <link rel="stylesheet" href="case-study.css?v=20261203-whole-word-headings">
+  <script>
+    // Prepare opening copy before the first paint, instead of hiding visible text later.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('guesty-copy-entrance');
+      // Keep text readable if the shared script cannot load.
+      setTimeout(() => document.documentElement.classList.remove('guesty-copy-entrance'), 2500);
+    }
+  </script>
   <script src="site.js?v=20261201-strip-logo-90-4" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6T641TL5ED"></script>
@@ -36,18 +44,96 @@
     gtag('config', 'G-6T641TL5ED');
   </script>
   <style id="guesty-context-page-styles">
+    html.guesty-copy-entrance .case-study__hero :is(.case-study__intro,.case-study__summary):not(.in) {
+      opacity:0;transform:translateY(20px);
+    }
     .case-study--guesty-context .case-study__hero {background:#fff;min-height:0}
     .case-study--guesty-context .guesty-context__research-image {padding-inline:24px;box-sizing:border-box;padding-bottom:0}
     .case-study--guesty-context .guesty-context__research-image .case-study__image {width:min(100%,886px)}
     .case-study--guesty-context .guesty-context__research-image + section {margin-top:0}
-    .case-study--guesty-context .guesty-context__research-image + .case-study__feature-section {margin-top:90px}
+    .case-study--guesty-context .guesty-context__research-image + .case-study__feature-section {margin-top:0}
     .case-study--guesty-context :is(.case-study__feature-copy,.case-study__calendar-copy) .pill {display:inline-flex;margin-bottom:0;color:var(--ink)}
     .case-study--guesty-context :is(.case-study__feature-copy,.case-study__calendar-copy) p + p {margin-top:var(--paragraph-stack-gap)}
-    .case-study--guesty-context .case-study__feature-media {max-width:820px}
+    .case-study--guesty-context .case-study__feature-section {padding-bottom:0}
+    .case-study--guesty-context .case-study__feature-media {max-width:1100px;margin-bottom:0}
+    .case-study--guesty-context .case-study__feature-media img {height:auto;transform:none}
     .case-study--guesty-context .case-study__calendar-media {max-width:820px}
     @media(max-width:640px) {
       .case-study--guesty-context .guesty-context__research-image {padding-inline:16px}
       .case-study--guesty-context #case-study-thinking-title br {display:none}
+    }
+
+    /* Hold the full frame, fade its overview, move, then reveal the aligned legend. */
+    .case-study--guesty-context .guesty-inbox-story {
+      --inbox-frame-width:min(886px,calc(100vw - 48px));
+      --inbox-shift:0px;--inbox-top-opacity:1;--inbox-detail-opacity:0;--inbox-legend-opacity:0;
+      position:relative;width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0;isolation:isolate;text-align:left;
+    }
+    /* This sticky scene must not inherit the shared entrance transform. */
+    .js .case-study--guesty-context .guesty-inbox-story.rv {opacity:1;transform:none;transition:none}
+    .guesty-inbox-story__sticky {position:sticky;top:20px;padding-top:47px}
+    .case-study--guesty-context .guesty-inbox-story__top {position:absolute;top:0;left:calc((100vw - var(--inbox-frame-width))/2 + var(--inbox-frame-width)*.04);width:calc(var(--inbox-frame-width)*.95);height:auto;opacity:var(--inbox-top-opacity)}
+    .guesty-inbox-story__viewport {position:relative;overflow:hidden;width:100vw}
+    .guesty-inbox-story__screen {position:relative;width:var(--inbox-frame-width);margin-inline:auto;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden}
+    .case-study--guesty-context .guesty-inbox-story__screen > img {display:block;width:100%;height:auto}
+    .guesty-inbox-story__dim {position:absolute;inset:0;background:rgba(36,39,45,.52);opacity:var(--inbox-detail-opacity);pointer-events:none;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,71.55% 13.6%,98.95% 13.6%,98.95% 100%,71.55% 100%,71.55% 13.6%)}
+    .case-study--guesty-context .guesty-inbox-story__legend {position:absolute;left:var(--inbox-legend-left,calc(var(--inbox-frame-width)*.815));top:21.1%;width:calc(var(--inbox-frame-width)*.142);height:auto;opacity:var(--inbox-legend-opacity);transform:none}
+    @media(max-width:640px) {.case-study--guesty-context .guesty-inbox-story {--inbox-frame-width:min(886px,calc(100vw - 32px))}}
+    @media(prefers-reduced-motion:reduce) {.guesty-inbox-story__screen {will-change:auto}}
+
+    .case-study--guesty-context .guesty-calendar-story {width:min(886px,100%);max-width:886px;position:relative;--calendar-open:0;--calendar-sketch-opacity:0;--calendar-cursor-opacity:0;--calendar-cursor-x:65%;--calendar-cursor-y:58%;--calendar-press:1;--calendar-ring-opacity:0;--calendar-ring-scale:.3}
+    .js .case-study--guesty-context .guesty-calendar-story.rv {opacity:1;transform:none;transition:none}
+    .guesty-calendar-story__sticky {position:sticky;top:20px;padding-top:47px}
+    .case-study--guesty-context .guesty-calendar-story__sketch {position:absolute;top:0;left:0;width:100%;height:auto;opacity:var(--calendar-sketch-opacity)}
+    .guesty-calendar-story__screens {position:relative;line-height:0}
+    .case-study--guesty-context .guesty-calendar-story__layers>img {display:block;width:100%;height:auto}
+    .case-study--guesty-context .guesty-calendar-story__selected {position:absolute;inset:0;opacity:var(--calendar-open)}
+    .guesty-calendar-story__cursor {position:absolute;left:var(--calendar-cursor-x);top:var(--calendar-cursor-y);width:clamp(16px,2vw,28px);height:auto;opacity:var(--calendar-cursor-opacity);transform:scale(var(--calendar-press));transform-origin:3px 2px;filter:drop-shadow(0 2px 2px #0004);pointer-events:none;z-index:2}
+    .guesty-calendar-story__click {position:absolute;left:42%;top:42.65%;width:32px;height:32px;border:2px solid #FFDB6B;border-radius:50%;transform:translate(-50%,-50%) scale(var(--calendar-ring-scale));opacity:var(--calendar-ring-opacity);pointer-events:none;z-index:1}
+
+    .guesty-inbox-story__mobile-legend {display:none}
+    .guesty-calendar-story__layers {position:relative;transform-origin:0 0}
+    @media(max-width:719.98px) {
+      .guesty-inbox-story__viewport {height:var(--inbox-mobile-height,440px)}
+      .guesty-inbox-story__screen {position:absolute;left:16px;top:0;margin:0;transform-origin:0 0}
+      .case-study--guesty-context .guesty-inbox-story__legend {display:none}
+      .guesty-inbox-story__mobile-legend {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;width:calc(100% - 48px);margin:20px auto 0;padding:0 0 20px;list-style:none;line-height:1.5;color:var(--yellow);font:400 14px/1.5 var(--f);opacity:var(--inbox-legend-opacity)}
+      .guesty-inbox-story__mobile-legend li::before {content:'–';margin-right:8px}
+      .guesty-calendar-story__screens {height:var(--calendar-mobile-height,400px);overflow:hidden}
+      .guesty-calendar-story__layers {position:absolute;inset:0 auto auto 0;width:100%;will-change:transform}
+      .case-study--guesty-context .guesty-calendar-story__sketch {opacity:calc(var(--calendar-sketch-opacity)*(1 - var(--calendar-mobile-zoom,0)))}
+    }
+
+    /* Mobile uses static full frames with normal document spacing. */
+    @media(max-width:719.98px) {
+      .case-study--guesty-context .guesty-inbox-story {
+        width:calc(100vw - 32px);max-width:886px;height:auto!important;
+        margin-left:auto;margin-right:auto;padding:0;
+      }
+      .guesty-inbox-story__sticky,.guesty-calendar-story__sticky {
+        position:static;top:auto!important;padding-top:0;
+      }
+      .guesty-inbox-story__viewport {width:100%;height:auto;overflow:visible}
+      .guesty-inbox-story__screen {
+        position:relative;left:auto;top:auto;width:100%;margin:0;
+        transform:none!important;will-change:auto;
+      }
+      .case-study--guesty-context :is(.guesty-inbox-story__top,.guesty-inbox-story__legend,.guesty-inbox-story__dim,.guesty-inbox-story__mobile-legend,.guesty-calendar-story__sketch,.guesty-calendar-story__cursor,.guesty-calendar-story__click) {display:none}
+      .case-study--guesty-context .case-study__calendar-section {padding-inline:16px;padding-bottom:0}
+      .case-study--guesty-context .guesty-calendar-story {
+        width:100%;max-width:886px;height:auto!important;
+        margin-left:auto;margin-right:auto;margin-bottom:0;flex-shrink:0;
+        align-self:center;
+      }
+      .guesty-calendar-story__screens {height:auto;overflow:visible}
+      .guesty-calendar-story__layers {position:relative;inset:auto;width:100%;transform:none!important;will-change:auto}
+      .case-study--guesty-context .guesty-calendar-story__layers>img:first-child {display:none}
+      .case-study--guesty-context .guesty-calendar-story__selected {position:static;inset:auto;opacity:1}
+    }
+    .case-study--guesty-context .guesty-calendar-story__mobile-image {display:none}
+    @media(max-width:719.98px) {
+      .guesty-calendar-story__layers {display:none}
+      .case-study--guesty-context .guesty-calendar-story__mobile-image {display:block;width:100%;height:auto}
     }
   </style>
 </head>
@@ -59,8 +145,8 @@
         <p class="case-study__client"><svg class="case-study__client-logo" aria-hidden="true" focusable="false" width="124" height="32" viewBox="0 0 124 32" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_5018_1124)"> <path d="M45.8122 26.0899C39.8903 26.0899 35.9785 22.2065 35.9785 16.2735C35.9785 10.5023 40.0804 6.45703 46.0294 6.45703C48.7461 6.45703 51.218 7.45486 53.0923 9.36962L51.055 11.3922C49.7782 10.1247 47.8496 9.36962 46.0023 9.36962C41.9547 9.36962 39.1568 12.1474 39.1568 16.2735C39.1568 20.4806 41.7646 23.1774 45.8122 23.1774C47.7138 23.1774 49.2621 22.6919 50.6204 21.6401V17.7567H45.2961V14.979H53.5543V22.9885C51.4353 25.0921 48.9362 26.0899 45.8122 26.0899Z" fill="currentColor"/> <path d="M61.3574 25.9826C57.9346 25.9826 55.707 23.5555 55.707 19.753V12.3906H58.7496V19.5641C58.7496 21.9104 59.9449 23.2588 61.9008 23.2588C64.1282 23.2588 65.6223 21.6407 65.6223 19.4023V12.3906H68.6649V25.713H65.9482L65.9211 23.987C64.7802 25.3085 63.2046 25.9826 61.3574 25.9826Z" fill="currentColor"/> <path d="M77.6397 26.0906C73.2117 26.0906 70.3594 23.3128 70.3594 19.052C70.3594 14.9258 73.1574 12.1211 77.3137 12.1211C82.0404 12.1211 84.6483 15.1955 84.2137 20.1847H73.4834C73.7279 22.1264 75.3579 23.3669 77.7211 23.3669C79.2425 23.3669 80.7637 22.8275 81.5786 21.9915L83.4258 23.7715C82.0948 25.2007 79.9487 26.0906 77.6397 26.0906ZM73.5105 17.8384H81.3069C81.0896 15.9506 79.6227 14.737 77.3951 14.737C75.2763 14.737 73.8909 15.8697 73.5105 17.8384Z" fill="currentColor"/> <path d="M91.4152 26.038C89.1605 26.038 87.1503 25.3906 85.3574 24.0693L86.7699 21.8848C87.9652 22.8287 89.731 23.3681 91.4967 23.3681C93.2081 23.3681 94.1861 22.8287 94.1861 21.8579C94.1861 20.9139 93.3168 20.4554 91.2522 20.2398C87.748 19.9162 85.7649 18.4599 85.7649 16.1406C85.7649 13.7134 88.101 12.0684 91.5781 12.0684C93.6156 12.0684 95.4085 12.5808 96.9026 13.6056L95.5715 15.763C94.3762 15.0079 93.0995 14.6304 91.714 14.6304C89.7854 14.6304 88.7531 15.1697 88.7531 16.1406C88.7531 17.0035 89.5409 17.462 91.4967 17.6778C95.4628 18.1093 97.2014 19.3768 97.2014 21.8848C97.2014 24.366 94.8924 26.038 91.4152 26.038Z" fill="currentColor"/> <path d="M105.462 25.9016C102.691 25.9016 101.062 24.3104 101.062 21.1282V14.9524H98.5352V12.3904H101.062V8.91152L104.077 8.58789V12.3904H107.934V14.9524H104.077V21.1282C104.077 22.4766 104.702 23.2317 105.951 23.2317C106.495 23.2317 107.119 23.0699 107.636 22.8271L108.478 25.2544C107.445 25.7128 106.576 25.9016 105.462 25.9016Z" fill="currentColor"/> <path d="M112.243 31.8618L114.959 25.632L109.662 12.3906H112.922L115.258 18.4585L116.643 22.288L118.192 18.4585L120.718 12.3906H123.978L115.557 31.8618H112.243Z" fill="currentColor"/> <path d="M16.428 0.653979C15.4536 -0.0170066 14.1644 -0.0259062 13.1806 0.631563L12.8089 0.879981C12.8085 0.880249 12.8081 0.880515 12.8077 0.880782L1.56124 8.3971C1.56091 8.39733 1.56057 8.39754 1.56024 8.39777L1.27078 8.59122C0.476357 9.12216 0 10.0106 0 10.9613V25.8416C0 27.4194 1.28851 28.6988 2.87798 28.6988H19.5835C21.1729 28.6988 22.4613 27.4196 22.4613 25.8416V14.1987C22.4613 13.2269 21.9638 12.3217 21.1405 11.7959L16.3412 8.73057C15.409 8.13517 14.2152 8.12419 13.272 8.70233L8.24237 11.7854C7.3933 12.3059 6.87639 13.2258 6.87639 14.2165V21.6547H9.67215V14.5808C9.67215 14.3262 9.80491 14.0897 10.023 13.9559L10.0234 13.9556L14.388 11.2802C14.6303 11.1317 14.937 11.1344 15.1766 11.287L19.3266 13.9377C19.5379 14.0729 19.6655 14.3055 19.6655 14.5551V25.1886C19.6655 25.5943 19.3343 25.9232 18.9256 25.9232H3.53581C3.12709 25.9232 2.79576 25.5943 2.79576 25.1886V11.309C2.79576 11.0646 2.91808 10.8363 3.12212 10.6998L14.369 3.18317C14.6217 3.01428 14.9528 3.0164 15.2033 3.18845L26.0923 10.6864C26.0926 10.6867 26.0931 10.6869 26.0934 10.6872C26.2921 10.8246 26.4105 11.0497 26.4105 11.2901V28.6988H29.2063V10.9483C29.2063 10.0116 28.7438 9.13442 27.9686 8.60058L27.6879 8.40721C27.687 8.40673 27.6864 8.40624 27.6857 8.40577L16.428 0.653979Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_5018_1124"> <rect width="124" height="32" fill="currentColor"/> </clipPath> </defs> </svg></p>
         <span class="case-study__label pill">Case study</span>
         <h1 class="page-title">Embedding context where work happens</h1>
-        <p class="case-study__intro">As Guesty's Founding UX Designer, I worked closely with the founders and product team for two and a half years, shaping its product experience and&nbsp;brand</p>
-        <p class="case-study__summary">This case shows how we approached Guesty's Inbox and Multi-Calendar as parts of one cohesive product experience, understanding how their distinct workflows intersect and designing them to work together while preserving context and ease of&nbsp;use</p>
+        <p class="case-study__intro">As Guesty’s Founding UX Designer, I partnered closely with the founders and product team for two and a half years to shape its product strategy, UX design, and brand experience for short-term rental property&nbsp;managers</p>
+        <p class="case-study__summary">This case study looks at how we approached Guesty’s Inbox and Multi-Calendar as two complex property management tools connected around booking context, jobs to be done, and contextual actions that keep a property manager in flow toward their&nbsp;goal</p>
       </div>
     </section>
     <figure class="case-study__image-section">
@@ -95,8 +181,18 @@
         <p>The reservation sidebar stays visible alongside the conversation, giving property managers continuous access to relevant reservation details and actions without leaving the communication&nbsp;workflow</p>
         <p>Beyond the shared reservation information, the sidebar provides useful links for answering guest questions and access to Auto Messages, supporting the specific needs of guest&nbsp;communication</p>
       </div>
-      <figure class="case-study__feature-media case-study__feature-media--inbox-cropped">
-        <img src="site-assets/page-guesty-inbox.webp" alt="Guesty unified inbox with conversation threads, contextual reservation details, and annotated sidebar features">
+      <figure class="case-study__feature-media guesty-inbox-story" aria-label="Inbox layout and contextual reservation sidebar">
+        <div class="guesty-inbox-story__sticky">
+        <img class="guesty-inbox-story__top" src="site-assets/guesty-inbox-top.svg" width="855" height="20" alt="Conversations, thread, reservation">
+        <div class="guesty-inbox-story__viewport">
+          <div class="guesty-inbox-story__screen">
+            <img src="site-assets/page-guesty-inbox.webp?v=20261203-scroll-layers" width="1800" height="1156" alt="Guesty unified Inbox with conversations, a message thread and a contextual reservation sidebar">
+            <div class="guesty-inbox-story__dim" aria-hidden="true"></div>
+          </div>
+          <img class="guesty-inbox-story__legend" src="site-assets/guesty-inbox-legend.svg" width="128" height="167" alt="Reservation sidebar: summary, listing, guest, payments, auto-messages and helpful links">
+        </div>
+        <ul class="guesty-inbox-story__mobile-legend" aria-label="Reservation sidebar features"><li>Summary</li><li>Listing</li><li>Guest</li><li>Payments</li><li>Auto-messages</li><li>Helpful links</li></ul>
+        </div>
       </figure>
     </section>
     <section class="case-study__calendar-section" aria-labelledby="case-study-calendar-title">
@@ -106,8 +202,18 @@
         <p>In Multi-Calendar, we took a more contextual approach. The sidebar opens when needed, providing reservation details and actions without taking users away from the&nbsp;calendar</p>
         <p>We extended the workflow with Find Availability, enabling property managers to search across available properties, filter and compare options, and select properties to generate a quote for a&nbsp;guest</p>
       </div>
-      <figure class="case-study__calendar-media">
-        <img src="site-assets/page-guesty-multical.webp" alt="Guesty Multi-Calendar with an on-demand reservation sidebar displayed beside the booking grid">
+      <figure class="case-study__calendar-media guesty-calendar-story" aria-label="Selecting Liz Frank's reservation opens its contextual sidebar">
+        <div class="guesty-calendar-story__sticky">
+          <img class="guesty-calendar-story__sketch" src="site-assets/guesty-multical-sketch.svg" width="883" height="21" alt="Multi-Calendar layout annotations">
+          <div class="guesty-calendar-story__screens"><div class="guesty-calendar-story__layers">
+            <img src="site-assets/guesty-multical-1.webp" width="1800" height="1139" alt="Guesty Multi-Calendar showing bookings, including Liz Frank's reservation" loading="lazy">
+            <img class="guesty-calendar-story__selected" src="site-assets/guesty-multical-2.webp?v=20261203-update-2" width="1800" height="1139" alt="Liz Frank's selected booking with the reservation sidebar open" loading="lazy">
+            <svg class="guesty-calendar-story__cursor" viewBox="0 0 28 36" width="28" height="36" aria-hidden="true"><path d="M3 2L3 28L10 21L16 34L22 31L16 19L26 19Z" fill="#24272d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span class="guesty-calendar-story__click" aria-hidden="true"></span>
+          </div>
+          <img class="guesty-calendar-story__mobile-image" src="site-assets/guesty-multical-mobile.webp" width="1846" height="1815" alt="Guesty Multi-Calendar before and after selecting Liz Frank's reservation, with an arrow connecting the booking to its contextual sidebar" loading="lazy">
+          </div>
+        </div>
       </figure>
     </section>
     <section class="case-study__results-section" aria-labelledby="case-study-results-title">
@@ -127,5 +233,145 @@
 </nav>
     </section>
   </main>
+
+  <script>
+  (() => {
+    const story = document.querySelector('.guesty-inbox-story');
+    if (!story) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const sticky = story.querySelector('.guesty-inbox-story__sticky');
+    const screen = story.querySelector('.guesty-inbox-story__screen');
+    let queued = false;
+    let lastTime = 0;
+    let current = null;
+    let legendOpacity = 0;
+    const clamp = value => Math.max(0,Math.min(1,value));
+    const ease = value => {const t=clamp(value);return t*t*(3-2*t);};
+    let width, stickyTop, runway, finalHold;
+    function measure() {
+      if (innerWidth < 720) {
+        story.style.removeProperty('height');sticky.style.removeProperty('top');
+        screen.style.removeProperty('transform');return;
+      }
+      const height = window.innerHeight;
+      width = screen.getBoundingClientRect().width;
+      const mobile = window.innerWidth < 720;
+      const viewportHeight = Math.min(480,height*.59);
+      story.style.setProperty('--inbox-mobile-height', `${viewportHeight}px`);
+      const frameHeight = mobile ? viewportHeight+150 : width * 1156 / 1800;
+      stickyTop = mobile ? Math.max(16,(height-frameHeight-47)/2) : height-frameHeight-47;
+      runway = Math.max(1500,height*2.1);
+      finalHold = Math.max(650,height*.9);
+      sticky.style.top = `${stickyTop}px`;
+      story.style.height = `${frameHeight+47+(reduced.matches?0:runway+finalHold)}px`;
+    }
+    function render(now) {
+      queued = false;
+      if (innerWidth < 720) {current=null;lastTime=0;return;}
+      const target = reduced.matches ? 1 : clamp((stickyTop-story.getBoundingClientRect().top)/runway);
+      const dt = lastTime ? Math.min(64,now-lastTime) : 16;
+      lastTime = now;
+      if (current === null || reduced.matches) current = target;
+      else current += (target-current)*(1-Math.exp(-dt/180));
+      if (Math.abs(target-current)<.0001) current=target;
+      // The overview remains visible after pinning, then fades slowly before movement.
+      const overview = ease((current-.08)/.24);
+      const movement = ease((current-.34)/.32);
+      const legendTarget = movement >= .999 ? ease((current-.71)/.17) : 0;
+      legendOpacity = reduced.matches ? legendTarget : legendOpacity+(legendTarget-legendOpacity)*(1-Math.exp(-dt/240));
+      if (Math.abs(legendTarget-legendOpacity)<.0001) legendOpacity=legendTarget;
+      const gutter = (window.innerWidth-width)/2;
+      const desktop = window.innerWidth > 1024;
+      // Sidebar spans 71.55%–98.95% of the image: center that region on desktop.
+      const sidebarCenter = (.7155+.9895)/2;
+      const shift = desktop ? width*(sidebarCenter-.5) : gutter+width*.195;
+      const screenLeft = gutter-shift;
+      const legendLeft = screenLeft+width*.9895+(desktop?32:20);
+      story.style.setProperty('--inbox-legend-left', `${legendLeft}px`);
+      if (window.innerWidth < 720) {
+        const imageHeight=width*1156/1800;
+        const viewportHeight=Math.min(480,innerHeight*.59);
+        const zoom=1+(Math.min(2.8,viewportHeight/(imageHeight*.87))-1)*movement;
+        const x=(width/2-sidebarCenter*width*zoom)*movement;
+        const initialY=(viewportHeight-imageHeight)/2;
+        const finalY=viewportHeight/2-imageHeight*.568*zoom;
+        screen.style.transform=`translate3d(${x}px,${initialY+(finalY-initialY)*movement}px,0) scale(${zoom})`;
+      } else screen.style.transform = `translate3d(${-shift*movement}px,0,0)`;
+      story.style.setProperty('--inbox-top-opacity', String(1-overview));
+      story.style.setProperty('--inbox-detail-opacity', String(movement));
+      story.style.setProperty('--inbox-legend-opacity', String(legendOpacity));
+      if (current!==target || legendOpacity!==legendTarget) schedule();
+      else lastTime=0;
+    }
+    function schedule() {if (!queued) {queued=true;requestAnimationFrame(render);}}
+    function resize() {measure();schedule();}
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',resize);
+    reduced.addEventListener('change',resize);
+    measure();schedule();
+  })();
+  </script>
+
+  <script>
+  (() => {
+    const story=document.querySelector('.guesty-calendar-story');
+    if(!story)return;
+    const sticky=story.querySelector('.guesty-calendar-story__sticky');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const clamp=x=>Math.max(0,Math.min(1,x));
+    const ease=x=>{const t=clamp(x);return t*t*(3-2*t);};
+    let queued=false,current=null,lastTime=0,stickyTop=0,runway=1;
+    function measure(){
+      if(innerWidth<720){story.style.removeProperty('height');sticky.style.removeProperty('top');story.querySelector('.guesty-calendar-story__layers').style.removeProperty('transform');return;}
+      const height=innerHeight,width=story.getBoundingClientRect().width;
+      const mobile=innerWidth<720;
+      const viewportHeight=Math.min(460,height*.60);
+      story.style.setProperty('--calendar-mobile-height',viewportHeight+'px');
+      const imageHeight=mobile?viewportHeight:width*1139/1800;
+      stickyTop=mobile?Math.max(16,(height-imageHeight-47)/2):height-imageHeight-47;
+      runway=Math.max(1200,height*1.7);
+      sticky.style.top=stickyTop+'px';
+      story.style.height=(imageHeight+47+(reduced.matches?0:runway+Math.max(500,height*.65)))+'px';
+    }
+    function render(now){
+      queued=false;
+      if(innerWidth<720){current=null;lastTime=0;return;}
+      const target=reduced.matches?1:clamp((stickyTop-story.getBoundingClientRect().top)/runway);
+      const dt=lastTime?Math.min(64,now-lastTime):16;lastTime=now;
+      if(current===null||reduced.matches)current=target;
+      else current+=(target-current)*(1-Math.exp(-dt/170));
+      if(Math.abs(target-current)<.0001)current=target;
+      const travel=ease((current-.20)/.28);
+      const appear=ease((current-.14)/.10);
+      const disappear=ease((current-.79)/.13);
+      const press=Math.sin(clamp((current-.50)/.12)*Math.PI);
+      const opened=ease((current-.62)/.13);
+      const ring=clamp((current-.54)/.16);
+      const layers=story.querySelector('.guesty-calendar-story__layers');
+      if(innerWidth<720){
+        const width=story.getBoundingClientRect().width,imageHeight=width*1139/1800;
+        const viewportHeight=Math.min(460,innerHeight*.60);
+        const focus=ease((current-.78)/.18),zoom=1+.8*focus;
+        const initialY=(viewportHeight-imageHeight)/2;
+        const finalY=viewportHeight/2-imageHeight*.54*zoom;
+        layers.style.transform=`translate3d(${(width/2-width*.69*zoom)*focus}px,${initialY+(finalY-initialY)*focus}px,0) scale(${zoom})`;
+        story.style.setProperty('--calendar-mobile-zoom',String(focus));
+      }else layers.style.removeProperty('transform');
+      story.style.setProperty('--calendar-cursor-x',(65-23*travel)+'%');
+      story.style.setProperty('--calendar-cursor-y',(58-15.35*travel)+'%');
+      story.style.setProperty('--calendar-cursor-opacity',String(reduced.matches?0:appear*(1-disappear)));
+      story.style.setProperty('--calendar-press',String(1-.18*press));
+      story.style.setProperty('--calendar-open',String(opened));
+      story.style.setProperty('--calendar-sketch-opacity',String(ease((current-.79)/.15)));
+      story.style.setProperty('--calendar-ring-opacity',String(reduced.matches?0:Math.sin(ring*Math.PI)*.8));
+      story.style.setProperty('--calendar-ring-scale',String(.3+ring*1.1));
+      if(current!==target)schedule();else lastTime=0;
+    }
+    function schedule(){if(!queued){queued=true;requestAnimationFrame(render);}}
+    function resize(){measure();schedule();}
+    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',resize);reduced.addEventListener('change',resize);
+    measure();schedule();
+  })();
+  </script>
 </body>
 </html>
