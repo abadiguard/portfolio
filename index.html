@@ -21,7 +21,7 @@
 <script>try{if(window.IntersectionObserver&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" js"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Noto+Sans+Hebrew:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261202-independent-today-1">
+<link rel="stylesheet" href="styles.css?v=20261203-natural-paragraphs">
 <style id="ownership-garden-styles">
 .ownership-sequence {
   width: 100%;
@@ -1070,6 +1070,27 @@ function show(i){
     show(next);
     if(focusedLogo)boxes[next].focus({preventScroll:true});
   });
+  // Swipe the company content on mobile; the logo row retains native scrolling.
+  var companyTouch=null;
+  proof.addEventListener('touchstart',function(event){
+    if(!matchMedia('(max-width:719.98px)').matches||event.touches.length!==1||event.target.closest('#logos,a,button,input,textarea,select')){companyTouch=null;return;}
+    var touch=event.touches[0];companyTouch={x:touch.clientX,y:touch.clientY,dx:0,dy:0,horizontal:false};
+  },{passive:true});
+  proof.addEventListener('touchmove',function(event){
+    if(!companyTouch||event.touches.length!==1)return;
+    var touch=event.touches[0];companyTouch.dx=touch.clientX-companyTouch.x;companyTouch.dy=touch.clientY-companyTouch.y;
+    if(!companyTouch.horizontal&&Math.abs(companyTouch.dy)>12&&Math.abs(companyTouch.dy)>Math.abs(companyTouch.dx)){companyTouch=null;return;}
+    if(Math.abs(companyTouch.dx)>12&&Math.abs(companyTouch.dx)>Math.abs(companyTouch.dy)*1.4)companyTouch.horizontal=true;
+    if(companyTouch.horizontal&&event.cancelable)event.preventDefault();
+  },{passive:false});
+  proof.addEventListener('touchend',function(){
+    var gesture=companyTouch;companyTouch=null;
+    if(!gesture||!gesture.horizontal||Math.abs(gesture.dx)<45)return;
+    var active=boxes.findIndex(function(button){return button.getAttribute('aria-pressed')==='true';});
+    var next=(Math.max(0,active)+(gesture.dx<0?1:-1)+boxes.length)%boxes.length;
+    show(next);
+  },{passive:true});
+  proof.addEventListener('touchcancel',function(){companyTouch=null;},{passive:true});
   show(0);
 })();
 
