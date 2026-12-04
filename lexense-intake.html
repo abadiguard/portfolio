@@ -146,12 +146,24 @@
       .lexense-micro-group__sticky > .case-study__inner {margin-inline:auto;margin-bottom:80px;background:var(--bg);position:relative;z-index:2}
     }
 
+
     @media(max-width:719.98px) {
-      .lexense-micro-group__window {overflow:visible;position:relative;height:auto!important}
+      .lexense-flow__sticky {padding-block:0}
+      .lexense-guided-flow + .case-study__feature-section {margin-top:0}
+    }
+    @media(max-width:719.98px) {
+      .lexense-guided-flow .lexense-flow__sticky > .case-study__content-section {padding:0 24px 80px}
+    }
+
+    @media(max-width:719.98px) {
+      .lexense-flow {display:none}
+      .lexense-guided-flow .case-study__content-section {padding-bottom:90px}
       .lexense-micro-group {height:auto!important}
       .lexense-micro-group__sticky {position:relative;top:0;height:auto!important}
+      .lexense-micro-group__window {height:auto!important;overflow:visible}
       .lexense-micro-group__track {transform:none!important;will-change:auto}
-      .lexense-micro-group__sticky > .case-study__inner {margin-bottom:80px}
+      .lexense-micro-group .lexense-micro-story__screen,
+      .lexense-micro-group .lexense-micro-story__layer {opacity:1!important;transition:none!important}
     }
   </style>
 </head>
@@ -428,6 +440,8 @@
     if(!section)return;
     const viewport=section.querySelector('.lexense-flow__viewport');
     const image=viewport.querySelector('img');
+    const flowSticky=section.querySelector('.lexense-flow__sticky');
+    const flowCopy=section.closest('.lexense-guided-flow').querySelector('.case-study__content-section');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const clamp=x=>Math.max(0,Math.min(1,x));
     let travel=0,runway=1,top=0,queued=false,current=null,lastTime=0;
@@ -437,18 +451,23 @@
       const snap=value=>Math.round(value*pixels)/pixels;
       const height=snap(Math.min(720,(innerHeight-80)/1.5));
       const mobile=innerWidth<720;
+      const pinCopy=false;
+      if(pinCopy&&flowCopy.parentElement!==flowSticky)flowSticky.prepend(flowCopy);
+      if(!pinCopy&&flowCopy.parentElement===flowSticky)section.before(flowCopy);
+      const copyHeight=pinCopy?flowCopy.offsetHeight:0;
+      if(mobile){travel=0;section.style.height='0px';image.style.transform='none';return;}
       const finalImageHeight=snap(height*(mobile?3:1.5));
       const visibleHeight=mobile?snap(finalImageHeight/3):finalImageHeight;
       const imageWidth=snap(finalImageHeight*12703/3993);
       image.style.width=imageWidth+'px';
       image.style.height=finalImageHeight+'px';
-      top=snap(Math.max(mobile?80:16,(innerHeight-visibleHeight-48)/2));
+      top=snap(mobile?80:Math.max(16,(innerHeight-visibleHeight-48)/2));
       section.style.setProperty('--flow-top',top+'px');
       section.style.setProperty('--flow-height',visibleHeight+'px');
       section.closest('.lexense-guided-flow').style.setProperty('--mobile-flow-cover',(!reduced.matches&&innerWidth<720?Math.min(120,visibleHeight*.25):0)+'px');
       travel=Math.max(0,imageWidth+200-viewport.clientWidth);
       runway=Math.max(1200,travel*1.35);
-      section.style.height=(visibleHeight+48+(reduced.matches||!travel?0:runway+120+(mobile?180:Math.max(500,innerHeight*.7))))+'px';
+      section.style.height=(copyHeight+visibleHeight+(mobile?0:48)+(reduced.matches||!travel?0:runway+120+(mobile?180:Math.max(500,innerHeight*.7))))+'px';
       section.querySelector('.lexense-flow__sticky').style.position=reduced.matches||!travel?'relative':'sticky';
     }
     function render(now){
@@ -523,7 +542,7 @@
       const frameHeight=width*1200/2058;
       const captionHeight=section.querySelector('.lexense-stack-copy').offsetHeight;
       // Keep the entire screen below the fixed header; copy may scroll above it.
-      const screenTop=headerBottom+16+(availableHeight-frameHeight)/2;
+      const screenTop=innerWidth<720?innerHeight-frameHeight-90:headerBottom+16+(availableHeight-frameHeight)/2;
       top=screenTop-42-captionHeight;
       runway=Math.max(1600,innerHeight*2.4);
       section.style.setProperty('--stack-top',top+'px');
@@ -598,10 +617,10 @@
       if(!mobile&&copy.parentElement===pinned)story.before(copy);
       const copyHeight=mobile?copy.offsetHeight+80:0;
       frameHeight=canvas.getBoundingClientRect().width*1765/2000;
-      top=mobile?80:Math.max(16,(innerHeight-frameHeight)/2);
+      top=mobile?innerHeight-copyHeight-frameHeight-40:Math.max(16,(innerHeight-frameHeight)/2);
       runway=Math.max(1000,innerHeight*1.6);
       story.style.setProperty('--connection-top',top+'px');
-      story.style.height=reduced.matches?'auto':(copyHeight+frameHeight+runway)+'px';
+      story.style.height=reduced.matches?'auto':(copyHeight+frameHeight+runway+(mobile?40:0))+'px';
       story.querySelector('.lexense-connection-story__sticky').style.position=reduced.matches?'relative':'sticky';
     }
     function render(now){
@@ -662,16 +681,15 @@
     let runway=1,shift=0,top=80,queued=false,lastTime=0;
     function measure(){
       const mobile=innerWidth<720&&!reduced.matches;
-      if(mobile&&copy.parentElement!==sticky)sticky.prepend(copy);
-      if(!mobile&&copy.parentElement===sticky)group.before(copy);
-      const copyHeight=mobile?copy.offsetHeight+80:0;
+      if(copy.parentElement===sticky)group.before(copy);
+      const copyHeight=0;
       const safeTop=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;
       const headerBottom=64+safeTop;
       const availableHeight=Math.max(1,innerHeight-headerBottom-32);
       const frameWidth=Math.min(1100,group.clientWidth,availableHeight*1000/584);
       scenes.forEach(scene=>scene.canvas.style.width=reduced.matches?'':frameWidth+'px');
       const frameHeight=frameWidth*584/1000;
-      top=mobile?headerBottom+16:headerBottom+16+(availableHeight-frameHeight)/2;
+      top=headerBottom+16+(availableHeight-frameHeight)/2;
       group.style.setProperty('--micro-group-top',top+'px');
       shift=frameHeight+40;
       runway=Math.max(1600*scenes.length,innerHeight*2.25*scenes.length);
@@ -683,6 +701,14 @@
     }
     function render(now=performance.now()){
       queued=false;
+      if(innerWidth<720){
+        track.style.transform='none';
+        scenes.forEach(scene=>{
+          scene.screen.classList.add('in');
+          scene.layers.forEach((layer,i)=>{layer.style.opacity='1';scene.opacity[i]=1;});
+        });
+        lastTime=0;return;
+      }
       const dt=lastTime?Math.min(64,now-lastTime):16;
       lastTime=now;
       let fading=false;
@@ -693,7 +719,7 @@
       for(let i=0;i<scenes.length-1;i++)position+=ease((units-(i*(1+transition)+1))/transition);
       track.style.transform=reduced.matches?'none':`translate3d(0,${-shift*position}px,0)`;
       scenes.forEach((scene,index)=>{
-        const local=innerWidth<720?clamp((innerHeight*.85-scene.canvas.getBoundingClientRect().top)/(innerHeight*.65)):clamp(units-index*(1+transition));
+        const local=clamp(units-index*(1+transition));
         scene.layers.forEach((layer,i)=>{
           const t=clamp((local-scene.starts[i])/.14);
           const target=reduced.matches?1:t*t*t*(t*(t*6-15)+10);
