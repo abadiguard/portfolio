@@ -410,7 +410,7 @@
   reveal(".case-study__body",0,.2);
   reveal(".case-study__feature-copy :is(h1,h2)",0,.08);
   reveal(".case-study__feature-copy p",0,.2);
-  reveal(".case-study__feature-media",0,.3);
+  reveal(".case-study__feature-media, .lexense-flow__viewport",0,.3);
   reveal(".case-study__calendar-copy :is(h1,h2)",0,.08);
   reveal(".case-study__calendar-copy p",0,.2);
   reveal(".case-study__calendar-media",0,.3);

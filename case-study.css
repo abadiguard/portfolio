@@ -193,3 +193,17 @@
   margin-inline:auto;
   text-wrap:pretty;
 }
+
+/* Shared case-study copy/media rhythm and navigation-aligned title bounds. */
+.case-study {--case-study-copy-image-gap:80px;--case-study-title-edge:calc(clamp(16px,2.5vw,40px) + 16px + env(safe-area-inset-left,0px))}
+.case-study main :is(.page-title,.section-title) {
+  max-width:min(14em,100%,calc(100vw - 2*var(--case-study-title-edge)));
+  margin-inline:auto;box-sizing:border-box;text-wrap:balance;
+  overflow-wrap:normal;word-break:normal;
+}
+.case-study .case-study__hero h1 {max-width:min(12em,100%,calc(100vw - 2*var(--case-study-title-edge)))}
+.case-study :is(.case-study__feature-media,.case-study__calendar-media,.case-study__landau-media,.case-study__jpegmini-feedback,.case-study__spotted-image-frame) {margin-top:var(--case-study-copy-image-gap)}
+.case-study .case-study__content-section:has(+ .case-study__image-section) {padding-bottom:var(--case-study-copy-image-gap)}
+@media(max-width:640px) {
+  .case-study main :is(.page-title,.section-title) {font-size:clamp(24px,7.6vw,40px)!important}
+}
