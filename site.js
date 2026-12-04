@@ -541,25 +541,17 @@
   shell.innerHTML='<div class="case-mobile-note"><img alt="" width="120" height="112"><p>Hey! Just popping in to say this reads<br>much better on desktop</p><button type="button">Got it</button></div>';
   shell.querySelector('img').src=new URL('match-flow/assets/character-2.svg',document.baseURI).href;
   document.body.append(shell);
-  var closed=false,lastY=scrollY,upward=0;
+  var closed=false;
   function close(remember){
     if(closed)return;closed=true;
     if(remember&&!preview)try{localStorage.setItem(key,'1');}catch(error){}
     shell.classList.remove('is-open');
-    removeEventListener('scroll',onScroll);
     setTimeout(function(){shell.remove();},700);
-  }
-  function onScroll(){
-    var delta=lastY-scrollY;lastY=scrollY;
-    upward=delta>0?upward+delta:0;
-    if(upward>40)close(false);
   }
   shell.querySelector('button').addEventListener('click',function(){close(true);});
   mobile.addEventListener('change',function(event){if(!event.matches)close(false);});
   setTimeout(function(){
     if(closed)return;
     shell.classList.add('is-open');
-    lastY=scrollY;upward=0;
-    addEventListener('scroll',onScroll,{passive:true});
   },2500);
 })();
