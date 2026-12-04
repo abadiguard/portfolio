@@ -556,6 +556,10 @@
   }
   shell.querySelector('button').addEventListener('click',function(){close(true);});
   mobile.addEventListener('change',function(event){if(!event.matches)close(false);});
-  requestAnimationFrame(function(){requestAnimationFrame(function(){shell.classList.add('is-open');});});
-  addEventListener('scroll',onScroll,{passive:true});
+  setTimeout(function(){
+    if(closed)return;
+    shell.classList.add('is-open');
+    lastY=scrollY;upward=0;
+    addEventListener('scroll',onScroll,{passive:true});
+  },2500);
 })();
