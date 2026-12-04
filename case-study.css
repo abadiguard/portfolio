@@ -207,3 +207,16 @@
 @media(max-width:640px) {
   .case-study main :is(.page-title,.section-title) {font-size:clamp(24px,7.6vw,40px)!important}
 }
+
+/* First-visit mobile case-study note. */
+.case-mobile-note-shell {display:none}
+@media(max-width:719.98px) {
+ .case-mobile-note-shell {display:block;position:fixed;inset:0 0 auto;z-index:1200;overflow:hidden;pointer-events:none;padding-bottom:24px}
+ .case-mobile-note {pointer-events:auto;box-sizing:border-box;background:#fff;color:#24272d;border-radius:0 0 20px 20px;padding:28px 24px 26px;text-align:center;box-shadow:0 -3px 12px rgba(36,39,45,.08),0 8px 18px rgba(36,39,45,.12);transform:translateY(calc(-100% - 24px));transition:transform .65s cubic-bezier(.22,.61,.36,1)}
+ .case-mobile-note-shell.is-open .case-mobile-note {transform:translateY(0)}
+ .case-mobile-note img {display:block;width:120px;height:112px;object-fit:contain;margin:0 auto 24px}
+ .case-mobile-note p {font:400 14px/1.6 var(--f);max-width:310px;margin:0 auto 16px}
+ .case-mobile-note button {appearance:none;border:0;background:transparent;color:inherit;font:500 14px/1.6 var(--f);padding:8px 24px;cursor:pointer}
+ .case-mobile-note button:focus-visible {outline:2px solid #24272d;outline-offset:2px;border-radius:6px}
+}
+@media(prefers-reduced-motion:reduce) {.case-mobile-note {transition:none}}
