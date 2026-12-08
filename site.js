@@ -24,7 +24,9 @@
     try{var target=new URL(link.href,window.location.href);if(target.origin===window.location.origin&&target.pathname!==window.location.pathname)saveFinalState()}catch(e){}
   },true);
   function showFinalState(){
-    lines[2].textContent="LET’S DESIGN FOR REAL";
+    lines[0].textContent="LET’S DESIGN";
+    lines[1].textContent="FOR REAL";
+    lines[2].textContent="";
     hero.classList.add("copy-reveal","copy-visible","arrow-reveal","intro-ready");
     completed=true;
     pendingScroll=0;
@@ -87,35 +89,74 @@
     if(started)return;
     started=true;saveFinalState();
     if(reduceMotion){showFinalState();releaseScroll();return;}
-    var line=lines[2];
-    function typePreparedPhrase(){
-      line.textContent="";
+    var caret=document.createElement("span");caret.className="hero-caret";
+    caret.setAttribute("aria-hidden","true");title.classList.add("is-typing");
+    // Capture the existing text origins before changing alignment or content.
+    var bounds=title.getBoundingClientRect();
+    var origins=[lines[0],lines[1]].map(function(line){
+      var range=document.createRange();range.selectNodeContents(line);
+      return {left:range.getBoundingClientRect().left,lineLeft:line.getBoundingClientRect().left};
+    });
+    title.style.width=bounds.width+"px";
+    [lines[0],lines[1]].forEach(function(line,index){
+      line.style.boxSizing="border-box";line.style.width="100%";
+      line.style.textAlign="left";
+      line.style.paddingLeft=Math.max(0,origins[index].left-origins[index].lineLeft)+"px";
+    });
+    caret.style.cssText="position:absolute;margin:0;pointer-events:none;visibility:visible";
+    title.style.position="relative";title.appendChild(caret);
+    function placeCaret(element){
+      var rect;
+      var text=element.firstChild;
+      if(text&&text.nodeType===3&&text.textContent.length){
+        var range=document.createRange();range.selectNodeContents(element);
+        var rects=range.getClientRects();rect=rects[rects.length-1];
+      }
+      var base=title.getBoundingClientRect();
+      var font=parseFloat(getComputedStyle(element).fontSize);
+      if(rect){caret.style.left=(rect.right-base.left)+"px";caret.style.top=(rect.top-base.top+font*.13)+"px";}
+      else{
+        var lineRect=element.getBoundingClientRect();
+        caret.style.left=(lineRect.left-base.left+parseFloat(getComputedStyle(element).paddingLeft||0))+"px";
+        caret.style.top=(lineRect.top-base.top+font*.13)+"px";
+      }
+    }
+    function erase(line,done){
+      var text=line.firstChild,value=text.textContent;placeCaret(line);
+      var timer=setInterval(function(){
+        value=value.slice(0,-1);text.textContent=value;placeCaret(line);
+        if(!value.length){clearInterval(timer);done();}
+      },55);
+    }
+    function typeReplacement(){
       var letters=[];
-      // Lay out the complete words before revealing any letters.
-      "LET’S DESIGN FOR REAL".split(" ").forEach(function(word,index){
-        if(index)line.appendChild(document.createTextNode(" "));
-        var box=document.createElement("span");box.className="hero-typed-word";
-        Array.from(word).forEach(function(character){
-          var letter=document.createElement("span");letter.className="hero-typed-letter";
-          letter.textContent=character;letter.style.visibility="hidden";
-          box.appendChild(letter);letters.push(letter);
+      ["LET’S DESIGN","FOR REAL"].forEach(function(value,index){
+        var line=lines[index];line.textContent="";
+        line.style.textAlign="center";line.style.paddingLeft="0";
+        value.split(" ").forEach(function(word,wordIndex){
+          if(wordIndex)line.appendChild(document.createTextNode(" "));
+          var box=document.createElement("span");box.className="hero-typed-word";
+          Array.from(word).forEach(function(character){
+            var letter=document.createElement("span");letter.className="hero-typed-letter";
+            letter.textContent=character;letter.style.visibility="hidden";
+            box.appendChild(letter);letters.push(letter);
+          });line.appendChild(box);
         });
-        line.appendChild(box);
       });
-      var caret=document.createElement("span");caret.className="hero-caret hero-layout-caret";
-      caret.setAttribute("aria-hidden","true");letters[0].parentNode.insertBefore(caret,letters[0]);
-      title.classList.add("is-typing");
+      // Keep the deletion endpoint during the pause; the caret is outside text flow.
+      title.appendChild(caret);
+      var i=0;
       setTimeout(function(){
-        var i=0;
         var timer=setInterval(function(){
-          var letter=letters[i++];letter.style.visibility="visible";letter.appendChild(caret);
-          if(i>=letters.length){
-            clearInterval(timer);caret.remove();title.classList.remove("is-typing");setTimeout(finish,550);
-          }
+          var letter=letters[i++];letter.style.visibility="visible";placeCaret(letter);
+          if(i>=letters.length){clearInterval(timer);caret.remove();title.classList.remove("is-typing");setTimeout(finish,550);}
         },76);
       },420);
     }
-    if(document.fonts)document.fonts.ready.then(typePreparedPhrase);else typePreparedPhrase();
+    placeCaret(lines[1]);
+    setTimeout(function(){erase(lines[1],function(){erase(lines[0],function(){
+      if(document.fonts)document.fonts.ready.then(typeReplacement);else typeReplacement();
+    });});},420);
   }
   function releaseScroll(){
     if(completed)return;completed=true;
