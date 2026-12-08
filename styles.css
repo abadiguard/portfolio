@@ -1021,3 +1021,18 @@ body.notes-filter-open {overflow:hidden}
 
 /* Natural paragraph-wide line breaking; no manually bound final word pairs. */
 p,.proof .desc {text-wrap:pretty;}
+
+/* Draw the intro's hand-marked correction before revealing the typing caret. */
+.hero-changing-word {position:relative;display:inline-block}
+.hero-word-mark {position:absolute;left:-3%;top:8%;width:106%;height:86%;overflow:visible;pointer-events:none}
+.hero-word-mark path {stroke:currentColor;stroke-width:4.5;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:hero-mark-draw .65s cubic-bezier(.22,.61,.36,1) forwards}
+.hero-changing-word:last-child .hero-word-mark {color:inherit}
+@keyframes hero-mark-draw {to{stroke-dashoffset:0}}
+
+.hero-title-continuation {display:block;min-height:1.12em;margin-top:.18em}
+
+/* Reserve full word widths so typing never changes a word's line. */
+.hero-typed-word {display:inline-block;white-space:nowrap;position:relative}
+.hero-typed-letter {position:relative}
+.hero-layout-caret {position:absolute;left:100%;top:.13em;margin-left:.02em;visibility:visible}
+.hero-typed-word > .hero-layout-caret {left:0}

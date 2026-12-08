@@ -24,7 +24,7 @@
     try{var target=new URL(link.href,window.location.href);if(target.origin===window.location.origin&&target.pathname!==window.location.pathname)saveFinalState()}catch(e){}
   },true);
   function showFinalState(){
-    lines[0].textContent="DESIGN IS";lines[1].textContent="ABOUT SOLVING";lines[2].textContent="PROBLEMS";
+    lines[2].textContent="LET’S DESIGN FOR REAL";
     hero.classList.add("copy-reveal","copy-visible","arrow-reveal","intro-ready");
     completed=true;
     pendingScroll=0;
@@ -85,26 +85,37 @@
   }
   function begin(){
     if(started)return;
-    started=true;
-    saveFinalState();
-    if(reduceMotion){showFinalState();releaseScroll();return}
-    var caret=document.createElement("span");caret.className="hero-caret";caret.setAttribute("aria-hidden","true");title.classList.add("is-typing");
-    var first=lines[0],second=lines[1],third=lines[2];
-    function moveCaret(line){line.appendChild(caret)}
-    function eraseLine(line,stopAt,done){
-      moveCaret(line);var value=line.firstChild?line.firstChild.textContent:"";
-      var timer=setInterval(function(){value=value.slice(0,-1);line.firstChild.textContent=value;if(value.length<=stopAt){clearInterval(timer);done()}},76);
+    started=true;saveFinalState();
+    if(reduceMotion){showFinalState();releaseScroll();return;}
+    var line=lines[2];
+    function typePreparedPhrase(){
+      line.textContent="";
+      var letters=[];
+      // Lay out the complete words before revealing any letters.
+      "LET’S DESIGN FOR REAL".split(" ").forEach(function(word,index){
+        if(index)line.appendChild(document.createTextNode(" "));
+        var box=document.createElement("span");box.className="hero-typed-word";
+        Array.from(word).forEach(function(character){
+          var letter=document.createElement("span");letter.className="hero-typed-letter";
+          letter.textContent=character;letter.style.visibility="hidden";
+          box.appendChild(letter);letters.push(letter);
+        });
+        line.appendChild(box);
+      });
+      var caret=document.createElement("span");caret.className="hero-caret hero-layout-caret";
+      caret.setAttribute("aria-hidden","true");letters[0].parentNode.insertBefore(caret,letters[0]);
+      title.classList.add("is-typing");
+      setTimeout(function(){
+        var i=0;
+        var timer=setInterval(function(){
+          var letter=letters[i++];letter.style.visibility="visible";letter.appendChild(caret);
+          if(i>=letters.length){
+            clearInterval(timer);caret.remove();title.classList.remove("is-typing");setTimeout(finish,550);
+          }
+        },76);
+      },420);
     }
-    function typeLine(line,value,done){
-      moveCaret(line);line.firstChild.textContent="";var i=0;
-      var timer=setInterval(function(){i++;line.firstChild.textContent=value.slice(0,i);if(i>=value.length){clearInterval(timer);done()}},76);
-    }
-    moveCaret(third);
-    setTimeout(function(){
-      eraseLine(third,0,function(){eraseLine(second,0,function(){eraseLine(first,"DESIGN IS".length,function(){
-        setTimeout(function(){typeLine(second,"ABOUT SOLVING",function(){typeLine(third,"PROBLEMS",function(){title.classList.remove("is-typing");caret.remove();setTimeout(finish,550)})})},420);
-      })})});
-    },1500);
+    if(document.fonts)document.fonts.ready.then(typePreparedPhrase);else typePreparedPhrase();
   }
   function releaseScroll(){
     if(completed)return;completed=true;
