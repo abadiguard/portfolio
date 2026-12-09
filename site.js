@@ -550,7 +550,6 @@
   proof.classList.add('mobile-proof-fade');
   var observer,readiness;
   function reveal(){
-    if(!hero.classList.contains('intro-ready'))return;
     var rect=proof.getBoundingClientRect();
     var viewport=window.visualViewport;
     var bottom=viewport?viewport.height+viewport.offsetTop:window.innerHeight;
@@ -558,11 +557,17 @@
     proof.classList.add('mobile-proof-visible');
     observer.disconnect();
     readiness.disconnect();
+    removeEventListener('scroll',reveal);
+    removeEventListener('resize',reveal);
+    if(window.visualViewport){visualViewport.removeEventListener('scroll',reveal);visualViewport.removeEventListener('resize',reveal);}
   }
-  observer=new IntersectionObserver(reveal,{threshold:0});
+  observer=new IntersectionObserver(reveal,{threshold:[0,.01]});
   readiness=new MutationObserver(reveal);
   observer.observe(proof);
   readiness.observe(hero,{attributes:true,attributeFilter:['class']});
+  addEventListener('scroll',reveal,{passive:true});
+  addEventListener('resize',reveal);
+  if(window.visualViewport){visualViewport.addEventListener('scroll',reveal,{passive:true});visualViewport.addEventListener('resize',reveal);}
   reveal();
 })();
 
