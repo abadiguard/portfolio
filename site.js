@@ -14,6 +14,7 @@
   if(!title||lines.length!==3||!paragraph||!arrow)return;
   var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var started=false;
+  var autoStartTimer=null;
   var completed=false;
   var touchStartY=null;
   var pendingScroll=0;
@@ -87,6 +88,7 @@
   }
   function begin(){
     if(started)return;
+    if(autoStartTimer!==null){clearTimeout(autoStartTimer);autoStartTimer=null;}
     started=true;saveFinalState();
     if(reduceMotion){showFinalState();releaseScroll();return;}
     var caret=document.createElement("span");caret.className="hero-caret";
@@ -183,6 +185,9 @@
   window.addEventListener("touchstart",onTouchStart,{passive:true});
   window.addEventListener("touchmove",onTouchMove,{passive:false});
   window.addEventListener("keydown",onKey);
+  autoStartTimer=setTimeout(function(){
+    if(!started&&!completed)begin();
+  },2000);
 })();
 
 (function(){
