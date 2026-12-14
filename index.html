@@ -2201,7 +2201,7 @@ function show(i){
     positionCompletionArrow();
     const shift = frame.getBoundingClientRect().top - previousTop;
     // Keep the frame visually in place while releasing the sticky layout.
-    scrollInstantly(window.scrollY + shift);
+    if (window.innerWidth > 600) scrollInstantly(window.scrollY + shift);
     spacer.remove();
     const residual = previousTop - frame.getBoundingClientRect().top;
     completionFrameMotion?.cancel();
