@@ -1280,11 +1280,15 @@ function show(i){
       : document.documentElement.clientHeight;
     const viewportInset = 2 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
     const safeTop = parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0;
-    const frameTop = window.innerHeight <= 800
-      ? Math.max(24 + safeTop, 0)
-      : window.innerWidth <= 600
-        ? Math.max(120 + safeTop, 0)
-        : Math.max(64 + safeTop, Math.ceil(viewportHeight - frameHeight - viewportInset));
+    // Keep the intro (badge + heading) in view on regular/large screens.
+    // Bottom-aligning the whole frame made the intro disappear whenever the
+    // viewport was shorter than the full animated unit. Small screens keep
+    // their dedicated compact placement below.
+    const frameTop = window.innerWidth <= 600
+      ? (window.innerHeight <= 800
+        ? Math.max(96 + safeTop, 0)
+        : Math.max(120 + safeTop, 0))
+      : Math.max(128 + safeTop, 0);
     const distance = sequence.offsetHeight - frameHeight;
     const entryStart = window.scrollY + sequence.getBoundingClientRect().top - frameTop;
     // A dedicated native-scroll runway: line first, flower second, before stage 1.
