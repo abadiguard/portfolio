@@ -1269,7 +1269,9 @@ function show(i){
       : document.documentElement.clientHeight;
     const viewportInset = 2 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
     const safeTop = parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0;
-    const frameTop = Math.max(64 + safeTop, Math.ceil(viewportHeight - frameHeight - viewportInset));
+    const frameTop = window.innerWidth <= 600
+      ? Math.max(96 + safeTop, 0)
+      : Math.max(64 + safeTop, Math.ceil(viewportHeight - frameHeight - viewportInset));
     const distance = sequence.offsetHeight - frameHeight;
     const entryStart = window.scrollY + sequence.getBoundingClientRect().top - frameTop;
     // A dedicated native-scroll runway: line first, flower second, before stage 1.
