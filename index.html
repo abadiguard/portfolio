@@ -1280,10 +1280,11 @@ function show(i){
       : document.documentElement.clientHeight;
     const viewportInset = 2 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
     const safeTop = parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0;
-    // Keep the complete animated unit aligned to the viewport bottom. When
-    // the unit is taller than the viewport, allowing a negative top lets the
-    // lower edge remain stable instead of pinning the whole scene too high.
-    const frameTop = Math.ceil(viewportHeight - frameHeight - viewportInset);
+    const frameTop = window.innerHeight <= 800
+      ? Math.max(24 + safeTop, 0)
+      : window.innerWidth <= 600
+        ? Math.max(120 + safeTop, 0)
+        : Math.max(64 + safeTop, Math.ceil(viewportHeight - frameHeight - viewportInset));
     const distance = sequence.offsetHeight - frameHeight;
     const entryStart = window.scrollY + sequence.getBoundingClientRect().top - frameTop;
     // A dedicated native-scroll runway: line first, flower second, before stage 1.
