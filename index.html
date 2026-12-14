@@ -1286,8 +1286,8 @@ function show(i){
     // their dedicated compact placement below.
     const frameTop = window.innerWidth <= 600
       ? (window.innerHeight <= 800
-        ? Math.max(96 + safeTop, 0)
-        : Math.max(120 + safeTop, 0))
+        ? Math.max(128 + safeTop, 0)
+        : Math.max(140 + safeTop, 0))
       : Math.max(128 + safeTop, 0);
     const distance = sequence.offsetHeight - frameHeight;
     const entryStart = window.scrollY + sequence.getBoundingClientRect().top - frameTop;
