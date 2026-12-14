@@ -83,7 +83,7 @@
 .ownership-skip { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .ownership-sequence.is-complete .ownership-guide { display: none; }
 @media (max-width: 768px) { .ownership-guide { font-size: 10pt; } }
-.ownership-next svg { display: block; width: 56px; height: 92px; }
+.ownership-next svg { display: block; width: 48px; height: 72px; }
 @media (prefers-reduced-motion: no-preference) {
   .ownership-next svg { animation: float 1.7s ease-in-out infinite; }
 
@@ -157,7 +157,7 @@
 .ownership-sequence .art { position: relative; }
 .ownership-sequence .ownership-steps {
   --step-size: 40px;
-  --step-gap: clamp(12px, 4vw, 25px);
+  --step-gap: clamp(8px, 3vw, 18px);
   position: relative;
   display: none;
   order: 2;
@@ -205,6 +205,13 @@
 .ownership-sequence.is-manual-clearing .art > svg:not(.garden-ground) {
   opacity: 0 !important;
   transition: opacity 350ms ease-in-out;
+}
+.ownership-sequence.is-manual-clearing.is-manual-keeping-thorn .art > .garden-strip {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.ownership-sequence.is-manual-clearing.is-manual-keeping-thorn :is(.garden-plant, .garden-thorn) {
+  opacity: 1 !important;
 }
 .ownership-sequence.is-manual-sowing :is(.garden-strip, .uproot-marks) {
   opacity: 0 !important;
@@ -334,12 +341,39 @@
 /* Fixed spacing for the three-step scene. */
 .ownership-sequence.is-enhanced .frame { padding-bottom: 0; overflow: visible; }
 .ownership-sequence .ownership-intro { margin-bottom: 36px; }
+.own-title-desktop { display: inline; white-space: nowrap; }
+.own-title-mobile { display: none; }
+@media (max-width: 400px) {
+  .own-title-desktop { display: none; }
+  .own-title-mobile { display: inline; }
+}
+@media (max-width: 600px) {
+  .second-description-break { display: none !important; }
+  .ownership-sequence .ownership-guide { margin-top: 12px; }
+}
+@media (max-width: 400px) {
+  /* Preserve room for the step numbers and Skip control on short screens. */
+  .ownership-sequence .ownership-intro { margin-bottom: 16px; }
+  .ownership-sequence .ownership-intro .pill {
+    transform: scale(.82);
+    transform-origin: top center;
+    margin-bottom: -8px;
+  }
+}
 .ownership-sequence .art { margin-bottom: 36px; }
-.ownership-sequence .copy { height: 51.2px; min-height: 51.2px; margin: 0; }
+.ownership-sequence .copy { height: 104px; min-height: 104px; margin: 0; }
 .ownership-sequence .copy .col { width: 100%; }
+.ownership-sequence .copy .col:has(.stage-description:not([data-copy-hidden])) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
 .ownership-sequence .copy :is(.stage-caption,.stage-description) { font: 400 16px/1.6 var(--f); }
-.ownership-sequence .ownership-steps { margin-top: 36px; }
-.ownership-sequence .ownership-guide { position: static; transform: none; order: 3; margin: 88px 0 0; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
+.ownership-sequence .copy .stage-caption { font-weight: 600 !important; }
+.ownership-sequence .ownership-steps { margin-top: 12px; }
+.ownership-sequence .ownership-guide { position: static; transform: none; order: 3; margin: 20px 0 0; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
 .own:has(.ownership-sequence.is-complete) { padding-bottom: 90px; }
 @media (max-width: 768px) { .own:has(.ownership-sequence.is-complete) { padding-bottom: 90px; } }
 
@@ -362,11 +396,11 @@
 .ownership-sequence .copy .final-copy .stage-description { width: min(100%, 400px); max-width: 400px; justify-self: center; }
 
 /* Scroll-checkpoint prototype: supplied illustrated numbers replace the old marker. */
-.ownership-sequence .ownership-steps {--step-size:44px;}
+.ownership-sequence .ownership-steps {--step-size:40px;}
 .ownership-sequence .ownership-steps .step-marker {display:none!important;}
-.ownership-sequence .ownership-steps button {width:44px;height:44px;padding:0;color:#D3D8E4;}
+.ownership-sequence .ownership-steps button {width:40px;height:40px;padding:0;color:#D3D8E4;}
 .ownership-sequence .ownership-steps button[aria-current] {color:#24272D;}
-.ownership-sequence .ownership-steps .illustrated-step {display:block;width:44px;height:44px;overflow:visible;}
+.ownership-sequence .ownership-steps .illustrated-step {display:block;width:40px;height:40px;overflow:visible;}
 .ownership-sequence .ownership-steps .step-ring {transform-box:view-box;transform-origin:22px 22px;}
 
 /* Zero state retains the heading and flower; hide only content below the illustration. */
@@ -382,6 +416,7 @@
 
 /* Keep the first caption's intentional two-line phrasing on mobile too. */
 .ownership-sequence :is(.first-copy,.second-copy,.final-copy) .stage-caption br {display:initial;}
+.ownership-sequence :is(.first-copy,.second-copy,.final-copy) .stage-description br {display:initial;}
 
 
 
@@ -564,21 +599,23 @@
   <div class="frame">
     <div class="ownership-intro">
       <span class="pill">The process</span>
-      <h2 id="own-h" class="section-title">Strategic UX <br>in 3 steps</h2>
+      <h2 id="own-h" class="section-title"><span class="own-title-desktop">Strategic UX<br>in 3 steps</span><span class="own-title-mobile">Strategic<br>UX in<br>3 steps</span></h2>
     </div>
     <div class="copy sub">
       <div class="col opening-copy">
         <p class="d stage-caption">Scroll down to play</p>
       </div>
       <div class="col first-copy">
-        <p class="d stage-caption" data-copy-hidden>First, we look for the real<br>pain worth solving</p>
-        <p class="d stage-description" data-copy-hidden>Uncovering the core problem worth solving, <br>before jumping to solutions</p>
+        <p class="d stage-caption" data-copy-hidden>We start by defining the real pain</p>
+        <p class="d stage-description" data-copy-hidden>Cutting assumptions and noise<br>to focus on the real problem</p>
       </div>
       <div class="col second-copy">
-        <p class="d stage-caption" data-copy-hidden>Then we connect user, business,<br>and tech into a clear solution</p>
+        <p class="d stage-caption" data-copy-hidden>Then we move on to the solution</p>
+        <p class="d stage-description" data-copy-hidden>Spotting opportunities where user value,<br class="second-description-break"> business impact, and tech meet</p>
       </div>
       <div class="col final-copy">
-        <p class="d stage-caption" data-copy-hidden>I support it through the build<br>and help it bloom at scale</p>
+        <p class="d stage-caption" data-copy-hidden>And set the foundation</p>
+        <p class="d stage-description" data-copy-hidden>Structuring product and UX clarity<br>for sustainable growth and focus</p>
       </div>
     </div>
     <nav class="ownership-steps" aria-label="Animation steps">
@@ -1285,7 +1322,13 @@ function show(i){
       copy.hidden = !active;
       copy.setAttribute('aria-hidden', String(!active));
       copy.querySelectorAll('.stage-caption, .stage-description').forEach(text => {
-        const visible = active && (step > 0 ? text.classList.contains('stage-caption') : text.classList.contains('stage-description') === showExplanation);
+        // Keep the main line visible until the scene settles, then swap it
+        // for the supporting explanation. Previously descriptions were always
+        // hidden for active steps because this branch only checked captions.
+        const isDescription = text.classList.contains('stage-description');
+        // The main caption remains in place; once the scene settles, the
+        // supporting description is revealed beneath it rather than replacing it.
+        const visible = active && (!isDescription || showExplanation);
         text.toggleAttribute('data-copy-hidden', !visible);
         text.setAttribute('aria-hidden', String(!visible));
       });
@@ -1354,7 +1397,9 @@ function show(i){
     sproutReveal?.setAttribute('y', String(-40 + revealOffset));
     drawFlower(reducedMotion.matches && flowerProgress > 0 ? 1 : flowerProgress);
     landscape.setAttribute('transform', 'translate(' + pan + ' 0)');
-    gardenStrip.style.visibility = overall < sowingStarts ? 'visible' : 'hidden';
+    // Keep the thorn present while the stage-1 caption hands off to stage 2;
+    // hiding it at the exact boundary caused a visible blink in the handoff.
+    gardenStrip.style.visibility = overall < sowingStarts || holdingCaptionScene ? 'visible' : 'hidden';
 
     const exitProgress = clamp((overall - thornCentered) / (sowingStarts - thornCentered));
     const motionProgress = reducedMotion.matches ? 0 : 0.75 + 0.25 * exitProgress;
@@ -1566,7 +1611,10 @@ function show(i){
     segmentRunning = true;
     transitionCaptionStep = null;
     holdingCaptionScene = true;
-    sequence.classList.add('is-manual-clearing');
+    const currentStep = stepButtons.findIndex(button => button.hasAttribute('aria-current')) + 1;
+    const keepingThorn = index === 1 && currentStep === 1;
+    sequence.classList.toggle('is-manual-keeping-thorn', keepingThorn);
+    sequence.classList.toggle('is-manual-clearing', !keepingThorn);
     sequence.classList.remove('is-caption-exiting','is-caption-prepared','is-caption-entering');
     const request = restartRequest;
     // Measure the destination layout without painting the expanded sticky range.
@@ -1607,7 +1655,27 @@ function show(i){
     clearStepHints();
     segmentRunning = true;
     holdingCaptionScene = true;
-    sequence.classList.add('is-manual-clearing');
+    const movingFromSecondToThird = index === 2 && stepButtons[1]?.hasAttribute('aria-current');
+    if (movingFromSecondToThird) {
+      // Match scroll navigation: let the visible seeds settle before clearing
+      // the outgoing scene and introducing stage three.
+      sequence.classList.remove('is-manual-clearing');
+      const seeds = [...sowing.querySelectorAll('.seed-surface:not(.seed-late)')];
+      const sinking = reducedMotion.matches ? [] : seeds.map(seed => seed.animate(
+        [{translate:'0 0px'},{translate:'0 16px'}],
+        {id:'garden-seed-transition',duration:600,easing:'ease-in-out',fill:'both'}
+      ));
+      restartFades.push(...sinking);
+      try { await Promise.all(sinking.map(animation => animation.finished)); }
+      catch { return; }
+      if (request !== restartRequest) return;
+      sequence.classList.add('has-cleared-seeds');
+      sinking.forEach(animation => animation.cancel());
+      restartFades = restartFades.filter(animation => !sinking.includes(animation));
+    }
+    const keepingThorn = index === 1 && stepButtons[0]?.hasAttribute('aria-current');
+    sequence.classList.toggle('is-manual-keeping-thorn', keepingThorn);
+    sequence.classList.toggle('is-manual-clearing', !keepingThorn);
     const wait = ms => new Promise(resolve => setTimeout(resolve,reducedMotion.matches ? 0 : ms));
     await wait(400);
     if (request !== restartRequest) return;
@@ -1681,14 +1749,9 @@ function show(i){
     playSegment(acceptedScrollY,segments[segmentIndex],previous,true);
     draw();
     sequence.classList.remove('is-manual-clearing');
-    if (step === 2 && !reducedMotion.matches) {
-      const thornEntrance = gardenStrip.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-in-out'});
-      restartFades.push(thornEntrance);
-      thornEntrance.finished.then(() => {
-        thornEntrance.cancel();
-        restartFades = restartFades.filter(animation => animation !== thornEntrance);
-      }).catch(() => {});
-    }
+    // The thorn is already part of the outgoing scene. Keep it continuous
+    // instead of fading it out and back in as stage 2 starts.
+    if (step === 2) gardenStrip.style.opacity = '1';
     // Skipping stage one's ending must not leave its instruction permanently hidden.
     if (step > 1) sequence.classList.add('has-first-guide');
     if (sequence.classList.contains('is-restoring-guide')) {
@@ -1949,12 +2012,21 @@ function show(i){
       const seedSettle = segmentIndex === 1 && !reducedMotion.matches ? 1360 : 0;
       if (time < 1 || elapsedTime < duration + seedSettle) {segmentFrame = requestAnimationFrame(advance);return;}
       segmentRunning = false;
-      if (segmentIndex === 0) sequence.classList.add('has-first-guide');
       activeRingMotion?.cancel();activeRingMotion = null;
       if (finishesSegment) {completedSegment = segmentIndex;playingStep = null;}
       waitingForGesture = target < 1;
       resumeSegment = null;
       draw();
+      // Let stage one's supporting description appear first; reveal the
+      // scrolling instruction only after that handoff has settled.
+      if (segmentIndex === 0 && finishesSegment) {
+        const guideRequest = restartRequest;
+        setTimeout(() => {
+          if (guideRequest === restartRequest && !segmentRunning && completedSegment >= 0) {
+            sequence.classList.add('has-first-guide');
+          }
+        }, reducedMotion.matches ? 0 : 700);
+      }
       // Sprouting and blooming form stage three; stage two stops at buried seeds.
       const following = segments[segmentIndex + 1];
       if (finishesSegment && following?.step === segment.step) {
