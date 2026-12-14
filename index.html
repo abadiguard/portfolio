@@ -1312,7 +1312,7 @@ function show(i){
       path.style.strokeDashoffset = String(1 - pathProgress);
       // The opening illustration belongs only to the opening/backward view;
       // never reintroduce it while advancing through stages 1–3.
-      path.style.visibility = !sceneComplete && overall === 0 && pathProgress > 0 ? 'visible' : 'hidden';
+      path.style.visibility = !sceneComplete && pathProgress > 0 ? 'visible' : 'hidden';
     });
     const terrainProgress = overall < sowingStarts
       ? Math.min(overall, thornCentered)
