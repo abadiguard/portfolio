@@ -343,7 +343,7 @@
 
 /* Fixed spacing for the three-step scene. */
 .ownership-sequence.is-enhanced .frame { padding-bottom: 0; overflow: visible; }
-.ownership-sequence .ownership-intro { margin-bottom: 36px; }
+.ownership-sequence .ownership-intro { margin-bottom: 24px; }
 .own-title-desktop { display: inline; white-space: nowrap; }
 .own-title-mobile { display: none; }
 @media (max-width: 360px) {
@@ -351,15 +351,15 @@
   .own-title-mobile { display: inline; }
 }
 @media (max-width: 600px) {
-  .ownership-sequence .ownership-intro { margin-bottom: 52px; }
-  .ownership-sequence .art { margin-bottom: 40px; }
+  .ownership-sequence .ownership-intro { margin-bottom: 28px; }
+  .ownership-sequence .art { order: 2; margin-bottom: 40px; }
   .ownership-sequence .ownership-steps {
     order: 1;
     margin-top: 0;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
-  .ownership-sequence .copy { order: 2; }
-  .ownership-sequence .ownership-guide { order: 3; margin-top: 20px; }
+  .ownership-sequence .copy { order: 3; }
+  .ownership-sequence .ownership-guide { order: 4; margin-top: 20px; }
 }
 @media (max-width: 400px) {
   .second-description-break { display: none !important; }
@@ -373,8 +373,8 @@
     margin-bottom: -8px;
   }
 }
-.ownership-sequence .art { margin-bottom: 36px; }
-.ownership-sequence .copy { height: 104px; min-height: 104px; margin: 0; }
+.ownership-sequence .art { order: 2; margin-bottom: 36px; }
+.ownership-sequence .copy { order: 3; height: 104px; min-height: 104px; margin: 0; }
 .ownership-sequence .copy .col { width: 100%; }
 .ownership-sequence .copy .col:has(.stage-description:not([data-copy-hidden])) {
   display: flex;
@@ -385,8 +385,8 @@
 }
 .ownership-sequence .copy :is(.stage-caption,.stage-description) { font: 400 16px/1.6 var(--f); }
 .ownership-sequence .copy .stage-caption { font-weight: 600 !important; }
-.ownership-sequence .ownership-steps { margin-top: 12px; }
-.ownership-sequence .ownership-guide { position: static; transform: none; order: 3; margin: 20px 0 0; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
+.ownership-sequence .ownership-steps { order: 1; margin-top: 12px; margin-bottom: 24px; }
+.ownership-sequence .ownership-guide { position: static; transform: none; order: 4; margin: 20px 0 0; font: 400 14px/1.6 var(--f); font-size: 14px !important; }
 .own:has(.ownership-sequence.is-complete) { padding-bottom: 90px; }
 @media (max-width: 768px) { .own:has(.ownership-sequence.is-complete) { padding-bottom: 90px; } }
 
