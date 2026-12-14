@@ -64,6 +64,9 @@
   padding-bottom: 15px;
 }
 .ownership-sequence.is-enhanced.is-complete .frame { padding-bottom: 0; }
+@media (max-width: 600px) {
+  .ownership-sequence.is-enhanced.is-complete .frame { transform: translateY(-20px); }
+}
 .own:has(.ownership-sequence.is-complete) { padding-bottom: 2rem; }
 @media (max-width: 768px) {
   .own:has(.ownership-sequence.is-complete) { padding-bottom: 1.2rem; }
@@ -348,8 +351,18 @@
   .own-title-mobile { display: inline; }
 }
 @media (max-width: 600px) {
+  .ownership-sequence .ownership-intro { margin-bottom: 52px; }
+  .ownership-sequence .art { margin-bottom: 40px; }
+  .ownership-sequence .ownership-steps {
+    order: 1;
+    margin-top: 0;
+    margin-bottom: 28px;
+  }
+  .ownership-sequence .copy { order: 2; }
+  .ownership-sequence .ownership-guide { order: 3; margin-top: 20px; }
+}
+@media (max-width: 400px) {
   .second-description-break { display: none !important; }
-  .ownership-sequence .ownership-guide { margin-top: 12px; }
 }
 @media (max-width: 400px) {
   /* Preserve room for the step numbers and Skip control on short screens. */
@@ -1223,6 +1236,8 @@ function show(i){
   let elevatorRunning = false;
   let returningFromSkip = false;
   let waitingForGesture = false;
+  let holdAfterFirstExplanation = false;
+  let firstExplanationReadyAt = 0;
   let openingEnteredAt = null;
   let completedSegment = -1;
   let sceneComplete = false;
@@ -1557,6 +1572,10 @@ function show(i){
     // Release native scrolling at the last frame, allowing for pixel rounding.
     if (completedSegment === segments.length - 1 || (completedSegment < 0 && from >= end - 1) || returningFromSkip) return null;
     if (waitingForGesture && !freshGesture) return from;
+    if (holdAfterFirstExplanation && freshGesture) {
+      if (performance.now() - firstExplanationReadyAt < 2000) return from;
+      holdAfterFirstExplanation = false;
+    }
 
     const next = completedSegment >= 0
       ? segments[completedSegment + 1]
@@ -2013,7 +2032,14 @@ function show(i){
       if (time < 1 || elapsedTime < duration + seedSettle) {segmentFrame = requestAnimationFrame(advance);return;}
       segmentRunning = false;
       activeRingMotion?.cancel();activeRingMotion = null;
-      if (finishesSegment) {completedSegment = segmentIndex;playingStep = null;}
+      if (finishesSegment) {
+        completedSegment = segmentIndex;
+        playingStep = null;
+        if (segmentIndex === 0 || segmentIndex === 1) {
+          holdAfterFirstExplanation = true;
+          firstExplanationReadyAt = performance.now();
+        }
+      }
       waitingForGesture = target < 1;
       resumeSegment = null;
       draw();
@@ -2133,9 +2159,10 @@ function show(i){
     if (!sceneComplete || !sequence.classList.contains('is-complete') || !stepNav) return;
     const section = sequence.closest('.own');
     if (!section) return;
-    const gapTop = stepNav.getBoundingClientRect().bottom;
-    const gapBottom = section.getBoundingClientRect().bottom;
-    const center = (gapTop + gapBottom) / 2 - frame.getBoundingClientRect().top;
+    const textBottom = finalCopy.getBoundingClientRect().bottom;
+    const nextSection = section.nextElementSibling;
+    const nextTop = nextSection?.getBoundingClientRect().top ?? section.getBoundingClientRect().bottom;
+    const center = ((textBottom + nextTop) / 2) - frame.getBoundingClientRect().top;
     nextArrow.style.setProperty('--completion-arrow-center', center + 'px');
   }
 
