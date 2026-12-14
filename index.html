@@ -65,6 +65,10 @@
 }
 .ownership-sequence.is-enhanced.is-complete .frame { padding-bottom: 0; }
 @media (max-width: 600px) {
+  .ownership-sequence.is-enhanced.is-complete { position: relative; z-index: 2; background: #fff; }
+  .own:has(.ownership-sequence.is-complete) { min-height: 100svh; background: #fff; }
+}
+@media (max-width: 600px) {
   .ownership-sequence.is-enhanced.is-complete .frame { transform: translateY(-20px); }
 }
 .own:has(.ownership-sequence.is-complete) { padding-bottom: 2rem; }
@@ -1270,7 +1274,7 @@ function show(i){
     const viewportInset = 2 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
     const safeTop = parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0;
     const frameTop = window.innerWidth <= 600
-      ? Math.max(96 + safeTop, 0)
+      ? Math.max(120 + safeTop, 0)
       : Math.max(64 + safeTop, Math.ceil(viewportHeight - frameHeight - viewportInset));
     const distance = sequence.offsetHeight - frameHeight;
     const entryStart = window.scrollY + sequence.getBoundingClientRect().top - frameTop;
