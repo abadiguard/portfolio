@@ -1947,6 +1947,9 @@ function show(i){
           sequence.classList.add('has-cleared-seeds');
           sinking.forEach(animation => animation.cancel());
           restartFades = restartFades.filter(animation => !sinking.includes(animation));
+          // Once the seeds have settled, keep the previous scene's artwork
+          // out of the forward transition into stage three.
+          sequence.classList.add('is-clearing-for-third');
         } else if (segment.step === 3) {
           sequence.classList.add('has-cleared-seeds');
         }
