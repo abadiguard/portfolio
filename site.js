@@ -118,7 +118,6 @@
       var letters=[];
       ["LET’S DESIGN","FOR REAL"].forEach(function(value,index){
         var line=lines[index];line.textContent="";
-        line.style.boxSizing="border-box";line.style.width="100%";
         line.style.textAlign="center";line.style.paddingLeft="0";
         value.split(" ").forEach(function(word,wordIndex){
           if(wordIndex)line.appendChild(document.createTextNode(" "));
