@@ -67,7 +67,7 @@
 @media (max-width: 600px) {
   .ownership-sequence.is-enhanced.is-complete { position: relative; z-index: 2; background: #fff; }
   .ownership-sequence.is-enhanced.is-complete .frame { background: #fff; }
-  .own:has(.ownership-sequence.is-complete) { min-height: 100dvh; background: #fff; }
+  .own:has(.ownership-sequence.is-complete) { min-height: 100svh; background: #fff; }
 }
 @media (max-height: 800px) {
   .ownership-sequence .ownership-intro { margin-bottom: 16px; }
@@ -1283,9 +1283,11 @@ function show(i){
     const safeTop = parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0;
     const navigationOffset = window.innerWidth <= 600 ? 96 : 128;
     const bottomAlignedTop = Math.max(viewportHeight - frameHeight - viewportInset, 0);
-    const frameTop = frameHeight + navigationOffset + viewportInset <= viewportHeight
+    const frameTop = window.innerWidth <= 600
       ? navigationOffset + safeTop
-      : bottomAlignedTop;
+      : frameHeight + navigationOffset + viewportInset <= viewportHeight
+        ? navigationOffset + safeTop
+        : bottomAlignedTop;
     const distance = sequence.offsetHeight - frameHeight;
     const entryStart = window.scrollY + sequence.getBoundingClientRect().top - frameTop;
     // A dedicated native-scroll runway: line first, flower second, before stage 1.
