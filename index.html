@@ -77,7 +77,7 @@
   .ownership-sequence .ownership-guide { margin-top: 8px; }
 }
 @media (max-width: 600px) {
-  .ownership-sequence.is-enhanced.is-complete .frame { transform: translateY(-20px); }
+  .ownership-sequence.is-enhanced.is-complete .frame { transform: none; }
 }
 .own:has(.ownership-sequence.is-complete) { padding-bottom: 2rem; }
 @media (max-width: 768px) {
@@ -408,6 +408,7 @@
 
 /* Keep the instruction's space after its fade; reveal the arrow below the frame. */
 .ownership-sequence.is-complete .ownership-guide { display: block; visibility: hidden; }
+.ownership-sequence.is-complete .garden-ground { visibility: hidden; }
 .ownership-sequence.is-complete .ownership-next {
   position: absolute;
   top: var(--completion-arrow-center, calc(100% + 9.8px));
