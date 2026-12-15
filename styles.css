@@ -19,6 +19,7 @@ h1,:is(h1,h2),h3{word-break:normal;overflow-wrap:normal;text-wrap:balance}
 .arrow svg{overflow:visible;width:70px;height:128px;opacity:1}
 .hero::after{display:none}
 .hero-title-line{display:block;min-height:1.12em}
+.hero-intro .hero-title{width:100%;text-align:center}
 .hero-title-line:first-child{white-space:nowrap}
 .hero-caret{display:inline-block;height:.82em;margin-left:.08em;border-right:2px solid currentColor;vertical-align:-.06em;animation:hero-caret-blink 1.05s steps(2,start) infinite}
 @keyframes hero-caret-blink{to{visibility:hidden}}

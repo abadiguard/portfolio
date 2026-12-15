@@ -93,18 +93,9 @@
     if(reduceMotion){showFinalState();releaseScroll();return;}
     var caret=document.createElement("span");caret.className="hero-caret";
     caret.setAttribute("aria-hidden","true");title.classList.add("is-typing");
-    // Capture the existing text origins before changing alignment or content.
-    var bounds=title.getBoundingClientRect();
-    var origins=[lines[0],lines[1]].map(function(line){
-      var range=document.createRange();range.selectNodeContents(line);
-      return {left:range.getBoundingClientRect().left,lineLeft:line.getBoundingClientRect().left};
-    });
-    title.style.width=bounds.width+"px";
-    [lines[0],lines[1]].forEach(function(line,index){
-      line.style.boxSizing="border-box";line.style.width="100%";
-      line.style.textAlign="left";
-      line.style.paddingLeft=Math.max(0,origins[index].left-origins[index].lineLeft)+"px";
-    });
+    // The replacement is centered from the start; no legacy erase-alignment
+    // offsets are needed now that the old headline is not rendered.
+    title.style.width="";
     caret.style.cssText="position:absolute;margin:0;pointer-events:none;visibility:visible";
     title.style.position="relative";title.appendChild(caret);
     function placeCaret(element){
@@ -127,6 +118,7 @@
       var letters=[];
       ["LET’S DESIGN","FOR REAL"].forEach(function(value,index){
         var line=lines[index];line.textContent="";
+        line.style.boxSizing="border-box";line.style.width="100%";
         line.style.textAlign="center";line.style.paddingLeft="0";
         value.split(" ").forEach(function(word,wordIndex){
           if(wordIndex)line.appendChild(document.createTextNode(" "));
