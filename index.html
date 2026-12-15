@@ -67,7 +67,7 @@
 @media (max-width: 600px) {
   .ownership-sequence.is-enhanced.is-complete { position: relative; z-index: 2; background: #fff; }
   .ownership-sequence.is-enhanced.is-complete .frame { background: #fff; }
-  .own:has(.ownership-sequence.is-complete) { min-height: calc(100dvh + 90px); background: #fff; }
+  .own:has(.ownership-sequence.is-complete) { min-height: 100dvh; background: #fff; }
 }
 @media (max-height: 800px) {
   .ownership-sequence .ownership-intro { margin-bottom: 16px; }
@@ -2218,6 +2218,13 @@ function show(i){
     if (!reducedMotion.matches) nextArrow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-in-out' });
     const viewport = window.visualViewport;
     const viewportBottom = viewport ? viewport.height + viewport.offsetTop : window.innerHeight;
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      const ownSection = sequence.closest('.own');
+      const bottomGap = ownSection
+        ? viewportBottom - ownSection.getBoundingClientRect().bottom
+        : 0;
+      if (bottomGap > 1) scrollInstantly(Math.max(0, window.scrollY - bottomGap));
+    }
     const arrowBottom = nextArrow.getBoundingClientRect().bottom;
     const distance = Math.max(0, Math.ceil(arrowBottom + 16 - viewportBottom));
     if (!distance || reducedMotion.matches) return;
