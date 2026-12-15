@@ -2218,13 +2218,6 @@ function show(i){
     if (!reducedMotion.matches) nextArrow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-in-out' });
     const viewport = window.visualViewport;
     const viewportBottom = viewport ? viewport.height + viewport.offsetTop : window.innerHeight;
-    if (window.matchMedia('(max-width: 600px)').matches) {
-      const ownSection = sequence.closest('.own');
-      const bottomGap = ownSection
-        ? viewportBottom - ownSection.getBoundingClientRect().bottom
-        : 0;
-      if (bottomGap > 1) scrollInstantly(Math.max(0, window.scrollY - bottomGap));
-    }
     const arrowBottom = nextArrow.getBoundingClientRect().bottom;
     const distance = Math.max(0, Math.ceil(arrowBottom + 16 - viewportBottom));
     if (!distance || reducedMotion.matches) return;
