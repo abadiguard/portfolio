@@ -116,26 +116,105 @@
     }
     function typeReplacement(){
       var letters=[];
-      ["LET’S DESIGN","FOR REAL"].forEach(function(value,index){
-        var line=lines[index];line.textContent="";
-        line.style.textAlign="center";line.style.paddingLeft="0";
-        value.split(" ").forEach(function(word,wordIndex){
-          if(wordIndex)line.appendChild(document.createTextNode(" "));
-          var box=document.createElement("span");box.className="hero-typed-word";
-          Array.from(word).forEach(function(character){
-            var letter=document.createElement("span");letter.className="hero-typed-letter";
-            letter.textContent=character;letter.style.visibility="hidden";
-            box.appendChild(letter);letters.push(letter);
-          });line.appendChild(box);
+      function makeWord(value, collect){
+        var box=document.createElement('span');
+        box.className='hero-typed-word';
+        Array.from(value).forEach(function(character){
+          var letter=document.createElement('span');
+          letter.className='hero-typed-letter';
+          letter.textContent=character;
+          letter.style.visibility='hidden';
+          box.appendChild(letter);
+          if(collect) letters.push(letter);
         });
-      });
+        return box;
+      }
+      lines[0].textContent='';
+      lines[0].style.textAlign='center';
+      lines[0].appendChild(makeWord('LET’S MAKE', true));
+      lines[1].textContent='';
+      lines[1].style.textAlign='center';
+      var phrase=document.createElement('span');
+      phrase.className='hero-phrase';
+      phrase.style.display='inline-flex';
+      phrase.style.alignItems='baseline';
+      phrase.style.whiteSpace='nowrap';
+      var themWord=makeWord('THEM', true);
+      var phraseSpace=document.createElement('span');
+      phraseSpace.style.display='inline-block';
+      phraseSpace.style.width='.28em';
+      var replacementSlot=makeWord('USE', true);
+      replacementSlot.style.display='inline-block';
+      replacementSlot.style.textAlign='left';
+      var measure=document.createElement('span');
+      var lineStyle=getComputedStyle(lines[1]);
+      measure.textContent='LOVE IT';
+      measure.style.position='absolute';
+      measure.style.visibility='hidden';
+      measure.style.whiteSpace='nowrap';
+      measure.style.font=lineStyle.font;
+      measure.style.letterSpacing=lineStyle.letterSpacing;
+      document.body.appendChild(measure);
+      var fontSize=parseFloat(lineStyle.fontSize)||72;
+      replacementSlot.style.width=(measure.getBoundingClientRect().width/fontSize)+'em';
+      measure.remove();
+      phrase.appendChild(themWord);
+      phrase.appendChild(phraseSpace);
+      phrase.appendChild(replacementSlot);
+      lines[1].appendChild(phrase);
       // Start at the first character position; the caret is outside text flow.
       title.appendChild(caret);
       placeCaret(lines[0]);
       var i=0;
       var timer=setInterval(function(){
         var letter=letters[i++];letter.style.visibility="visible";placeCaret(letter);
-        if(i>=letters.length){clearInterval(timer);caret.remove();title.classList.remove("is-typing");setTimeout(finish,550);}
+        if(i>=letters.length){
+          clearInterval(timer);
+          // Let the first phrase settle for two caret blinks, then replace
+          // only USE with LOVE IT at the same endpoint.
+          title.appendChild(caret);
+          var settledLetters=replacementSlot.querySelectorAll('.hero-typed-letter');
+          placeCaret(settledLetters[settledLetters.length-1] || replacementSlot);
+          setTimeout(function(){
+            var oldLetters=Array.from(replacementSlot.querySelectorAll('.hero-typed-letter'));
+            var eraseIndex=oldLetters.length-1;
+            var eraseTimer=setInterval(function(){
+              if(eraseIndex<0){
+                clearInterval(eraseTimer);
+                replacementSlot.textContent='';
+                caret.style.visibility='visible';
+                caret.style.animation='none';
+                void caret.offsetWidth;
+                caret.style.animation='';
+                var replacementLetters=[];
+                Array.from('LOVE IT').forEach(function(character){
+                  if(character===' '){ replacementSlot.appendChild(document.createTextNode(' ')); return; }
+                  var next=document.createElement('span');
+                  next.className='hero-typed-letter';
+                  next.textContent=character;
+                  next.style.visibility='hidden';
+                  replacementSlot.appendChild(next);
+                  replacementLetters.push(next);
+                });
+                var replaceIndex=0;
+                var replaceTimer=setInterval(function(){
+                  var next=replacementLetters[replaceIndex++];
+                  if(next){ next.style.visibility='visible'; placeCaret(next); }
+                  if(replaceIndex>=replacementLetters.length){
+                    clearInterval(replaceTimer);
+                    caret.remove();
+                    title.classList.remove('is-typing');
+                    setTimeout(finish,550);
+                  }
+                },76);
+                return;
+              }
+              oldLetters[eraseIndex].style.visibility='hidden';
+              placeCaret(oldLetters[Math.max(0,eraseIndex)]);
+              eraseIndex--;
+            },90);
+          },1050);
+        }
       },76);
     }
     typeReplacement();
