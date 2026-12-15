@@ -123,13 +123,6 @@
         caret.style.top=(lineRect.top-base.top+font*.13)+"px";
       }
     }
-    function erase(line,done){
-      var text=line.firstChild,value=text.textContent;placeCaret(line);
-      var timer=setInterval(function(){
-        value=value.slice(0,-1);text.textContent=value;placeCaret(line);
-        if(!value.length){clearInterval(timer);done();}
-      },55);
-    }
     function typeReplacement(){
       var letters=[];
       ["LET’S DESIGN","FOR REAL"].forEach(function(value,index){
@@ -145,20 +138,16 @@
           });line.appendChild(box);
         });
       });
-      // Keep the deletion endpoint during the pause; the caret is outside text flow.
+      // Start at the first character position; the caret is outside text flow.
       title.appendChild(caret);
+      placeCaret(lines[0]);
       var i=0;
-      setTimeout(function(){
-        var timer=setInterval(function(){
-          var letter=letters[i++];letter.style.visibility="visible";placeCaret(letter);
-          if(i>=letters.length){clearInterval(timer);caret.remove();title.classList.remove("is-typing");setTimeout(finish,550);}
-        },76);
-      },420);
+      var timer=setInterval(function(){
+        var letter=letters[i++];letter.style.visibility="visible";placeCaret(letter);
+        if(i>=letters.length){clearInterval(timer);caret.remove();title.classList.remove("is-typing");setTimeout(finish,550);}
+      },76);
     }
-    placeCaret(lines[1]);
-    setTimeout(function(){erase(lines[1],function(){erase(lines[0],function(){
-      if(document.fonts)document.fonts.ready.then(typeReplacement);else typeReplacement();
-    });});},420);
+    typeReplacement();
   }
   function releaseScroll(){
     if(completed)return;completed=true;
@@ -185,9 +174,8 @@
   window.addEventListener("touchstart",onTouchStart,{passive:true});
   window.addEventListener("touchmove",onTouchMove,{passive:false});
   window.addEventListener("keydown",onKey);
-  autoStartTimer=setTimeout(function(){
-    if(!started&&!completed)begin();
-  },2000);
+  // Let the logo arrive first, then start typing after a very short beat.
+  autoStartTimer=setTimeout(function(){if(!started&&!completed)begin();},180);
 })();
 
 (function(){
