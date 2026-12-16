@@ -25,8 +25,8 @@
     try{var target=new URL(link.href,window.location.href);if(target.origin===window.location.origin&&target.pathname!==window.location.pathname)saveFinalState()}catch(e){}
   },true);
   function showFinalState(){
-    lines[0].textContent="LET’S DESIGN";
-    lines[1].textContent="FOR REAL";
+    lines[0].textContent="LET’S MAKE";
+    lines[1].textContent="THEM LOVE IT";
     lines[2].textContent="";
     hero.classList.add("copy-reveal","copy-visible","arrow-reveal","intro-ready");
     completed=true;
@@ -107,113 +107,89 @@
       }
       var base=title.getBoundingClientRect();
       var font=parseFloat(getComputedStyle(element).fontSize);
-      if(rect){caret.style.left=(rect.right-base.left)+"px";caret.style.top=(rect.top-base.top+font*.13)+"px";}
+      if(rect){caret.style.left=(rect.right-base.left)+"px";caret.style.top=(rect.top-base.top+font*.02)+"px";}
       else{
         var lineRect=element.getBoundingClientRect();
         caret.style.left=(lineRect.left-base.left+parseFloat(getComputedStyle(element).paddingLeft||0))+"px";
-        caret.style.top=(lineRect.top-base.top+font*.13)+"px";
+        caret.style.top=(lineRect.top-base.top+font*.02)+"px";
       }
     }
     function typeReplacement(){
-      var letters=[];
-      function makeWord(value, collect){
-        var box=document.createElement('span');
-        box.className='hero-typed-word';
-        Array.from(value).forEach(function(character){
+      function buildLine(line, value){
+        line.textContent='';
+        line.style.textAlign='center';
+        return Array.from(value).map(function(character){
           var letter=document.createElement('span');
           letter.className='hero-typed-letter';
-          letter.textContent=character;
-          letter.style.visibility='hidden';
-          box.appendChild(letter);
-          if(collect) letters.push(letter);
+          letter.textContent=character===' '?'\u00a0':character;
+          letter.style.display='none';
+          line.appendChild(letter);
+          return letter;
         });
-        return box;
       }
-      lines[0].textContent='';
-      lines[0].style.textAlign='center';
-      lines[0].appendChild(makeWord('LET’S MAKE', true));
-      lines[1].textContent='';
-      lines[1].style.textAlign='center';
-      var phrase=document.createElement('span');
-      phrase.className='hero-phrase';
-      phrase.style.display='inline-flex';
-      phrase.style.alignItems='baseline';
-      phrase.style.whiteSpace='nowrap';
-      var themWord=makeWord('THEM', true);
-      var phraseSpace=document.createElement('span');
-      phraseSpace.style.display='inline-block';
-      phraseSpace.style.width='.28em';
-      var replacementSlot=makeWord('USE', true);
-      replacementSlot.style.display='inline-block';
-      replacementSlot.style.textAlign='left';
-      var measure=document.createElement('span');
-      var lineStyle=getComputedStyle(lines[1]);
-      measure.textContent='LOVE IT';
-      measure.style.position='absolute';
-      measure.style.visibility='hidden';
-      measure.style.whiteSpace='nowrap';
-      measure.style.font=lineStyle.font;
-      measure.style.letterSpacing=lineStyle.letterSpacing;
-      document.body.appendChild(measure);
-      var fontSize=parseFloat(lineStyle.fontSize)||72;
-      replacementSlot.style.width=(measure.getBoundingClientRect().width/fontSize)+'em';
-      measure.remove();
-      phrase.appendChild(themWord);
-      phrase.appendChild(phraseSpace);
-      phrase.appendChild(replacementSlot);
-      lines[1].appendChild(phrase);
-      // Start at the first character position; the caret is outside text flow.
+      function reveal(letter){
+        letter.style.display='inline';
+        placeCaret(letter);
+      }
+      function hide(letter){
+        letter.style.display='none';
+      }
+      function caretAtEnd(line, chars){
+        for(var index=chars.length-1;index>=0;index--){
+          if(chars[index].style.display!=='none'){
+            placeCaret(chars[index]);
+            return;
+          }
+        }
+        placeCaret(line);
+      }
+      var first=buildLine(lines[0],'LET’S MAKE');
+      var second=buildLine(lines[1],'THEM USE IT');
+      var typingQueue=first.concat(second);
       title.appendChild(caret);
-      placeCaret(lines[0]);
-      var i=0;
-      var timer=setInterval(function(){
-        var letter=letters[i++];letter.style.visibility="visible";placeCaret(letter);
-        if(i>=letters.length){
-          clearInterval(timer);
-          // Let the first phrase settle for two caret blinks, then replace
-          // only USE with LOVE IT at the same endpoint.
-          title.appendChild(caret);
-          var settledLetters=replacementSlot.querySelectorAll('.hero-typed-letter');
-          placeCaret(settledLetters[settledLetters.length-1] || replacementSlot);
+      var typeIndex=0;
+      var typingTimer=setInterval(function(){
+        reveal(typingQueue[typeIndex++]);
+        if(typeIndex>=typingQueue.length){
+          clearInterval(typingTimer);
+          // Keep the complete centered sentence visible for two caret blinks.
+          caretAtEnd(lines[1],second);
           setTimeout(function(){
-            var oldLetters=Array.from(replacementSlot.querySelectorAll('.hero-typed-letter'));
-            var eraseIndex=oldLetters.length-1;
+            var eraseIndex=second.length-1;
             var eraseTimer=setInterval(function(){
-              if(eraseIndex<0){
+              // Remove USE IT, leaving the original space after THEM.
+              if(eraseIndex<=4){
                 clearInterval(eraseTimer);
-                replacementSlot.textContent='';
-                caret.style.visibility='visible';
                 caret.style.animation='none';
                 void caret.offsetWidth;
                 caret.style.animation='';
-                var replacementLetters=[];
-                Array.from('LOVE IT').forEach(function(character){
-                  if(character===' '){ replacementSlot.appendChild(document.createTextNode(' ')); return; }
-                  var next=document.createElement('span');
-                  next.className='hero-typed-letter';
-                  next.textContent=character;
-                  next.style.visibility='hidden';
-                  replacementSlot.appendChild(next);
-                  replacementLetters.push(next);
-                });
-                var replaceIndex=0;
-                var replaceTimer=setInterval(function(){
-                  var next=replacementLetters[replaceIndex++];
-                  if(next){ next.style.visibility='visible'; placeCaret(next); }
-                  if(replaceIndex>=replacementLetters.length){
-                    clearInterval(replaceTimer);
-                    caret.remove();
-                    title.classList.remove('is-typing');
-                    setTimeout(finish,550);
-                  }
-                },76);
+                caretAtEnd(lines[1],second);
+                setTimeout(function(){
+                  var replacement=Array.from('LOVE IT').map(function(character){
+                    var letter=document.createElement('span');
+                    letter.className='hero-typed-letter';
+                    letter.textContent=character===' '?'\u00a0':character;
+                    letter.style.display='none';
+                    lines[1].appendChild(letter);
+                    return letter;
+                  });
+                  var replaceIndex=0;
+                  var replaceTimer=setInterval(function(){
+                    reveal(replacement[replaceIndex++]);
+                    if(replaceIndex>=replacement.length){
+                      clearInterval(replaceTimer);
+                      caret.remove();
+                      title.classList.remove('is-typing');
+                      setTimeout(finish,550);
+                    }
+                  },76);
+                },1050);
                 return;
               }
-              oldLetters[eraseIndex].style.visibility='hidden';
-              placeCaret(oldLetters[Math.max(0,eraseIndex)]);
-              eraseIndex--;
+              hide(second[eraseIndex--]);
+              caretAtEnd(lines[1],second);
             },90);
-          },1050);
+          },2100);
         }
       },76);
     }
