@@ -189,7 +189,7 @@
               hide(second[eraseIndex--]);
               caretAtEnd(lines[1],second);
             },90);
-          },2100);
+          },1050);
         }
       },76);
     }
