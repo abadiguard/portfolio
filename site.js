@@ -96,7 +96,7 @@
     // The replacement is centered from the start; no legacy erase-alignment
     // offsets are needed now that the old headline is not rendered.
     title.style.width="";
-    caret.style.cssText="position:absolute;margin:0;pointer-events:none;visibility:visible";
+    caret.style.cssText="position:absolute;margin:0;pointer-events:none;visibility:hidden";
     title.style.position="relative";title.appendChild(caret);
     function placeCaret(element){
       var rect;
@@ -130,6 +130,7 @@
       function reveal(letter){
         letter.style.display='inline';
         placeCaret(letter);
+        caret.style.visibility='visible';
       }
       function hide(letter){
         letter.style.display='none';
@@ -183,7 +184,7 @@
                       setTimeout(finish,550);
                     }
                   },76);
-                },1050);
+                },0);
                 return;
               }
               hide(second[eraseIndex--]);
