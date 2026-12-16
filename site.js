@@ -652,3 +652,66 @@
     shell.classList.add('is-open');
   },2500);
 })();
+
+// Footer legal links share the same native dialog/backdrop behavior as the filter modal.
+(function(){
+  "use strict";
+  var links=document.querySelectorAll('[data-legal-dialog]');
+  if(!links.length||!("HTMLDialogElement" in window))return;
+  var content={
+    accessibility:{
+      title:'Accessibility Statement',
+      html:'<p>I am committed to ensuring digital accessibility for people with disabilities. I continually improve the user experience for everyone and apply the relevant accessibility standards.</p><h3>Accessibility Status &amp; Exemption</h3><p>This website is designed with the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA and Israeli Standard (IS 5568) in mind, incorporating semantic HTML, sufficient color contrast, and keyboard navigation. Please note that under the Israeli Equal Rights for Persons with Disabilities Regulations, this business is currently exempt from mandatory technological accessibility adjustments (due to annual business turnover). Nevertheless, I strive to provide an accessible experience for all users and will gladly address any specific accessibility needs upon request.</p><h3>Feedback &amp; Contact</h3><p>If you encounter any accessibility barriers or require assistance, please contact me (Liat) via email at <a href="mailto:liat@abadiguard.com">liat@abadiguard.com</a>.</p><h3>Last Updated</h3><p>December 2026</p>'
+    },
+    privacy:{
+      title:'Privacy Policy',
+      html:'<p>I respect your privacy and am committed to protecting any personal information you share with me, in accordance with applicable privacy laws, including the Israeli Protection of Privacy Law (Amendment 13).</p><h3>Information Collection &amp; Cookies</h3><p>This is an informational website. I do not use tracking cookies, behavioral analytics tools, or advertising pixels to collect personally identifiable browsing data. Any selections you make during the interactive assessment flow on this site are processed locally in your browser and are not stored or transmitted to a server.</p><h3>Scheduling &amp; Third-Party Services</h3><p>If you choose to schedule a meeting at the end of the flow, you will be directed to Google Calendar, where you voluntarily provide your details (such as your name and email address) to book the session. That scheduling process is subject to Google’s Privacy Policy, and I use the details you provide solely to coordinate and hold our meeting.</p><h3>Data Sharing &amp; Security</h3><p>I do not sell, trade, or share your personal information with third parties, except for essential hosting and infrastructure providers required to operate the website. This site is secured with SSL encryption.</p><h3>Your Rights &amp; Contact</h3><p>You have the right to review, correct, or request the deletion of any personal information you have submitted by contacting me (Liat) via email at <a href="mailto:liat@abadiguard.com">liat@abadiguard.com</a>.</p><h3>Last Updated</h3><p>December 2026</p>'
+    }
+  };
+  var dialog=document.createElement('dialog');
+  dialog.className='legal-dialog';
+  dialog.setAttribute('aria-modal','true');
+  dialog.setAttribute('aria-labelledby','legal-dialog-title');
+  dialog.innerHTML='<div class="legal-dialog-panel"><header class="legal-dialog-head"><h2 id="legal-dialog-title"></h2><button class="legal-dialog-close" type="button" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header><div class="legal-dialog-body" tabindex="0"></div></div>';
+  document.body.appendChild(dialog);
+  var title=dialog.querySelector('#legal-dialog-title');
+  var body=dialog.querySelector('.legal-dialog-body');
+  var closeButton=dialog.querySelector('.legal-dialog-close');
+  var closeTimer=null;
+  function close(){
+    if(!dialog.open)return;
+    dialog.classList.add('is-closing');
+    clearTimeout(closeTimer);
+    closeTimer=setTimeout(function(){
+      dialog.classList.remove('is-closing');
+      if(dialog.open)dialog.close();
+      document.body.classList.remove('legal-dialog-open');
+    },180);
+  }
+  function open(kind,trigger){
+    var item=content[kind];
+    if(!item)return;
+    clearTimeout(closeTimer);
+    title.textContent=item.title;
+    title.id='legal-dialog-title';
+    body.innerHTML=item.html;
+    if(!dialog.open)dialog.showModal();
+    document.body.classList.add('legal-dialog-open');
+    body.scrollTop=0;
+    closeButton.focus({preventScroll:true});
+    dialog._returnFocus=trigger||null;
+  }
+  links.forEach(function(link){
+    link.addEventListener('click',function(event){
+      event.preventDefault();
+      open(link.getAttribute('data-legal-dialog'),link);
+    });
+  });
+  closeButton.addEventListener('click',close);
+  dialog.addEventListener('click',function(event){if(event.target===dialog)close();});
+  dialog.addEventListener('cancel',function(event){event.preventDefault();close();});
+  dialog.addEventListener('close',function(){
+    document.body.classList.remove('legal-dialog-open');
+    if(dialog._returnFocus&&document.contains(dialog._returnFocus))dialog._returnFocus.focus({preventScroll:true});
+  });
+})();
