@@ -429,7 +429,10 @@
 .ownership-sequence .ownership-steps .step-ring {transform-box:view-box;transform-origin:22px 22px;}
 
 /* Zero state retains the heading and flower; hide only content below the illustration. */
-.ownership-sequence.is-zero-frame :is(.copy,.ownership-steps,.ownership-guide,.ownership-next) {
+.ownership-sequence.is-zero-frame :is(.copy,.ownership-steps,.ownership-next) {
+ opacity:0!important;visibility:hidden!important;pointer-events:none;
+}
+.ownership-sequence.is-zero-frame:not(.has-first-guide) .ownership-guide {
  opacity:0!important;visibility:hidden!important;pointer-events:none;
 }
 
@@ -451,7 +454,7 @@
 /* A new number settles into its selected color before its scene starts. */
 .ownership-sequence .ownership-steps button {transition:color 300ms ease-in-out;}
 .ownership-sequence .ownership-steps.is-selecting-step button {color:#D3D8E4;}
-.ownership-sequence .ownership-steps.is-selecting-step button.is-pending-step {color:#24272D;}
+.ownership-sequence .ownership-steps.is-selecting-step button.is-pending-step {color:#24272D;transition:color 180ms ease-out;}
 @media(prefers-reduced-motion:reduce) {.ownership-sequence .ownership-steps button {transition:none;}}
 
 /* Third-stage entrance: number, one caption transition, then the illustration. */
@@ -1263,6 +1266,7 @@ function show(i){
   let initialEntryPlayed = false;
   let lateSeedTime = 0;
   let settlingScene = false;
+  let guideEverRevealed = false;
   let acceptedScrollY = window.scrollY;
   let lastInputTime = -Infinity;
   let lastWheelTime = -Infinity;
@@ -1349,9 +1353,12 @@ function show(i){
     const captionStep = transitionCaptionStep ?? (step === 2 && overall < sowingStarts && preservedReplayCopy?.step !== 2 ? (directSecondStart ? -1 : 1) : step);
     const activeCopy = [openingCopy, firstCopy, secondCopy, finalCopy][captionStep];
     // The caption names the action. Switch to the explanation once the step reaches its end pose.
+    const stage2CopyAt = clamp((packetFinished - 0.04 - sowingStarts) / (sproutFinished - sowingStarts));
     const showExplanation = preservedReplayCopy?.step === step ? preservedReplayCopy.explanation : step === 3
-      ? completedSegment === segments.length - 1
-      : step > 0 && completedSegment >= (step === 1 ? 0 : 1);
+      ? completedSegment === segments.length - 1 || sowProgress >= 0.9
+      : step === 2
+        ? completedSegment >= 1 || sowProgress >= stage2CopyAt
+        : step > 0 && completedSegment >= 0;
     [openingCopy, firstCopy, secondCopy, finalCopy].forEach(copy => {
       const active = copy === activeCopy;
       copy.hidden = !active;
@@ -1377,7 +1384,8 @@ function show(i){
     // stages two and three play, including in short desktop viewports.
     const guideReady = step > 1 || (completedSegment >= 0 &&
       (!firstExplanationReadyAt || performance.now() - firstExplanationReadyAt >= 700));
-    sequence.classList.toggle('has-first-guide', guideReady);
+    if (guideReady) guideEverRevealed = true;
+    sequence.classList.toggle('has-first-guide', guideEverRevealed);
     stepNav.classList.toggle('has-active-step', step > 0);
     if (step > 0) stepNav.style.setProperty('--active-index', step - 1);
     stepButtons.forEach((button, index) => {
@@ -1584,12 +1592,14 @@ function show(i){
       if (to < visibleAt) return null;
       waitingForGesture = true;
       openingEnteredAt = performance.now();
+      markPendingStep(0);
       playSegment(openingStop, segments[0], 0);
       return openingStop;
     }
     if (completedSegment < 0 && playingStep === null) {
       if (!freshGesture) return from;
       openingEnteredAt = now;
+      markPendingStep(0);
       playSegment(openingStop, segments[0], 0);
       return openingStop;
     }
@@ -1607,6 +1617,7 @@ function show(i){
       : segments.find(segment => from < stopFor(segment.end));
     if (next) {
       const segmentStart = Math.max(from, openingStop);
+      markPendingStep(next.step - 1);
       playSegment(segmentStart, next);
       return segmentStart;
     }
@@ -1635,9 +1646,14 @@ function show(i){
     restartFades = [];
   }
 
-  function chooseStep(index) {
-    stepNav.classList.remove('is-selecting-step');
+  function markPendingStep(index) {
+    stepNav.classList.add('is-selecting-step');
     stepButtons.forEach(button => button.classList.remove('is-pending-step'));
+    stepButtons[index]?.classList.add('is-pending-step');
+  }
+
+  function chooseStep(index) {
+    markPendingStep(index);
     if (completionFrameMotion) {
       const transform = getComputedStyle(frame).transform;
       frame.style.transform = transform;
@@ -1665,7 +1681,6 @@ function show(i){
     // Keep the current illustration and copy visible throughout the elevator.
     const wasComplete = sequence.classList.contains('is-complete');
     if (wasComplete) {
-      sequence.classList.add('is-restoring-guide');
       if (!reducedMotion.matches) {
         restartFades.push(nextArrow.animate([
           {opacity:getComputedStyle(nextArrow).opacity},{opacity:0}
@@ -1797,18 +1812,18 @@ function show(i){
     // instead of fading it out and back in as stage 2 starts.
     if (step === 2) gardenStrip.style.opacity = '1';
     // Skipping stage one's ending must not leave its instruction permanently hidden.
-    if (step > 1) sequence.classList.add('has-first-guide');
-    if (sequence.classList.contains('is-restoring-guide')) {
-      sequence.classList.remove('is-restoring-guide');
-      const guide = frame.querySelector('.ownership-guide');
-      if (!reducedMotion.matches) fadeRestoredGuide(guide);
+    if (step > 1) {
+      guideEverRevealed = true;
+      sequence.classList.add('has-first-guide');
     }
+    sequence.classList.remove('is-restoring-guide');
   }
 
   nextArrow.addEventListener('click', event => {
     if (!sequence.classList.contains('is-opening-frame')) return;
     event.preventDefault();
     if (!segmentRunning && !elevatorRunning) {
+      markPendingStep(0);
       playSegment(acceptedScrollY, segments[0], 0);
       draw();
     }
@@ -2060,6 +2075,8 @@ function show(i){
       if (time < 1 || elapsedTime < duration + seedSettle) {segmentFrame = requestAnimationFrame(advance);return;}
       segmentRunning = false;
       activeRingMotion?.cancel();activeRingMotion = null;
+      stepNav.classList.remove('is-selecting-step');
+      stepButtons.forEach(button => button.classList.remove('is-pending-step'));
       if (finishesSegment) {
         completedSegment = segmentIndex;
         playingStep = null;
@@ -2077,6 +2094,7 @@ function show(i){
         const guideRequest = restartRequest;
         setTimeout(() => {
           if (guideRequest === restartRequest && !segmentRunning && completedSegment >= 0) {
+            guideEverRevealed = true;
             sequence.classList.add('has-first-guide');
           }
         }, reducedMotion.matches ? 0 : 700);
