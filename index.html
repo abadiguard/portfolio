@@ -1631,10 +1631,6 @@ function show(i){
     // Release native scrolling at the last frame, allowing for pixel rounding.
     if (completedSegment === segments.length - 1 || (completedSegment < 0 && from >= end - 1) || returningFromSkip) return null;
     if (waitingForGesture && !freshGesture) return from;
-    if (holdAfterFirstExplanation && freshGesture) {
-      if (performance.now() - firstExplanationReadyAt < 2000) return from;
-      holdAfterFirstExplanation = false;
-    }
 
     const next = completedSegment >= 0
       ? segments[completedSegment + 1]
@@ -1642,6 +1638,12 @@ function show(i){
     if (next) {
       const segmentStart = Math.max(from, openingStop);
       markPendingStep(next.step - 1);
+      // Give the next step immediate visual feedback, even while the
+      // supporting sentence's two-second reading hold is still active.
+      if (holdAfterFirstExplanation && freshGesture) {
+        if (performance.now() - firstExplanationReadyAt < 2000) return from;
+        holdAfterFirstExplanation = false;
+      }
       playSegment(segmentStart, next);
       return segmentStart;
     }

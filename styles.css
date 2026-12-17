@@ -1147,6 +1147,8 @@ main#home > .own .ownership-sequence.is-enhanced.is-complete .frame {
   stroke: currentColor;
 }
 .ownership-sequence .ownership-steps button[aria-current] .step-fill { fill: #fff; }
+.ownership-sequence .ownership-steps.is-selecting-step button[aria-current]:not(.is-pending-step) .step-fill { fill: none; }
+.ownership-sequence .ownership-steps.is-selecting-step button.is-pending-step .step-fill { fill: #fff; }
 .ownership-sequence .ownership-steps button {
   background: transparent;
   border-radius: 50%;
