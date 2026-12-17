@@ -164,6 +164,8 @@ h1,:is(h1,h2),h3{word-break:normal;overflow-wrap:normal;text-wrap:balance}
 .case{background:var(--bg2);color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--section-copy-top-space) 1.5rem clamp(4rem,9vw,7rem)}
 .case :is(h1,h2){margin-top:0}
 .case .sub{max-width:31em}
+.case > .pill + h2.section-title { margin-top: 36px; }
+.case-sub-break { display: inline; }
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;row-gap:30px;width:100%;max-width:1155px;margin-top:80px}
 .card{position:relative;display:block;min-width:0;overflow:hidden;border-radius:var(--radius-card);color:inherit;text-decoration:none;isolation:isolate;transition:transform .25s ease}
 .cards .ph{aspect-ratio:3/4;border-radius:var(--radius-card)}
@@ -243,6 +245,7 @@ h1,:is(h1,h2),h3{word-break:normal;overflow-wrap:normal;text-wrap:balance}
 .tgs{display:flex;flex-wrap:wrap;justify-content:center;column-gap:6px;row-gap:8px;margin-top:24px;direction:ltr}
 .tg{background:var(--tgbg);color:var(--tgc);border:1px solid var(--tgbd);font:500 9pt var(--f);padding:3px 8px;border-radius:10px;white-space:nowrap;letter-spacing:.3px}
 @media (max-width:600px){.cards{row-gap:var(--section-media-gap)}}
+@media (max-width:480px){.case-sub-break { display: none; }}
 @media (min-width:601px) and (max-width:1214px){
   .cards{display:flex;gap:30px;max-width:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .cards::-webkit-scrollbar{display:none}
@@ -1104,5 +1107,68 @@ p,.proof .desc {text-wrap:pretty;}
 .hero-typed-letter {position:relative}
 .hero-layout-caret {position:absolute;left:100%;top:.13em;margin-left:.02em;visibility:visible}
 .hero-typed-word > .hero-layout-caret {left:0}
+
+/* Homepage order: Case Studies now introduces the work before the process. */
+main#home {
+  display: flex;
+  flex-direction: column;
+}
+main#home > .hero { order: 1; }
+main#home > .proof { order: 2; }
+main#home > .case { order: 3; background: var(--bg); }
+main#home > .own { order: 4; background: var(--bg2); }
+/* The process briefly creates this measurement spacer while releasing its
+   sticky scene; keep it after the reordered process section. */
+main#home > div[aria-hidden="true"] { order: 5; }
+
+/* Keep the completed animation on the same light-gray surface as the section. */
+main#home > .own:has(.ownership-sequence.is-complete),
+main#home > .own .ownership-sequence.is-enhanced.is-complete,
+main#home > .own .ownership-sequence.is-enhanced.is-complete .frame {
+  background: var(--bg2);
+}
+.ownership-sequence .seed,
+.ownership-sequence .packet > path:first-child,
+.ownership-sequence .flower-head > path:first-child {
+  fill: #fff;
+}
+.ownership-sequence .flower-head > path:first-child {
+  /* Keep a background-colored mask behind the petal lines while they draw;
+     the script switches this to white only after the flower is complete. */
+  fill: var(--bg2);
+  opacity: 1;
+}
+.ownership-sequence .garden-strip path[d*="Z"] { fill: #fff; }
+.ownership-sequence .garden-thorn #thorn-art > path:first-child { fill: #fff; }
+.ownership-sequence .ownership-steps .step-fill,
+.ownership-sequence .ownership-steps .step-ring { fill: none; }
+.ownership-sequence .ownership-steps .step-number {
+  fill: none;
+  stroke: currentColor;
+}
+.ownership-sequence .ownership-steps button[aria-current] .step-fill { fill: #fff; }
+.ownership-sequence .ownership-steps button {
+  background: transparent;
+  border-radius: 50%;
+}
+
+/* When the proof illustration drops below the copy, center every text layer. */
+@media (max-width: 768px) {
+  .proof .details {
+    align-items: center;
+    text-align: center;
+  }
+  .proof .meta {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+  .proof .ach {
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+  }
+  .proof .desc { text-align: center; }
+}
 
 
