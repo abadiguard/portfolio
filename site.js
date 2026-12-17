@@ -233,9 +233,15 @@
     if(!tools)return;
     var qaContent=document.querySelector(".qa-content");
     var syncFooterWidth=function(){
-      var toolsWidth=tools.getBoundingClientRect().width+"px";
+      var measuredToolsWidth=tools.getBoundingClientRect().width;
+      var toolsWidth=measuredToolsWidth+"px";
       footer.style.setProperty("--built-using-width",toolsWidth);
-      if(qaContent)qaContent.style.setProperty("--built-using-width",toolsWidth);
+      // The tool row is hidden on the FAQ/footer layout. Never push its
+      // zero-width measurement into the FAQ content column.
+      if(qaContent){
+        if(measuredToolsWidth>0)qaContent.style.setProperty("--built-using-width",toolsWidth);
+        else qaContent.style.removeProperty("--built-using-width");
+      }
     };
     syncFooterWidth();
     if("ResizeObserver" in window)new ResizeObserver(syncFooterWidth).observe(tools);
